@@ -88,8 +88,20 @@
     if (saved && typeof saved.idx === "number" && saved.idx >= 0 && saved.idx < TEMPLATES.length) idx = saved.idx;
   } catch { /* ignore */ }
 
+  const EXTRA_FONTS_URL = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&family=Unbounded:wght@600;700;800&display=swap";
+  let extraFontsLoaded = false;
+  const ensureTemplateFonts = (tpl) => {
+    if (extraFontsLoaded || tpl === "bento") return;
+    extraFontsLoaded = true;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = EXTRA_FONTS_URL;
+    document.head.appendChild(link);
+  };
+
   const apply = (i, announce) => {
     const t = TEMPLATES[i];
+    ensureTemplateFonts(t.tpl);
     root.dataset.template = t.tpl;
     try { localStorage.setItem(KEY, JSON.stringify({ idx: i, tpl: t.tpl })); } catch { /* ignore */ }
     if (announce) window.gkToast(`${i + 1}/${TEMPLATES.length} · ${t.name} — ${t.desc}`);

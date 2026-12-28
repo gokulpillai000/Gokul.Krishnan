@@ -1,0 +1,109 @@
+{
+  "siteUrl": "https://gokulkrishnan-lyart.vercel.app",
+  "urlStyle": "clean",
+  "deployment": {
+    "confirmedProductionUrl": "https://gokulkrishnan-lyart.vercel.app/",
+    "authoritativeRepo": "https://github.com/gokulpillai000/Gokul.Krishnan",
+    "hostingPlatform": "Vercel (static HTML/CSS/JS, cleanUrls: true, trailingSlash: false)",
+    "legacyFallbackUrl": "https://gokulpillai000.github.io/Gokul.Krishnan/",
+    "status": "confirmed_production_domain"
+  },
+  "siteName": "Gokul Krishnan Portfolio",
+  "owner": {
+    "name": "Gokul Krishnan",
+    "githubUsername": "gokulpillai000",
+    "githubUrl": "https://github.com/gokulpillai000",
+    "linkedinUrl": "https://www.linkedin.com/in/gokul-krishnan-1ab15a293/",
+    "email": "gokulpillai000@gmail.com",
+    "location": "Kollam, Kerala, India",
+    "college": "College of Engineering Perumon",
+    "degree": "B.Tech in Computer Science and Engineering (2022–2026)",
+    "internship": "Software Development Intern at Networkz Systems, Kollam (May 2026 – Present)"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "cleanPath": "/",
+      "file": "index.html",
+      "title": "Home",
+      "lastmod": "2026-12-28",
+      "description": "Gokul Krishnan's developer portfolio — CSE graduate and GitHub user gokulpillai000."
+    },
+    {
+      "path": "/about.html",
+      "cleanPath": "/about",
+      "file": "about.html",
+      "title": "About Gokul Krishnan",
+      "lastmod": "2026-12-28",
+      "description": "Full identity profile covering education, internship, technical stack tiers, and verified links."
+    },
+    {
+      "path": "/projects.html",
+      "cleanPath": "/projects",
+      "file": "projects.html",
+      "title": "Featured Work & Case Studies",
+      "lastmod": "2026-12-28",
+      "description": "Overview of MunroeYathra, Old Mango Tree, Lachoos Holidays, KeralaCure, and SWaB."
+    },
+    {
+      "path": "/projects/munroeyathra.html",
+      "cleanPath": "/projects/munroeyathra",
+      "file": "projects/munroeyathra.html",
+      "title": "MunroeYathra Case Study",
+      "lastmod": "2026-12-28",
+      "description": "Munroe Island tourism website built with React 19, Vite, React Router, and Framer Motion."
+    },
+    {
+      "path": "/projects/old-mango-tree.html",
+      "cleanPath": "/projects/old-mango-tree",
+      "file": "projects/old-mango-tree.html",
+      "title": "Old Mango Tree Case Study",
+      "lastmod": "2026-12-28",
+      "description": "Bilingual Malayalam & English digital magazine and podcast platform built with Next.js 14, TypeScript, Tailwind CSS, and Supabase."
+    },
+    {
+      "path": "/projects/lachoos-holidays.html",
+      "cleanPath": "/projects/lachoos-holidays",
+      "file": "projects/lachoos-holidays.html",
+      "title": "Lachoos Holidays Case Study",
+      "lastmod": "2026-12-28",
+      "description": "Travel and holiday website live at lachoosholidays.com."
+    },
+    {
+      "path": "/projects/keralacure.html",
+      "cleanPath": "/projects/keralacure",
+      "file": "projects/keralacure.html",
+      "title": "KeralaCure Case Study",
+      "lastmod": "2026-12-28",
+      "description": "Health insurance agency website live at keralacure.com."
+    },
+    {
+      "path": "/projects/swab.html",
+      "cleanPath": "/projects/swab",
+      "file": "projects/swab.html",
+      "title": "SWaB — Smart Waste Bin Case Study",
+      "lastmod": "2026-12-28",
+      "description": "Academic AI and IoT waste segregation prototype using Python, YOLOv8, and ESP32."
+    },
+    {
+      "path": "/github.html",
+      "cleanPath": "/github",
+      "file": "github.html",
+      "title": "Live GitHub Showcase",
+      "lastmod": "2026-12-28",
+      "description": "Public GitHub repositories and activity for gokulpillai000."
+    }
+  ],
+  "crawlers": {
+    "allowSearch": [
+      "Googlebot",
+      "Bingbot",
+      "OAI-SearchBot",
+      "PerplexityBot"
+    ],
+    "disallowTraining": [
+      "GPTBot",
+      "Google-Extended"
+    ]
+  }
+}

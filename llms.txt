@@ -1,30 +1,31 @@
 # Gokul Krishnan — Software Developer Portfolio
 
-> B.Tech in Computer Science and Engineering (2022–2026, 80%) from College of Engineering Perumon, based in Kollam, Kerala, India. Software development intern at Networkz Systems, Kollam (May 2026 – Present).
+> Gokul Krishnan is a Software Developer and B.Tech Computer Science and Engineering graduate (College of Engineering Perumon, 2022–2026, 80%) based in Kollam, Kerala, India. He builds and deploys websites using React, JavaScript, HTML, and CSS, and shares public repositories on GitHub under the username `gokulpillai000`.
 
-## Summary
-- **Role:** Software Developer (Fresher)
+> Note: This file is optional supplementary documentation and is not required by Google Search or guaranteed to affect AI retrieval or rankings.
+
+## Identity & Key Facts
+- **Name:** Gokul Krishnan
+- **GitHub username:** `gokulpillai000`
+- **Education:** B.Tech in Computer Science and Engineering (2022–2026), College of Engineering Perumon
+- **Current internship:** Software Development Intern at Networkz Systems, Kollam (May 2026 – Present)
 - **Location:** Kollam, Kerala, India
-- **Goal:** Work collaboratively with a team under good guidance, pairing mentorship with self-learning to grow steadily.
-- **AI Approach:** Uses AI deliberately to explore unfamiliar challenges, study design directions and trends, and accelerate learning.
 
-## Education & Experience
-- **Internship:** Networkz Systems, Kollam (May 2026 – Present)
-- **B.Tech CSE (2022–2026, 80%):** College of Engineering Perumon
-- **Higher Secondary (2020–2022):** Govt. Higher Secondary School, Sasthamcotta
-- **High School (Passed 2020):** JMHS, Sasthamcotta
+## Core Pages
+- [Home / Portfolio](https://gokulkrishnan-lyart.vercel.app/): Overview of identity, education, internship, skill tiers, and links.
+- [About Gokul Krishnan](https://gokulkrishnan-lyart.vercel.app/about): Detailed biography, disambiguation details, technical experience tiers, and FAQ.
+- [Featured Work](https://gokulkrishnan-lyart.vercel.app/projects): Filterable index of verified web and AI/IoT projects.
+- [Live GitHub Showcase](https://gokulkrishnan-lyart.vercel.app/github): Public repository index and activity for `gokulpillai000`.
 
-## Featured Work
-- [MunroeYathra](https://www.munroeyathra.com) — Munroe Island tourism website (`React 19`, `Vite`, `Framer Motion`, `React Router`). Public repo: https://github.com/gokulpillai000/MunroeYathra
-- [Old Mango Tree](https://www.oldmangotree.com) — Bilingual (Malayalam & English) digital magazine & podcast platform (`Next.js 14`, `TypeScript`, `Tailwind CSS`, `Supabase`). Founded by Akhil U Krishnan & Amala Thomas. Public repo: https://github.com/gokulpillai000/oldmangotree
-- [Lachoos Holidays](https://www.lachoosholidays.com) — Travel & holiday website (private repository).
-- [KeralaCure](https://www.keralacure.com) — Health insurance agency website (private repository).
-- SWaB — Smart Waste Bin: Academic smart waste segregation prototype using `Python`, `YOLOv8`, and `ESP32`.
+## Verified Projects & Attribution
+- [KeralaCure](https://gokulkrishnan-lyart.vercel.app/projects/keralacure): Recently developed and deployed bilingual (English & Malayalam) health insurance website covering SBI General plans and a searchable Kerala network hospital directory across all 14 districts. Live: https://www.keralacure.com (private client repository).
+- [MunroeYathra](https://gokulkrishnan-lyart.vercel.app/projects/munroeyathra): Developed and deployed Munroe Island & Lakshadweep tourism website (React 19, Vite 6, React Router 7, Framer Motion). Collaborative public repo: https://github.com/gokulpillai000/MunroeYathra · Live: https://www.munroeyathra.com
+- [Old Mango Tree](https://gokulkrishnan-lyart.vercel.app/projects/old-mango-tree): Developed and deployed bilingual (Malayalam & English) digital magazine and podcast platform built with Next.js 14, TypeScript, Tailwind CSS, and Supabase (founded by Akhil U Krishnan & Amala Thomas). Repo: https://github.com/gokulpillai000/oldmangotree · Live: https://www.oldmangotree.com
+- [Lachoos Holidays](https://gokulkrishnan-lyart.vercel.app/projects/lachoos-holidays): Developed and deployed travel, Sabarimala pilgrimage, and fleet booking website live at https://lachoosholidays.com/.
+- [SWaB — Smart Waste Bin](https://gokulkrishnan-lyart.vercel.app/projects/swab): Academic project exploring automated waste segregation using Python, YOLOv8, and ESP32 (not a commercial product).
 
-*Note: Some repositories are private (client or ongoing work) or external collaborator repositories and may not appear publicly on GitHub.*
-
-## Verified Profiles & Contact
-- Portfolio: https://gokulpillai000.github.io/portfolio/
+## Official Profiles & Contact
+- Portfolio: https://gokulkrishnan-lyart.vercel.app/
 - GitHub: https://github.com/gokulpillai000
 - LinkedIn: https://www.linkedin.com/in/gokul-krishnan-1ab15a293/
 - Email: gokulpillai000@gmail.com

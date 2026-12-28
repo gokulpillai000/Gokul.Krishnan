@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Old Mango Tree Project | Gokul Krishnan Portfolio</title>
+  <meta name="description" content="Old Mango Tree is a bilingual (Malayalam &amp; English) digital magazine and podcast platform built with Next.js 14, TypeScript, Tailwind CSS, and Supabase. Founded by Akhil U Krishnan and Amala Thomas." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Gokul Krishnan" />
+  <link rel="canonical" href="https://gokulkrishnan-lyart.vercel.app/projects/old-mango-tree" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Gokul Krishnan Portfolio" />
+  <meta property="og:title" content="Old Mango Tree Project | Gokul Krishnan Portfolio" />
+  <meta property="og:description" content="Bilingual digital magazine and podcast platform with a custom editorial CMS built using Next.js 14, TypeScript, Tailwind CSS, and Supabase." />
+  <meta property="og:url" content="https://gokulkrishnan-lyart.vercel.app/projects/old-mango-tree" />
+  <meta property="og:image" content="https://gokulkrishnan-lyart.vercel.app/assets/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Gokul Krishnan — Software Developer Portfolio (GitHub: gokulpillai000)" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Old Mango Tree Project | Gokul Krishnan Portfolio" />
+  <meta name="twitter:description" content="Bilingual Malayalam &amp; English digital magazine and podcast platform built with Next.js 14 and Supabase." />
+  <meta name="twitter:image" content="https://gokulkrishnan-lyart.vercel.app/assets/og-card.png" />
+  <meta name="twitter:image:alt" content="Gokul Krishnan — Software Developer Portfolio (GitHub: gokulpillai000)" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFFDF8' stroke='%23D63A1F' stroke-width='4'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='800' fill='%23111827'%3EGK%3C/text%3E%3Ccircle cx='50' cy='16' r='6' fill='%230F766E'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@700&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+  <script src="/theme-init.js"></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Old Mango Tree",
+        "description": "Bilingual (Malayalam & English) digital magazine, curated webzine, and audio/podcast publication platform with a custom editorial CMS built with Next.js 14, TypeScript, Tailwind CSS, and Supabase.",
+        "url": "https://gokulkrishnan-lyart.vercel.app/projects/old-mango-tree",
+        "codeRepository": "https://github.com/gokulpillai000/oldmangotree",
+        "programmingLanguage": ["TypeScript", "SQL", "CSS"],
+        "runtimePlatform": "Next.js 14 / Node.js",
+        "contributor": { "@id": "https://gokulkrishnan-lyart.vercel.app/#person" },
+        "sameAs": "https://www.oldmangotree.com"
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://gokulkrishnan-lyart.vercel.app/" },
+          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://gokulkrishnan-lyart.vercel.app/projects" },
+          { "@type": "ListItem", "position": 3, "name": "Old Mango Tree", "item": "https://gokulkrishnan-lyart.vercel.app/projects/old-mango-tree" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <header class="island-wrap">
+    <nav class="island-nav" aria-label="Primary navigation">
+      <ul class="island-links">
+        <li><a href="/" class="island-link">Home</a></li>
+        <li><a href="/about" class="island-link">About</a></li>
+        <li><a href="/#skills" class="island-link">Skills</a></li>
+        <li><a href="/projects" class="island-link active" aria-current="page">Projects</a></li>
+        <li><a href="/github" class="island-link">GitHub</a></li>
+      </ul>
+      <span class="mobile-brand-label">Old Mango Tree<span class="dot">.</span></span>
+      <a href="/#contact" class="island-cta">Contact</a>
+      <button type="button" class="hamburger" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+    </nav>
+  </header>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="/">Home</a>
+    <a href="/about">About Gokul</a>
+    <a href="/#skills">Skills</a>
+    <a href="/projects" class="active" aria-current="page">Featured Work</a>
+    <a href="/github">Live GitHub</a>
+    <a href="/#contact">Contact</a>
+  </div>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/">Home</a></li>
+            <li><a href="/projects">Projects</a></li>
+            <li aria-current="page">Old Mango Tree</li>
+          </ol>
+        </nav>
+        <span class="section-eyebrow eyebrow-coral">02 · Full-Stack Platform · Public Repository</span>
+        <h1>Old Mango Tree</h1>
+        <p>A bilingual (Malayalam &amp; English) digital magazine, curated webzine, and audio/podcast publication platform featuring a custom editorial CMS.</p>
+      </div>
+    </section>
+
+    <section class="section section-tint" style="padding-top: 2.6rem;">
+      <div class="container detail-grid">
+        <div>
+          <article class="detail-card">
+            <h2>Project Overview</h2>
+            <p><strong>Old Mango Tree</strong> delivers long-form journalism, essays, commentary, category feeds (<em>The shade</em>, <em>Cinema</em>, <em>Literature</em>, <em>Politics</em>, <em>Sports</em>, <em>Fallen mangoes</em>), serialized investigations (<em>Special Series</em>), curated <em>Webzine</em> editions, article search, reader <em>My Library</em> bookmarks, theme toggle, and a dedicated <em>Audio &amp; Podcast</em> hub (<code>/podcasts</code>) with a persistent audio player.</p>
+            <p>The publication is led by its editorial founders: <strong>Akhil U Krishnan</strong> (Founder, Chief Editor) and <strong>Amala Thomas</strong> (Co-founder, Editor).</p>
+          </article>
+
+          <article class="detail-card">
+            <h2>Verified Architecture &amp; Features</h2>
+            <ul class="detail-list">
+              <li><strong>Framework &amp; language:</strong> Next.js 14 (<code>^14.2.15</code>, App Router), React 18, TypeScript (<code>^5.7.3</code>), and Tailwind CSS (<code>^3.4.17</code>).</li>
+              <li><strong>Backend &amp; storage:</strong> Supabase PostgreSQL, Realtime updates, and Storage (<code>article-media</code> bucket) with Row-Level Security policies documented in <code>supabase_schema.sql</code>.</li>
+              <li><strong>Editorial Desk (<code>/publisher</code>):</strong> Rich-text WYSIWYG editor built with TipTap, WebP image compression, draft saving, scheduled publishing, reader letters inbox, and signed session authentication (HMAC-SHA256 &amp; scrypt).</li>
+              <li><strong>Reader features:</strong> Likes, comments, bookmarks, letters to the editor, and sanitization via <code>isomorphic-dompurify</code> and <code>zod</code> validation.</li>
+              <li><strong>Data resilience:</strong> Supabase primary loader with optional Blogger JSON feed and local fallback handling for development.</li>
+            </ul>
+          </article>
+
+          <article class="detail-card">
+            <h2>Role &amp; Attribution</h2>
+            <p>Developed and deployed by <strong>Gokul Krishnan</strong> (<code>gokulpillai000</code>). Public source repository <a href="https://github.com/gokulpillai000/oldmangotree" target="_blank" rel="noopener noreferrer" class="inline-link">gokulpillai000/oldmangotree</a> contains 65 commits by <code>gokulpillai000</code>. The publication itself is owned and founded by <strong>Akhil U Krishnan</strong> (Founder, Chief Editor) and <strong>Amala Thomas</strong> (Co-founder, Editor).</p>
+          </article>
+
+          <article class="detail-card">
+            <h2>Related Pages</h2>
+            <ul class="detail-list">
+              <li><a href="/projects/lachoos-holidays" class="inline-link">Next project: Lachoos Holidays →</a></li>
+              <li><a href="/about" class="inline-link">Read about Gokul Krishnan (gokulpillai000)</a></li>
+              <li><a href="/projects" class="inline-link">Back to all Featured Work</a></li>
+            </ul>
+          </article>
+        </div>
+
+        <aside>
+          <div class="detail-card">
+            <div class="case-art cover-omt" style="border-radius: var(--r-md); min-height: 160px; margin-bottom: 1.25rem;">
+              <span class="case-index">Live Platform · Full-Stack</span>
+              <div class="case-art-title" style="font-size: 1.9rem;">Old Mango Tree</div>
+            </div>
+            <dl class="meta-dl">
+              <div><dt>Industry</dt><dd>Digital Publishing &amp; Audio</dd></div>
+              <div><dt>Role</dt><dd>Developed &amp; Deployed by Gokul Krishnan</dd></div>
+              <div><dt>Status</dt><dd>Live + Public Repository</dd></div>
+              <div><dt>Founders</dt><dd>Akhil U Krishnan &amp; Amala Thomas</dd></div>
+              <div><dt>Live Website</dt><dd><a href="https://www.oldmangotree.com" target="_blank" rel="noopener noreferrer" class="inline-link">oldmangotree.com ↗</a></dd></div>
+              <div><dt>Source Code</dt><dd><a href="https://github.com/gokulpillai000/oldmangotree" target="_blank" rel="noopener noreferrer" class="inline-link">View Old Mango Tree source code ↗</a></dd></div>
+              <div><dt>Technologies</dt><dd>Next.js 14, TypeScript, Tailwind CSS, Supabase, TipTap, Zod</dd></div>
+            </dl>
+            <div style="display: grid; gap: 0.65rem; margin-top: 1.4rem;">
+              <a href="https://www.oldmangotree.com" target="_blank" rel="noopener noreferrer" class="btn btn-coral btn-sm">Visit Live Site ↗</a>
+              <a href="https://github.com/gokulpillai000/oldmangotree" target="_blank" rel="noopener noreferrer" class="btn btn-teal btn-sm">GitHub Repo ↗</a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Gokul Krishnan</strong> (GitHub: <a href="https://github.com/gokulpillai000" target="_blank" rel="noopener noreferrer" class="inline-link">gokulpillai000</a>) · Kollam, Kerala</p>
+      <div class="footer-links">
+        <a href="/">Home</a>
+        <a href="/about">About</a>
+        <a href="/projects">Projects</a>
+        <a href="/github">GitHub</a>
+        <a href="https://www.linkedin.com/in/gokul-krishnan-1ab15a293/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="/shared.js" defer></script>
+</body>
+</html>

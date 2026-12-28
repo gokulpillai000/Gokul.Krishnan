@@ -9,6 +9,12 @@
 
   let state = { tab: "repos", query: "", data: null };
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const safeUrl = (u) => {
+    try {
+      const p = new URL(String(u ?? ""));
+      return (p.protocol === "https:" || p.protocol === "http:") ? p.href : "";
+    } catch { return ""; }
+  };
   const rel = (iso) => {
     if (!iso) return "";
     const d = Math.max(0, Date.now() - new Date(iso).getTime());
@@ -103,7 +109,7 @@
           <span class="repo-row-meta">${rel(r.pushed_at)}</span>
           <span class="repo-row-actions">
             <a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">Repo ↗</a>
-            ${r.homepage ? `<a href="${esc(r.homepage)}" target="_blank" rel="noopener noreferrer">Live ↗</a>` : ""}
+            ${safeUrl(r.homepage) ? `<a href="${esc(safeUrl(r.homepage))}" target="_blank" rel="noopener noreferrer">Live ↗</a>` : ""}
           </span>
         </div>`;
       }).join("")}</div>`;
@@ -139,13 +145,15 @@
 
   const load = async (force = false) => {
     const view = document.getElementById("ghView");
+    const syncTime = document.getElementById("syncTime");
     if (!force) {
       try {
         const c = JSON.parse(localStorage.getItem(CACHE_KEY) || "null");
         if (c && Date.now() - c.ts < TTL_MS && c.data) { state.data = c.data; render(); return; }
       } catch { /* ignore */ }
+    } else {
+      view.innerHTML = `<div class="gh-empty">Syncing live repository count &amp; activity from GitHub…</div>`;
     }
-    view.innerHTML = `<div class="gh-empty">Syncing live repository count &amp; activity from GitHub…</div>`;
     try {
       const [uRes, rRes, eRes] = await Promise.all([
         fetch(`https://api.github.com/users/${GH_USER}`),
@@ -163,7 +171,11 @@
       try { localStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: payload })); } catch { /* ignore */ }
       render();
     } catch {
-      view.innerHTML = `<div class="gh-empty">Couldn't reach GitHub's public API right now (rate limit or offline). Browse live at <a href="https://github.com/${GH_USER}?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/${GH_USER} ↗</a>.</div>`;
+      if (force) {
+        view.innerHTML = `<div class="gh-empty">Couldn't reach GitHub's public API right now (rate limit or offline). Browse live at <a href="https://github.com/${GH_USER}?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/${GH_USER} ↗</a>.</div>`;
+      } else if (syncTime) {
+        syncTime.textContent = "Showing snapshot (2026-12-28)";
+      }
     }
   };
 
