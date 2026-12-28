@@ -1,0 +1,134 @@
+/* SPIDER-MAN inspired: newsprint, webs, Manhattan rooftops, ink outlines */
+:root[data-template="spiderman"] {
+  --bg-alt: #EAF0FF;
+  --r-sm: 3px; --r-md: 4px; --r-lg: 6px; --r-pill: 5px;
+  --shadow: 5px 5px 0 #151515;
+  --tx-icon: url("spiderman/icon.svg");
+  --em: 188px; --em-ar: 1 / 2; --em-sub: 132px; --em-m: 84px; --em-y: -14px; --em-y-sub: -14px; --em-y-m: -14px;
+  --dots: radial-gradient(#1D4ED824 1.6px, transparent 1.8px) 0 0 / 11px 11px;
+
+  /* Hero */
+  .hero, .page-hero { background: var(--dots), linear-gradient(200deg, #C9D9FF 0%, #FAF8F2 58%); }
+  .hero-bg-shapes { background: repeating-conic-gradient(from 2deg at 76% 52%, #E11D4812 0 2.5deg, transparent 2.5deg 8deg); mask-image: radial-gradient(circle at 76% 52%, #000 12%, transparent 62%); }
+  .tx-scene i:nth-child(1) { inset: auto 0 0; height: 270px; background: url("spiderman/skyline.svg") repeat-x bottom center / auto 100%; mask-image: linear-gradient(90deg, #0005, #000 60%); }
+  .tx-scene i:nth-child(2) { left: 0; top: 0; width: min(560px, 62vw); aspect-ratio: 1; background-image: url("spiderman/web-corner.svg"); opacity: 0.32; mask-image: linear-gradient(135deg, #000 20%, #0006 48%, transparent 66%); }
+  .tx-scene i:nth-child(3) { right: 0; top: 0; width: min(430px, 48vw); aspect-ratio: 1; background-image: url("spiderman/web-corner.svg"); transform: scaleX(-1); opacity: 0.7; }
+  .page-hero .tx-scene i:nth-child(3) { width: min(300px, 48vw); opacity: 0.32; }
+  .tx-scene i:nth-child(4) { background-image: url("spiderman/emblem.svg"); transform-origin: 50% 0; }
+  .tx-scene i:nth-child(5) { left: 0; top: -40px; width: 280px; height: 350px; background-image: url("spiderman/swing.svg"); transform: translateX(-320px); }
+
+  .hero-kicker, .section-eyebrow, .roller-prompt, .exhibit-stamp { font-family: "Bangers", "Syne", sans-serif; font-weight: 400; font-style: normal; letter-spacing: 0.06em; color: #151515; }
+  .hero-kicker { font-size: clamp(1.35rem, 2.2vw, 1.8rem); line-height: 1; padding: 0.38em 0.75em 0.32em; margin-bottom: 0.7rem; background: #FACC15; border: 3px solid #151515; box-shadow: 4px 4px 0 #151515; transform: rotate(-2deg); }
+  .section-eyebrow { font-size: 1rem; line-height: 1; padding: 0.4em 0.75em 0.32em; margin-bottom: 0.9rem; background: #FACC15; border: 2.5px solid #151515; box-shadow: 3px 3px 0 #E11D48; transform: rotate(-1.2deg); }
+  .roller-prompt { font-size: 0.8rem; border-radius: 3px; }
+  .name-line { font-size: clamp(1.95rem, 4vw, 3.3rem); letter-spacing: -0.03em; }
+  .name-line .k-char { color: #151515; }
+  .name-dot { color: #BE123C; }
+  .name-gradient .k-char { background: none; color: #E11D48; -webkit-text-stroke: 1.5px #151515; text-shadow: 4px 4px 0 #1D4ED8; }
+  .hero-title:not(.is-falling):not(.is-rebuilding) .name-gradient .k-char:hover { color: #E11D48; }
+  .ledger-num { color: #9F1239; }
+  .dynamic-badge { background: #1D4ED8; color: #FFF; border-color: #151515; }
+  .tx-halo { background-image: url("spiderman/halo.svg"); }
+
+  .section-title, .page-hero h1 { letter-spacing: -0.035em; }
+  .section-title { font-size: clamp(1.75rem, 3.3vw, 2.7rem); line-height: 1.08; }
+  .page-hero h1 { font-size: clamp(2.1rem, 4.6vw, 3.8rem); }
+  :is(.domain-num, .m-num) { color: var(--accent-text); }
+  .ink-stamp { background: #FFF; }
+  .ex-stat-num { font-size: clamp(0.95rem, 1.35vw, 1.2rem); }
+  .portal-card h3 { font-size: clamp(1.5rem, 2.5vw, 2rem); line-height: 1.12; }
+  .contact-title { font-size: clamp(1.7rem, 3.4vw, 2.6rem); }
+  .section:not(.hero) { border-bottom: 4px solid #151515; }
+  .section-tint { background: var(--dots), var(--bg-alt); }
+  .section-tint::before { content: ""; position: absolute; right: 0; top: 0; width: min(300px, 40vw); aspect-ratio: 1; background: url("spiderman/web-corner.svg") no-repeat center / contain; transform: scaleX(-1); opacity: 0.3; pointer-events: none; }
+
+  /* Navigation and controls */
+  .island-link.active { box-shadow: inset 0 0 0 2.5px #151515; }
+  .island-link { position: relative; }
+  .island-link:not(.active)::after { content: ""; position: absolute; left: 14%; right: 14%; bottom: 3px; height: 6px; border-bottom: 2.5px solid #E11D48; border-radius: 0 0 50% 50%; transform: scaleX(0); transition: transform 0.22s var(--ease); }
+  .island-link:is(:hover, :focus-visible)::after { transform: scaleX(1); }
+  .btn, .island-cta { border: 2.5px solid #151515; box-shadow: 3px 3px 0 #151515; }
+  .btn-outline { background: #FFF; }
+  .btn-teal { background: #1D4ED8; }
+
+  /* Spider-sense: short radiating lines around the thing you point at */
+  :is(.btn, .island-cta, .theme-roller-btn) { position: relative; }
+  :is(.btn, .island-cta, .theme-roller-btn)::after { content: ""; position: absolute; inset: -17px -20px; pointer-events: none; background: repeating-conic-gradient(#E11D48 0 3deg, transparent 3deg 18deg); mask-image: radial-gradient(closest-side, transparent 80%, #000 81%); opacity: 0; }
+
+  /* Comic panels */
+  :is(.art-card, .repo-card, .detail-card, .mindset-shell, .constellation-panel, .mosaic-panel) {
+    background: url("spiderman/web-card.svg") no-repeat top right / 74px, #FFF; border: 3px solid #151515;
+    transition: transform 0.28s var(--ease), box-shadow 0.28s var(--ease), background-size 0.35s var(--ease);
+  }
+  :is(.mindset-shell, .detail-card, .constellation-panel) { background-size: 84px, auto; }
+  .mosaic-panel { background: #FFF; }
+  .detail-card { box-shadow: 6px 6px 0 #1D4ED8; }
+  .detail-card:nth-of-type(even) { box-shadow: 6px 6px 0 #E11D48; }
+  .art-card { box-shadow: 6px 6px 0 #1D4ED8; }
+  .art-card:nth-child(even) { box-shadow: 6px 6px 0 #E11D48; }
+  .art-card:is(:hover, :focus-within) { box-shadow: 11px 11px 0 #E11D48; }
+  .art-card:nth-child(even):is(:hover, :focus-within) { box-shadow: 11px 11px 0 #1D4ED8; }
+  .repo-card:hover { box-shadow: 9px 9px 0 #E11D48; background-size: 112px, auto; }
+  .art-poster { border-bottom: 3px solid #151515; }
+  .art-poster::after { background-image: radial-gradient(#FFFFFF66 2px, transparent 2.2px); background-size: 9px 9px; mask-image: linear-gradient(120deg, #000, transparent 75%); opacity: 1; }
+  /* A strand webs the two lower corners together on hover */
+  .art-card::before { content: ""; position: absolute; z-index: 4; right: 0; top: 0; width: 118px; height: 118px; background: url("spiderman/web-card.svg") no-repeat top right / contain; transform-origin: 100% 0; transform: scale(0); transition: transform 0.35s var(--ease); pointer-events: none; }
+  .art-card:is(:hover, :focus-within)::before { transform: scale(1); }
+  .art-wall.is-index .art-card { background: transparent; }
+  .art-wall.is-index .art-card::before { display: none; }
+
+  .fact-card { border-width: 0 3px 3px 0; }
+  .bento-facts { border-width: 3px 0 0 3px; box-shadow: 6px 6px 0 #151515; }
+  .deck-card { border-width: 4px; }
+  .portal-card { position: relative; overflow: hidden; }
+  .portal-card::after { content: ""; position: absolute; right: -150px; bottom: -190px; width: 480px; aspect-ratio: 1; background: url("spiderman/web.svg") no-repeat center / contain; opacity: 0.18; pointer-events: none; transition: transform 0.6s var(--ease); }
+  .portal-card:hover::after { transform: scale(1.12) rotate(6deg); }
+
+  /* Contact and footer */
+  .contact-banner { background: #BE123C; border: 4px solid #151515; box-shadow: 8px 8px 0 #1D4ED8; }
+  .cb-sun { width: 620px; height: 620px; top: -270px; right: -230px; border-radius: 0; background: url("spiderman/web.svg") no-repeat center / contain; opacity: 0.42; }
+  .cb-wave { left: auto; bottom: 34px; right: 54px; width: 150px; height: 188px; border-radius: 0; background: var(--tx-icon) no-repeat center / contain; }
+  .c-card { border: 3px solid #151515; box-shadow: 4px 4px 0 #151515; }
+  .site-footer { background: linear-gradient(#FAF8F2, #C9D9FF); }
+  .tx-foot i:nth-child(1) { background-image: url("spiderman/skyline-ink.svg"); }
+
+  /* Progress: a strand with web knots, and the mask at its end */
+  .scroll-progress { height: 6px; background: repeating-linear-gradient(90deg, #151515 0 3px, transparent 3px 22px), linear-gradient(#FFF, #FFF) 0 50% / 100% 2px no-repeat, #E11D48; }
+
+  &.js .reveal { transform: translate(-14px, 22px) skewY(1.6deg); }
+  &.js .reveal.is-visible { transform: none; }
+
+  @media (max-width: 960px) {
+    .tx-scene i:nth-child(1) { height: 190px; }
+    .cb-wave { width: 84px; height: 105px; right: 14px; bottom: auto; top: 16px; }
+  }
+  @media (max-width: 720px) {
+    .art-card::before { display: none; }
+    :is(.mindset-shell, .detail-card, .constellation-panel) { background-size: 58px, auto; }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .tx-scene i:nth-child(4) { animation: sp-hang 6.5s ease-in-out infinite; }
+    &.tx-enter .tx-scene i:nth-child(5) { animation: sp-swing 2s cubic-bezier(0.45, 0.05, 0.55, 0.95) 0.35s both; }
+    :is(.btn, .island-cta, .theme-roller-btn):is(:hover, :focus-visible)::after { animation: sp-sense 0.7s ease-out 2; }
+  }
+}
+@keyframes sp-hang { 0%, 100% { transform: rotate(-2.2deg); } 50% { transform: rotate(2.2deg); } }
+@keyframes sp-swing {
+  0% { transform: translate(-320px, -30px) rotate(24deg); }
+  50% { transform: translate(46vw, 90px) rotate(0deg); }
+  100% { transform: translate(calc(100vw + 60px), -90px) rotate(-26deg); }
+}
+@keyframes sp-sense { 0% { opacity: 0; transform: scale(0.8); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.18); } }
+
+/* Transition: a strand fires from the roller, a web spreads, two comic panels swing away */
+.tx-cur[data-fx="spiderman"] {
+  i:nth-child(1) { background: radial-gradient(#0002 1.6px, transparent 1.8px) 0 0 / 11px 11px, #1D4ED8; animation-name: sp-cover-b; }
+  i:nth-child(2) { background: radial-gradient(#0003 1.6px, transparent 1.8px) 0 0 / 11px 11px, #E11D48; border-bottom: 10px solid #151515; animation-name: sp-cover-a; }
+  i:nth-child(3) { inset: auto; left: calc(var(--x) - 130vmax); top: calc(var(--y) - 130vmax); width: 260vmax; height: 260vmax; background-image: url("spiderman/web.svg"); animation-name: sp-web; }
+  i:nth-child(4) { left: 0; right: auto; top: var(--y); bottom: auto; width: var(--x); height: 4px; background: #151515; box-shadow: 0 2px 0 #FFF; transform-origin: 100% 50%; animation-name: sp-shoot; }
+}
+@keyframes sp-shoot { 0% { transform: rotate(11deg) scaleX(0); } 17%, 40% { transform: rotate(11deg) scaleX(1); opacity: 1; } 46%, 100% { transform: rotate(11deg) scaleX(1); opacity: 0; } }
+@keyframes sp-cover-a { 0%, 10% { clip-path: circle(0 at var(--x) var(--y)); transform: none; animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1); } 42%, 52% { clip-path: circle(150% at var(--x) var(--y)); transform: none; animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1); } 92%, 100% { clip-path: circle(150% at var(--x) var(--y)); transform: translateY(-108%); } }
+@keyframes sp-cover-b { 0%, 42% { visibility: hidden; transform: none; } 43%, 60% { visibility: visible; transform: none; animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1); } 100% { visibility: visible; transform: translateY(-108%); } }
+@keyframes sp-web { 0%, 8% { transform: scale(0); opacity: 1; animation-timing-function: cubic-bezier(0.3, 0, 0.3, 1); } 44%, 52% { transform: scale(1); opacity: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1); } 86%, 100% { transform: translateY(-60vh) scale(1); opacity: 0; } }

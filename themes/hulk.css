@@ -1,0 +1,105 @@
+/* HULK inspired: broken concrete, gamma fissures, torn violet, sheer weight */
+:root[data-template="hulk"] {
+  --line: #2F6B45;
+  --border-w: 2px;
+  --shadow: 6px 6px 0 #5B21B6;
+  --tx-icon: url("hulk/icon.svg");
+  --em: 226px; --em-ar: 360 / 500; --em-sub: 170px; --em-m: 92px; --em-y: 104px; --em-y-sub: 84px; --em-y-m: 80px;
+  --hazard: repeating-linear-gradient(-45deg, #22C55E 0 16px, #090F0B 16px 32px);
+  --rock: url("hulk/concrete.svg");
+
+  .hero, .page-hero { background: var(--rock), radial-gradient(circle at 74% 46%, #14532D, transparent 52%), linear-gradient(#0D1510, #16241B); }
+  .hero-bg-shapes { background: url("hulk/cracks-dark.svg") no-repeat 8% 40% / 980px; }
+  .tx-scene i:nth-child(1) { inset: auto 0 0; height: 250px; background: url("hulk/rubble.svg") repeat-x bottom center / auto 100%; }
+  .tx-scene i:nth-child(2) { right: -330px; bottom: -330px; width: 1000px; height: 800px; background-image: url("hulk/cracks.svg"); opacity: 0.6; }
+  .tx-scene i:nth-child(3) { left: -440px; top: -330px; width: 860px; height: 688px; background-image: url("hulk/cracks.svg"); opacity: 0.42; }
+  .page-hero .tx-scene i:nth-child(2) { display: none; }
+  .page-hero .tx-scene i:nth-child(3) { opacity: 0.3; }
+  .tx-scene i:nth-child(4) { background-image: url("hulk/emblem.svg"); }
+  .tx-scene i:nth-child(5) { inset: auto 0 0; height: 14px; background: var(--hazard); }
+  .tx-halo { background-image: url("hulk/halo.svg"); }
+  .hero-portrait-img { filter: drop-shadow(0 0 2px #4ADE80) drop-shadow(0 0 18px #22C55E88); }
+
+  .hero-kicker { font-family: var(--font-sans); font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(1rem, 1.6vw, 1.25rem); line-height: 1; color: #FFF; background: #6D28D9; padding: 0.5em 0.8em; margin-bottom: 0.8rem; clip-path: polygon(0 8%, 22% 0, 48% 9%, 74% 0, 100% 10%, 97% 90%, 71% 100%, 44% 91%, 20% 100%, 2% 90%); }
+  .name-line { font-size: clamp(1.9rem, 4.1vw, 3.3rem); }
+  .name-gradient .k-char { background: linear-gradient(#B6F5C8, #22C55E 60%, #15803D); -webkit-background-clip: text; background-clip: text; }
+  .section-title, .page-hero h1 { text-transform: uppercase; }
+  .section-title { font-size: clamp(1.45rem, 2.9vw, 2.35rem); line-height: 1.14; }
+  .page-hero h1 { font-size: clamp(1.75rem, 4vw, 3.2rem); line-height: 1.04; }
+  :is(.portal-card h3, .contact-title) { font-size: clamp(1.35rem, 2.3vw, 1.9rem); line-height: 1.16; }
+  :is(.section-title, .page-hero h1, .contact-title) em { font-family: var(--font-display); font-style: normal; font-weight: 800; font-size: 1em; color: #4ADE80; }
+  .ex-stat-num { font-size: clamp(0.95rem, 1.35vw, 1.2rem); }
+  .page-hero:has(.gh-poster-hero) .tx-scene i:nth-child(4) { width: 92px; }
+  .section-eyebrow { color: #090F0B; background: #22C55E; padding: 0.35rem 0.75rem; margin-bottom: 0.9rem; clip-path: polygon(0 0, 100% 12%, 97% 100%, 3% 88%); }
+  .section:not(.hero) { background: var(--rock), var(--bg); border-bottom: 0; }
+  .section-tint:not(.hero) { background: linear-gradient(#22C55E, #22C55E) 0 0 / 100% 3px no-repeat, url("hulk/cracks-dark.svg") no-repeat 108% -190px / 900px, var(--rock), var(--bg-alt); }
+
+  .island-link:hover { background: #22C55E22; }
+  .btn { border: 2.5px solid #22C55E; box-shadow: 4px 4px 0 #5B21B6; text-transform: uppercase; }
+  .btn-outline { background: #122017; }
+  .domain-row.active .domain-count { background: #22C55E; color: #090F0B; }
+
+  /* Slabs: heavy border, offset shadow, energy running along the top edge */
+  :is(.art-card, .repo-card, .detail-card, .mindset-shell, .constellation-panel, .mosaic-panel, .c-card) { border: 3px solid #22C55E; background: var(--rock), #17251C; box-shadow: 7px 7px 0 #5B21B6; }
+  .c-card { border-width: 2px; box-shadow: 4px 4px 0 #090F0B; }
+  :is(.art-card, .repo-card, .detail-card) { position: relative; }
+  :is(.detail-card, .mindset-shell, .constellation-panel) { background: url("hulk/cracks-dark.svg") no-repeat calc(100% + 250px) -190px / 560px, var(--rock), #17251C; }
+  .art-card:nth-child(even) { box-shadow: 7px 7px 0 #15803D; }
+  .art-card:is(:hover, :focus-within), .repo-card:hover { transform: translate(3px, 3px); box-shadow: 3px 3px 0 #22C55E; border-color: #86EFAC; }
+  .art-poster { margin-bottom: -8px; clip-path: polygon(0 0, 100% 0, 100% 90%, 91% 97%, 83% 89%, 72% 98%, 60% 91%, 49% 100%, 38% 91%, 27% 97%, 16% 89%, 8% 98%, 0 91%); }
+  .art-poster-caption { margin-bottom: 12px; }
+  .art-body { position: relative; z-index: 1; }
+  .art-poster::after { background: url("hulk/cracks-dark.svg") center / 420px; opacity: 0.7; }
+  :is(.art-card, .repo-card)::before { content: ""; position: absolute; z-index: 4; left: 0; top: 0; width: 40%; height: 5px; background: linear-gradient(90deg, transparent, #D9FFE5, transparent); opacity: 0; pointer-events: none; }
+  .repo-card { overflow: hidden; }
+  .art-wall.is-index .art-card { background: none; border: 0; border-bottom: 2px solid var(--line); }
+  .art-wall.is-index .art-poster { margin: 0; }
+  .fact-card { background: #17251C; }
+  .bento-facts { box-shadow: 7px 7px 0 #5B21B6; }
+
+  .portal-card { position: relative; overflow: hidden; }
+  .portal-card::after { content: ""; position: absolute; right: -210px; bottom: -200px; width: 560px; height: 448px; background: url("hulk/cracks.svg") no-repeat center / contain; opacity: 0.38; pointer-events: none; transition: opacity 0.25s ease, transform 0.25s ease; }
+  .portal-card:hover::after { opacity: 0.8; transform: scale(1.08); }
+  .contact-banner { border: 4px solid #22C55E; background: var(--rock), linear-gradient(120deg, #14532D, #0D1510 58%, #4C1D95 130%); }
+  .contact-banner .section-eyebrow { color: #090F0B; }
+  .cb-sun { top: 26px; right: 36px; width: 200px; height: 278px; border-radius: 0; background: url("hulk/emblem.svg") no-repeat center / contain; }
+  .cb-wave { left: -260px; bottom: -280px; width: 700px; height: 560px; border-radius: 0; background: url("hulk/cracks.svg") no-repeat center / contain; opacity: 0.4; }
+  .site-footer { background: var(--rock), linear-gradient(#090F0B, #14301F); border-top: 14px solid; border-image: var(--hazard) 14; }
+  .tx-foot i:nth-child(1) { background-image: url("hulk/rubble.svg"); }
+  .scroll-progress { height: 7px; background: linear-gradient(90deg, #5B21B6, #22C55E 60%, #D9FFE5); }
+  .scroll-progress::after { width: 26px; height: 26px; }
+
+  &.js .reveal { transform: translateY(-26px) scale(1.03); transition: opacity 0.3s ease, transform 0.42s cubic-bezier(0.5, 0, 0.2, 1.25); }
+  &.js .reveal.is-visible { transform: none; }
+
+  @media (max-width: 960px) {
+    .tx-scene i:nth-child(1) { height: 170px; }
+    .hero-bg-shapes { opacity: 0.45; }
+    .tx-scene i:nth-child(2) { width: 620px; height: 496px; right: -240px; bottom: -200px; }
+    .tx-scene i:nth-child(3) { width: 560px; height: 448px; left: -330px; top: -250px; }
+    .cb-sun { width: 76px; height: 106px; top: 14px; right: 12px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tx-scene i:nth-child(2) { animation: hk-pulse 5.5s ease-in-out infinite; }
+    :is(.art-card, .repo-card):is(:hover, :focus-within) { animation: hk-press 0.42s cubic-bezier(0.3, 0, 0.3, 1); }
+    :is(.art-card, .repo-card):is(:hover, :focus-within)::before { animation: hk-edge 0.9s ease-out; }
+    &.tx-enter .tx-scene i:nth-child(4) { animation: hk-punch 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) 0.1s both; }
+  }
+}
+@keyframes hk-pulse { 0%, 100% { opacity: 0.32; } 50% { opacity: 0.8; } }
+@keyframes hk-press { 0% { scale: 1; } 40% { scale: 0.965; } 100% { scale: 1; } }
+@keyframes hk-edge { 0% { opacity: 1; transform: translateX(-100%); } 100% { opacity: 1; transform: translateX(260%); } }
+@keyframes hk-punch { from { transform: translateY(70%) scale(0.7); opacity: 0; } }
+
+/* Transition: a slab drops in, gamma cracks race across it, it breaks apart */
+.tx-cur[data-fx="hulk"] {
+  i:not(:nth-child(5), :nth-child(6)) { background: url("hulk/concrete.svg"), #1B2A21; }
+  i:nth-child(1) { clip-path: polygon(0 0, 46% 0, 50% 50%, 0 38%); --d: -60vw, -50vh; }
+  i:nth-child(2) { clip-path: polygon(45.9% 0, 100% 0, 100% 42%, 50% 50%); --d: 60vw, -60vh; }
+  i:nth-child(3) { clip-path: polygon(100% 41.8%, 100% 100%, 58% 100%, 50% 50%); --d: 70vw, 40vh; }
+  i:nth-child(4) { clip-path: polygon(58.1% 100%, 0 100%, 0 37.8%, 50% 50%); --d: -50vw, 70vh; }
+  i:is(:nth-child(1), :nth-child(2), :nth-child(3), :nth-child(4)) { animation-name: hk-slab; }
+  i:nth-child(5) { inset: auto; left: 50%; top: 50%; width: 150vmax; height: 120vmax; margin: -60vmax -75vmax; background: url("hulk/cracks.svg") no-repeat center / contain; animation-name: hk-crack; }
+}
+@keyframes hk-slab { 0% { transform: translateY(-101%); animation-timing-function: cubic-bezier(0.6, 0, 1, 0.8); } 24% { transform: none; } 28% { transform: translateY(-0.8%); } 32%, 58% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(0.4, 0, 0.8, 0.6); } 100% { transform: translate(var(--d)) scale(1.1); opacity: 0; } }
+@keyframes hk-crack { 0%, 24% { transform: scale(0.05); opacity: 0; } 27% { opacity: 1; } 48%, 60% { transform: none; opacity: 1; } 76%, 100% { transform: scale(1.12); opacity: 0; } }

@@ -1,0 +1,69 @@
+/* Shared structure for the six hero themes. Loaded only when one of them is active.
+   Palettes and tokens stay in styles.css; each <theme>.css adds its own artwork and motion. */
+.tx, .tx i { position: absolute; pointer-events: none; display: block; }
+.tx i { background: no-repeat center / contain; }
+.tx-scene { inset: 0; overflow: hidden; z-index: 0; }
+/* Halo and frame art share a 570x619 canvas around the 390x439 portrait stage */
+.tx-halo, .tx-frame { inset: -20.5% -23.08%; background: no-repeat center / 100% 100%; }
+.tx-halo { z-index: 0; }
+.tx-frame { z-index: 3; }
+.tx-halo i { inset: 0; background-size: 100% 100%; }
+.tx-foot { inset: auto 0 0; height: var(--foot-h); overflow: hidden; z-index: 0; }
+.tx-foot i { inset: 0; background: repeat-x bottom center / auto 100%; }
+.tx-cur { position: fixed; inset: 0; z-index: 500; overflow: hidden; contain: strict; }
+.tx-cur i { inset: 0; animation: var(--T) linear both; }
+.tx-idle, .tx-idle i { animation-play-state: paused !important; }
+
+:root:not([data-template="bento"]) {
+  --foot-h: 170px;
+
+  .page-hero > .container, .site-footer > .container { position: relative; z-index: 1; }
+  .section:not(.hero) > .container { position: relative; z-index: 1; }
+  .site-footer { position: relative; padding-bottom: calc(var(--foot-h) + 2.4rem) !important; }
+  .name-line { flex-wrap: nowrap; white-space: nowrap; }
+
+  /* The scenery replaces the blurred blobs and the plain framed portrait */
+  .blob, .stage-ring, .stage-sun, .stage-offset { display: none; }
+  .portrait-arch { background: none; border: 0; border-radius: 0; box-shadow: none; }
+  .art-poster:focus-visible { outline-offset: -5px; }
+
+  /* Readability on coloured artwork, and 24px touch targets */
+  .art-poster-caption { align-self: flex-start; padding: 0.12rem 0.45rem; background: #0B0C10CC; opacity: 1; }
+  .case-art-title { align-self: flex-start; padding: 0.1rem 0.5rem; background: #0B0C10B0; }
+  .m-tile:not(.is-light) { box-shadow: inset 0 0 0 200px #0000006B; }
+  .m-tile :is(.m-tile-code, .m-tile-name) { opacity: 1; }
+  .deck-dot { width: 24px; height: 24px; border: 7px solid transparent; background-clip: padding-box; }
+  .deck-dot.active { width: 40px; background-clip: padding-box; }
+  .deck-controls { gap: 0.1rem; }
+  .tab-cnt { opacity: 1; }
+
+  /* The roller shows the active theme's emblem */
+  .theme-roller-btn .roller-icon { display: none; }
+  .theme-roller-btn::before { content: ""; width: 30px; height: 30px; background: var(--tx-icon) no-repeat center / contain; }
+
+  /* Emblem: sits in the free space between the headline and the portrait */
+  .tx-scene i:nth-child(4) { left: calc(50% - 24px); top: var(--em-y, 96px); width: var(--em); aspect-ratio: var(--em-ar); translate: -50%; }
+  .page-hero .tx-scene i:nth-child(4) { left: calc(50% + 72px); top: var(--em-y-sub, 84px); width: var(--em-sub); }
+  .page-hero:has(.gh-poster-hero) .tx-scene i:nth-child(4) { width: calc(var(--em-sub) * 0.68); }
+  .page-hero .tx-scene i:nth-child(1) { opacity: 0.5; }
+
+  /* Tip that travels with the scroll progress line */
+  .scroll-progress { height: 5px; }
+  .scroll-progress::after { content: ""; position: absolute; right: 0; top: 0; width: 22px; height: 22px; background: var(--tx-icon) no-repeat center / contain; }
+
+  @media (max-width: 1160px) {
+    .tx-scene i:nth-child(4) { width: calc(var(--em) * 0.72); }
+    .page-hero .tx-scene i:nth-child(4) { width: calc(var(--em-sub) * 0.8); }
+  }
+  @media (max-width: 960px) {
+    .tx-scene i:nth-child(4), .page-hero .tx-scene i:nth-child(4) { left: auto; right: 6vw; translate: none; }
+    .hero-visual { margin-top: 2.6rem; }
+  }
+  @media (max-width: 720px) {
+    --foot-h: 110px;
+    .tx-scene i:nth-child(4) { right: 12px; top: var(--em-y-m, 72px); width: var(--em-m); }
+    .page-hero .section-eyebrow { max-width: calc(100% - 84px); }
+    .page-hero .tx-scene i:nth-child(4) { right: 12px; top: var(--em-y-m, 72px); width: calc(var(--em-m) * 0.68); }
+  }
+}
+@media print { .tx { display: none; } }

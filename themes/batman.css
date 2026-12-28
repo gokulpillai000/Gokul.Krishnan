@@ -1,0 +1,109 @@
+/* BATMAN inspired: gothic rooftops, signal light, rain, detective files */
+:root[data-template="batman"] {
+  --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-pill: 0px;
+  --muted: #B8C0CC;
+  --line: #39404E;
+  --on-amber: #0A0B0E;
+  --tx-icon: url("batman/icon.svg");
+  --em: 330px; --em-ar: 520 / 270; --em-sub: 250px; --em-m: 158px; --em-y: 84px; --em-y-sub: 78px; --em-y-m: 66px;
+  --cut: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  --cut-sm: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px);
+  --grid: linear-gradient(#94A3B80D 1px, transparent 1px) 0 0 / 34px 34px, linear-gradient(90deg, #94A3B80D 1px, transparent 1px) 0 0 / 34px 34px;
+
+  .hero, .page-hero { background: linear-gradient(#07080B, #141923 62%, #232B3A); }
+  .hero-bg-shapes { background: none; }
+  .tx-scene i:nth-child(1) { inset: auto 0 0; height: 320px; background: url("batman/skyline.svg") repeat-x bottom center / auto 100%; }
+  .tx-scene i:nth-child(2) { inset: -320px -80px 0 0; background: url("batman/rain.svg") repeat; opacity: 0.5; }
+  .tx-scene i:nth-child(3) { inset: auto auto 0 0; width: 2880px; height: 200px; background: url("batman/fog.svg") repeat-x bottom left / 1440px 200px; }
+  .page-hero .tx-scene i:nth-child(3) { opacity: 0.4; }
+  .page-hero .tx-scene i:nth-child(1) { opacity: 0.35; }
+  .tx-scene i:nth-child(4) { background-image: url("batman/emblem.svg"); z-index: 1; }
+  .tx-scene i:nth-child(5) { left: calc(50% - 104px); bottom: 90px; top: 180px; width: 240px; background: linear-gradient(0deg, #F5C51840, #F5C51812 70%, transparent); clip-path: polygon(0 0, 100% 0, 54% 100%, 46% 100%); transform-origin: 50% 100%; }
+  .page-hero .tx-scene i:nth-child(5) { left: calc(50% - 48px); bottom: 20px; opacity: 0.7; }
+  .tx-scene i:nth-child(6) { right: -34px; bottom: 0; width: 180px; height: 240px; background-image: url("batman/figure.svg"); transform: scaleX(-1); }
+  .page-hero .tx-scene i:nth-child(6) { display: none; }
+
+  .tx-halo { background-image: url("batman/halo.svg"); }
+  .hero-kicker { font-family: var(--font-display); font-style: normal; font-weight: 500; text-transform: uppercase; letter-spacing: 0.2em; font-size: clamp(1rem, 1.7vw, 1.3rem); color: #F5C518; margin-bottom: 0.7rem; padding-left: 0.8em; border-left: 4px solid #F5C518; line-height: 1.1; }
+  .name-gradient .k-char { background: linear-gradient(#FFE58A, #F5C518 55%, #B98A08); -webkit-background-clip: text; background-clip: text; }
+  .name-dot { color: #F5C518; }
+  .hero-portrait-img { filter: grayscale(0.35) contrast(1.05) drop-shadow(0 0 1px #F5C518) drop-shadow(0 0 14px #F5C51855); }
+  .section-title, .page-hero h1 { text-transform: uppercase; letter-spacing: 0; font-weight: 700; }
+  :is(.section-title, .page-hero h1, .contact-title) em { text-transform: none; color: #F5C518; }
+  .section-title { line-height: 1.12; }
+  .section-eyebrow { letter-spacing: 0.16em; padding: 0.3rem 0.7rem; background: linear-gradient(#F5C518, #F5C518) 0 0 / 9px 2px, linear-gradient(#F5C518, #F5C518) 0 0 / 2px 9px, linear-gradient(#F5C518, #F5C518) 100% 100% / 9px 2px, linear-gradient(#F5C518, #F5C518) 100% 100% / 2px 9px; background-repeat: no-repeat; margin-bottom: 0.8rem; }
+  .section:not(.hero) { background: var(--grid), var(--bg); }
+  .section-tint:not(.hero) { background: var(--grid), radial-gradient(ellipse 60% 420px at 82% 0, #F5C51814, transparent), var(--bg-alt); }
+
+  /* Angular industrial controls */
+  .island-nav { clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); padding-inline: 1.5rem; border-block: 2px solid #F5C518; border-inline: 0; }
+  .island-link.active { background: transparent; color: #F5C518; box-shadow: inset 0 -2px 0 #F5C518; }
+  .island-link:hover { color: #FFF; background: #F5C51818; }
+  :is(.btn, .island-cta) { clip-path: var(--cut-sm); text-transform: uppercase; letter-spacing: 0.05em; }
+  .btn:focus-visible, .island-cta:focus-visible, .island-link:focus-visible { outline-offset: -4px; }
+  :is(.btn-coral, .btn-teal, .island-cta):focus-visible { outline-color: #0A0B0E; }
+  .btn-outline { background: #1B202B; }
+  .domain-row.active .domain-count { background: #F5C518; color: #0A0B0E; }
+
+  /* Case files */
+  :is(.art-card, .repo-card, .detail-card, .mindset-shell, .constellation-panel, .mosaic-panel, .c-card) {
+    clip-path: var(--cut); border: 1px solid #39404E; box-shadow: none;
+    background: linear-gradient(225deg, #F5C518 15.5px, transparent 16px), linear-gradient(45deg, #F5C518 15.5px, transparent 16px), repeating-linear-gradient(0deg, #FFFFFF05 0 1px, transparent 1px 4px), #14171C;
+  }
+  :is(.art-card, .repo-card, .detail-card, .mosaic-panel, .constellation-panel) { position: relative; border-top: 3px solid #F5C518; }
+  .art-card { transform: none; }
+  .art-card:nth-child(n) { --card-tilt: 0deg; --card-scale: 1; }
+  .art-card:is(:hover, :focus-within) { transform: translateY(-6px); border-color: #F5C518; }
+  .art-poster { filter: saturate(0.4) brightness(0.72); transition: filter 0.3s ease; border-bottom: 1px solid #F5C51866; }
+  .art-card:is(:hover, :focus-within) .art-poster { filter: saturate(0.8) brightness(0.85); }
+  .case-sheet-banner { filter: saturate(0.4) brightness(0.72); }
+  .art-wall.is-index .art-card { clip-path: none; background: none; border-top: 0; }
+  /* Detective scan */
+  :is(.art-card, .repo-card, .mosaic-panel, .detail-card)::before { content: ""; position: absolute; z-index: 5; inset: 0 0 auto; height: 70px; background: linear-gradient(transparent, #F5C51822 92%, #F5C518 97%, transparent); transform: translateY(-80px); pointer-events: none; }
+
+  .portal-projects { border-right-color: #39404E; }
+  .portal-card { position: relative; overflow: hidden; }
+  .portal-card::after { content: ""; position: absolute; right: -40px; bottom: 6px; width: 270px; height: 135px; background: url("batman/icon.svg") no-repeat center / contain; opacity: 0.13; pointer-events: none; transition: transform 0.6s var(--ease); }
+  .portal-github::after { background-image: url("batman/bat.svg"); opacity: 0.16; }
+  .portal-card:hover::after { transform: translate(-24px, -14px) scale(1.12); }
+  .contact-banner { background: linear-gradient(#0A0B0E, #1B2130); border: 1px solid #F5C518; clip-path: var(--cut); }
+  .contact-banner .eyebrow-light { color: #F5C518; }
+  .cb-sun { width: 420px; height: 218px; top: 14px; right: -10px; border-radius: 0; background: url("batman/emblem.svg") no-repeat center / contain; }
+  .cb-wave { left: 0; right: 0; bottom: 0; width: auto; height: 190px; border-radius: 0; background: url("batman/skyline.svg") repeat-x bottom / auto 100%; opacity: 0.75; }
+  .deck-card { filter: grayscale(0.3); }
+  .site-footer { background: linear-gradient(#0A0B0E, #1B2130); }
+  .tx-foot i:nth-child(1) { background-image: url("batman/skyline.svg"); }
+  .tx-foot i:nth-child(2) { right: auto; width: 2880px; background-image: url("batman/fog.svg"); background-position: bottom left; background-size: 1440px 130px; }
+  .scroll-progress { height: 3px; background: linear-gradient(90deg, transparent, #F5C518 70%, #FFF3B8); box-shadow: 0 0 12px #F5C518; }
+  .scroll-progress::after { width: 34px; height: 17px; }
+  .theme-roller-btn::before { width: 34px; }
+
+  &.js .reveal { transform: none; opacity: 0; transition-duration: 0.9s; }
+  &.js .reveal.is-visible { opacity: 1; }
+
+  @media (max-width: 960px) {
+    .tx-scene i:nth-child(1) { height: 220px; }
+    .tx-scene i:is(:nth-child(5), :nth-child(6)) { display: none; }
+    .cb-sun { width: 200px; height: 104px; top: 8px; opacity: 0.8; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .tx-scene i:nth-child(2) { animation: bt-rain 1.15s linear infinite; }
+    :is(.tx-scene i:nth-child(3), .tx-foot i:nth-child(2)) { animation: bt-fog 90s linear infinite; }
+    .tx-scene i:nth-child(5) { animation: bt-sweep 14s ease-in-out infinite; }
+    :is(.art-card, .repo-card, .mosaic-panel, .detail-card):is(:hover, :focus-within)::before { animation: bt-scan 1.1s ease-in-out; }
+  }
+}
+@keyframes bt-rain { to { transform: translate(-64px, 320px); } }
+@keyframes bt-fog { to { transform: translateX(-1440px); } }
+@keyframes bt-sweep { 0%, 55%, 100% { transform: rotate(0); } 70% { transform: rotate(-24deg); } 86% { transform: rotate(20deg); } }
+@keyframes bt-scan { to { transform: translateY(620px); } }
+
+/* Transition: lights out, the signal sweeps in, darkness lifts */
+.tx-cur[data-fx="batman"] {
+  i:nth-child(1) { background: #050608; animation-name: bt-dark; }
+  i:nth-child(2) { inset: auto; left: 50%; top: 42%; width: 130vmax; height: 130vmax; margin: -65vmax; background: radial-gradient(closest-side, #FFE58A 0 21%, #F5C51866 22%, transparent 46%); animation-name: bt-light; }
+  i:nth-child(3) { inset: auto; left: 50%; top: 42%; width: 44vmax; height: 17.6vmax; margin: -8.8vmax -22vmax; background-image: url("batman/bat.svg"); animation-name: bt-bat; }
+}
+@keyframes bt-dark { 0% { opacity: 0; } 24%, 58% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes bt-light { 0%, 12% { transform: translateX(-85vw) scale(0.5); opacity: 0; animation-timing-function: cubic-bezier(0.3, 0, 0.2, 1); } 20% { opacity: 1; } 46%, 60% { transform: none; opacity: 1; } 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes bt-bat { 0%, 26% { transform: scale(0.2) translateY(30vh); opacity: 0; animation-timing-function: cubic-bezier(0.2, 0.7, 0.3, 1); } 46%, 58% { transform: none; opacity: 1; animation-timing-function: cubic-bezier(0.6, 0, 0.9, 0.5); } 100% { transform: scale(4.6); opacity: 0; } }

@@ -1,0 +1,101 @@
+/* IRON MAN inspired: armour plate, arc reactor, holographic HUD */
+:root[data-template="ironman"] {
+  --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-pill: 0px;
+  --line: #55313A;
+  --tx-icon: url("ironman/icon.svg");
+  --em: 200px; --em-ar: 300 / 360; --em-sub: 158px; --em-m: 86px; --em-y: 108px; --em-y-sub: 92px; --em-y-m: 82px;
+  --plate: polygon(16px 0, 62% 0, calc(62% + 10px) 7px, calc(100% - 16px) 7px, 100% 23px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px);
+  --c: linear-gradient(#38BDF8, #38BDF8);
+  --brackets: var(--c) 0 0, var(--c) 0 0, var(--c) 100% 0, var(--c) 100% 0, var(--c) 0 100%, var(--c) 0 100%, var(--c) 100% 100%, var(--c) 100% 100%;
+  --grid: linear-gradient(#38BDF80F 1px, transparent 1px) 0 0 / 44px 44px, linear-gradient(90deg, #38BDF80F 1px, transparent 1px) 0 0 / 44px 44px;
+
+  .hero, .page-hero { background: var(--grid), radial-gradient(circle at 76% 52%, #123247 0, transparent 46%), radial-gradient(circle at 8% 0, #5A0F14, transparent 42%), #110B0D; }
+  .hero-bg-shapes { background: none; }
+  .tx-scene i:nth-child(1) { inset: auto 0 0; height: 220px; background: url("ironman/blueprint.svg") repeat-x bottom center / auto 100%; mask-image: linear-gradient(90deg, #0006, #000 60%); }
+  .tx-scene i:nth-child(2) { right: 0; top: 0; width: 60%; height: 70%; background: url("ironman/hex.svg"); mask-image: linear-gradient(215deg, #000, transparent 62%); }
+  .tx-scene i:nth-child(3) { left: 0; bottom: 64px; width: 220px; height: 2px; background: linear-gradient(90deg, transparent, #38BDF8, #EAFBFF); box-shadow: 0 0 10px #38BDF8; opacity: 0; }
+  .tx-scene i:nth-child(4) { background-image: url("ironman/emblem.svg"); }
+  .tx-scene i:nth-child(5) { display: none; }
+
+  .tx-halo i:nth-child(1) { inset: 1% -4% auto; aspect-ratio: 1; background-image: url("ironman/ring-a.svg"); }
+  .tx-halo i:nth-child(2) { inset: -3% -9% auto; aspect-ratio: 1; background-image: url("ironman/ring-b.svg"); }
+  .tx-halo i:nth-child(3) { background-image: url("ironman/halo.svg"); }
+  .tx-frame { background-image: url("ironman/frame.svg"); }
+  .hero-portrait-img { filter: drop-shadow(0 0 1px #7DD3FC) drop-shadow(0 0 14px #38BDF866); }
+
+  .hero-kicker { font-family: var(--font-mono); font-style: normal; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; font-size: clamp(0.8rem, 1.2vw, 0.95rem); color: #7DD3FC; padding: 0.45em 0.9em; margin-bottom: 0.9rem; background: var(--brackets), #38BDF814; background-size: 10px 2px, 2px 10px, 10px 2px, 2px 10px, 10px 2px, 2px 10px, 10px 2px, 2px 10px, auto; background-repeat: no-repeat; }
+  .name-line { text-transform: uppercase; font-size: clamp(2.7rem, 5.9vw, 4.6rem); font-weight: 700; }
+  .name-gradient .k-char { background: linear-gradient(#FFE08A, #F2B01E 48%, #C81D25 52%, #E2323A); -webkit-background-clip: text; background-clip: text; }
+  .section-title, .page-hero h1 { font-weight: 700; }
+  :is(.section-title, .page-hero h1, .contact-title) em { font-family: var(--font-display); font-style: normal; font-weight: 700; font-size: 1em; color: #FBBF24; }
+  .section-eyebrow { color: #7DD3FC; letter-spacing: 0.16em; padding: 0.35rem 0.8rem 0.35rem 0; border-bottom: 1px solid #38BDF866; }
+  .section-eyebrow::before { content: ""; display: inline-block; width: 1.5em; height: 1.5em; margin-right: 0.7em; vertical-align: -0.42em; background: url("ironman/reactor.svg") center / contain; }
+  .section:not(.hero) { background: var(--grid), var(--bg); }
+  .section-tint:not(.hero) { background: url("ironman/hex.svg"), var(--bg-alt); }
+
+  /* Segmented mechanical controls */
+  .island-nav { border: 0; border-top: 2px solid #FBBF24; border-bottom: 2px solid #C81D25; clip-path: polygon(0 0, 100% 0, 100% 62%, calc(100% - 14px) 100%, 14px 100%, 0 62%); padding-inline: 0.9rem; }
+  .island-link { background: var(--brackets); background-size: 0 2px, 2px 0, 0 2px, 2px 0, 0 2px, 2px 0, 0 2px, 2px 0; background-repeat: no-repeat; }
+  .island-link:is(:hover, .active, :focus-visible) { color: #E0F6FF; background: var(--brackets), #38BDF81F; background-size: 9px 2px, 2px 9px, 9px 2px, 2px 9px, 9px 2px, 2px 9px, 9px 2px, 2px 9px, auto; background-repeat: no-repeat; }
+  :is(.btn, .island-cta) { clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+  :is(.btn, .island-cta, .island-link):focus-visible { outline-offset: -4px; outline-color: #FFF; }
+  .btn-coral, .island-cta { background: linear-gradient(90deg, #FBBF24 5px, #C81D25 5px calc(100% - 5px), #FBBF24 calc(100% - 5px)); }
+  .btn-outline { background: #2B171C; }
+  .btn-teal:focus-visible { outline-color: #0B1218; }
+
+  /* Holographic modules on armour plate */
+  :is(.art-card, .repo-card, .detail-card, .mindset-shell, .constellation-panel, .mosaic-panel, .c-card) { clip-path: var(--plate); border: 0; box-shadow: none; background: linear-gradient(#FBBF24, #FBBF24) 0 0 / 62% 3px no-repeat, linear-gradient(#C81D25, #C81D25) 100% 7px / 40% 3px no-repeat, linear-gradient(160deg, #38BDF814, transparent 45%), #21151A; }
+  :is(.art-card, .repo-card, .detail-card, .mindset-shell, .constellation-panel, .mosaic-panel) { position: relative; }
+  .c-card { color: var(--ink); }
+  .repo-card { padding-block: 1.35rem 1.15rem; }
+  .art-card:nth-child(n) { --card-tilt: 0deg; --card-scale: 1; }
+  .art-card:is(:hover, :focus-within) { transform: translateY(-6px); }
+  .art-poster { margin-top: 7px; }
+  .art-poster::after { background: repeating-linear-gradient(#38BDF82E 0 1px, transparent 1px 5px), linear-gradient(120deg, #110B0DCC, transparent 80%); opacity: 1; }
+  :is(.art-card, .repo-card, .detail-card, .mosaic-panel)::before { content: ""; position: absolute; z-index: 4; inset: 14px 7px 7px; pointer-events: none; background: var(--brackets); background-size: 13px 1.5px, 1.5px 13px, 13px 1.5px, 1.5px 13px, 13px 1.5px, 1.5px 13px, 13px 1.5px, 1.5px 13px; background-repeat: no-repeat; transition: background-size 0.35s var(--ease); }
+  :is(.art-card, .repo-card, .detail-card, .mosaic-panel):is(:hover, :focus-within)::before { background-size: 46px 1.5px, 1.5px 46px, 46px 1.5px, 1.5px 46px, 46px 1.5px, 1.5px 46px, 46px 1.5px, 1.5px 46px; }
+  :is(.art-card, .repo-card)::after { content: ""; position: absolute; z-index: 5; inset: 0 0 auto; height: 2px; background: #38BDF8; box-shadow: 0 0 14px 2px #38BDF8; transform: translateY(-20px); pointer-events: none; }
+  .art-wall.is-index .art-card { clip-path: none; background: none; border-bottom: 1px solid var(--line); }
+  .art-wall.is-index .art-card::before { display: none; }
+
+  .fact-card { background: linear-gradient(90deg, #38BDF8 3px, transparent 3px), #21151A; }
+  .portal-card { position: relative; overflow: hidden; }
+  .portal-card::after { content: ""; position: absolute; right: -60px; bottom: -60px; width: 250px; aspect-ratio: 1; background: url("ironman/reactor.svg") no-repeat center / contain; opacity: 0.28; pointer-events: none; transition: transform 0.9s var(--ease), opacity 0.3s ease; }
+  .portal-card:hover::after { transform: rotate(72deg); opacity: 0.5; }
+  .contact-banner { border: 0; clip-path: var(--plate); background: linear-gradient(#FBBF24, #FBBF24) 0 0 / 62% 4px no-repeat, linear-gradient(115deg, #7F1118 0 56%, #FBBF24 56% 56.4%, #2A0B0E 56.4%); }
+  .cb-sun { top: 40px; right: 46px; width: 200px; height: 240px; border-radius: 0; background: url("ironman/emblem.svg") no-repeat center / contain; }
+  .cb-wave { left: auto; right: -40px; bottom: -40px; background: url("ironman/hex.svg"); border-radius: 0; width: 60%; }
+  .site-footer { background: linear-gradient(#110B0D, #1B0E12); }
+  .tx-foot i:nth-child(1) { background-image: url("ironman/blueprint.svg"); }
+  .scroll-progress { height: 4px; background: linear-gradient(90deg, #C81D25, #FBBF24 50%, #38BDF8 88%, #EAFBFF); box-shadow: 0 0 10px #38BDF888; }
+  .scroll-progress::after { background-image: url("ironman/reactor.svg"); }
+
+  &.js .reveal { transform: scale(0.965, 0.9); transform-origin: 50% 0; }
+  &.js .reveal.is-visible { transform: none; }
+
+  @media (max-width: 960px) { .cb-sun { width: 76px; height: 92px; top: 20px; right: 16px; } }
+  @media (prefers-reduced-motion: no-preference) {
+    .tx-halo i:nth-child(1) { animation: im-spin 48s linear infinite; }
+    .tx-halo i:nth-child(2) { animation: im-spin 80s linear infinite reverse; }
+    .tx-scene i:nth-child(3) { animation: im-flow 7s linear infinite; }
+    :is(.art-card, .repo-card):is(:hover, :focus-within)::after { animation: im-scan 1.2s ease-in-out; }
+    &.tx-enter .tx-halo i:nth-child(3), &.tx-enter .tx-frame { animation: im-boot 0.7s var(--ease) 0.2s both; }
+  }
+}
+@keyframes im-spin { to { transform: rotate(1turn); } }
+@keyframes im-flow { 0% { transform: translateX(-220px); opacity: 0; } 12%, 60% { opacity: 1; } 75%, 100% { transform: translateX(100vw); opacity: 0; } }
+@keyframes im-scan { 0% { transform: translateY(0); } 100% { transform: translateY(640px); } }
+@keyframes im-boot { from { opacity: 0; transform: scale(1.14); } }
+
+/* Transition: armour plates close, the reactor spins up, plates open */
+.tx-cur[data-fx="ironman"] {
+  i:nth-child(1) { right: 49.9%; background: linear-gradient(90deg, transparent calc(100% - 12px), #FBBF24 0), linear-gradient(#0000 49.6%, #5A0F14 0 50.4%, #0000 0), linear-gradient(90deg, #7F1118, #C81D25); animation-name: im-left; }
+  i:nth-child(2) { left: 49.9%; background: linear-gradient(90deg, #FBBF24 12px, transparent 0), linear-gradient(#0000 49.6%, #5A0F14 0 50.4%, #0000 0), linear-gradient(90deg, #C81D25, #7F1118); animation-name: im-right; }
+  i:is(:nth-child(3), :nth-child(4), :nth-child(5)) { inset: auto; left: 50%; top: 50%; width: 42vmin; height: 42vmin; margin: -21vmin; }
+  i:nth-child(3) { background-image: url("ironman/reactor.svg"); animation-name: im-core; }
+  i:nth-child(4) { background-image: url("ironman/ring-a.svg"); width: 66vmin; height: 66vmin; margin: -33vmin; animation-name: im-ring; }
+}
+@keyframes im-left { 0% { transform: translateX(-102%); animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1); } 28%, 60% { transform: none; animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1); } 100% { transform: translateX(-102%); } }
+@keyframes im-right { 0% { transform: translateX(102%); animation-timing-function: cubic-bezier(0.6, 0, 0.3, 1); } 28%, 60% { transform: none; animation-timing-function: cubic-bezier(0.7, 0, 0.3, 1); } 100% { transform: translateX(102%); } }
+@keyframes im-core { 0%, 22% { transform: scale(0.3); opacity: 0; } 40%, 60% { transform: none; opacity: 1; } 82%, 100% { transform: scale(1.5); opacity: 0; } }
+@keyframes im-ring { 0%, 26% { transform: rotate(-120deg) scale(1.6); opacity: 0; } 48%, 60% { opacity: 1; } 84%, 100% { transform: rotate(60deg); opacity: 0; } }

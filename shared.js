@@ -89,22 +89,29 @@
     if (saved && typeof saved.idx === "number" && saved.idx >= 0 && saved.idx < TEMPLATES.length) idx = saved.idx;
   } catch { /* ignore */ }
 
-  const EXTRA_FONTS_URL = "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800&family=Oswald:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&family=Unbounded:wght@600;700;800&display=swap";
-  let extraFontsLoaded = false;
-  const ensureTemplateFonts = (tpl) => {
-    if (extraFontsLoaded || tpl === "bento") return;
-    extraFontsLoaded = true;
-    const link = document.createElement("link");
-    link.rel = "stylesheet";
-    link.href = EXTRA_FONTS_URL;
-    document.head.appendChild(link);
+  const NAMES = {
+    bento: "Bento Swiss", superman: "Superman", batman: "Batman", ironman: "Iron Man",
+    thor: "Thor", hulk: "Hulk", spiderman: "Spider-Man"
   };
+  const baseLabel = rollerBtn ? rollerBtn.getAttribute("aria-label") : "";
 
+  const save = (i) => {
+    try { localStorage.setItem(KEY, JSON.stringify({ idx: i, tpl: TEMPLATES[i].tpl })); } catch { /* ignore */ }
+  };
   const apply = (i) => {
-    const t = TEMPLATES[i];
-    ensureTemplateFonts(t.tpl);
-    root.dataset.template = t.tpl;
-    try { localStorage.setItem(KEY, JSON.stringify({ idx: i, tpl: t.tpl })); } catch { /* ignore */ }
+    const { tpl } = TEMPLATES[i];
+    root.dataset.template = tpl;
+    save(i);
+    if (rollerBtn) rollerBtn.setAttribute("aria-label", `${baseLabel}. Current theme: ${NAMES[tpl]}`);
+  };
+  /* Loads the theme's files, then plays its transition. A newer click always wins. */
+  const switchTo = async (i) => {
+    const { tpl } = TEMPLATES[i];
+    save(i);
+    await Promise.race([window.gkTheme?.load(tpl), new Promise((r) => { setTimeout(r, 1500); })]);
+    if (i !== idx) return;
+    if (window.gkFx) window.gkFx.play(tpl, () => apply(i));
+    else apply(i);
   };
   apply(idx);
 
@@ -123,7 +130,7 @@
         pIdx = (pIdx + 1) % PROMPTS.length;
         rollerPrompt.textContent = PROMPTS[pIdx];
       }
-      apply(idx);
+      switchTo(idx);
     });
   }
 })();
