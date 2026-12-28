@@ -20,15 +20,10 @@
   <link rel="stylesheet" href="./styles.css" />
   <script>
     try {
-      const s = JSON.parse(localStorage.getItem("gk_theme_studio_v1") || "null");
-      if (s) {
-        const r = document.documentElement;
-        if (s.palette) r.dataset.palette = s.palette;
-        if (s.bg) r.dataset.bg = s.bg;
-        if (s.font) r.dataset.font = s.font;
-        if (s.style) r.dataset.style = s.style;
-        if (s.radius) r.dataset.radius = s.radius;
-      }
+      const s = JSON.parse(localStorage.getItem("gk_template_v1") || "null");
+      const r = document.documentElement;
+      if (s && s.tpl) r.dataset.template = s.tpl;
+      else if (!r.dataset.template) r.dataset.template = "bento";
     } catch {}
   </script>
   <script type="application/ld+json">
@@ -50,8 +45,6 @@
 
   <header class="island-wrap">
     <nav class="island-nav" aria-label="Primary navigation">
-      <a href="./index.html" class="brand-orb" aria-label="Gokul Krishnan home">GK</a>
-      <span class="mobile-brand-label">GitHub<span class="dot">.</span></span>
       <ul class="island-links">
         <li><a href="./index.html" class="island-link">Home</a></li>
         <li><a href="./index.html#about" class="island-link">About</a></li>
@@ -59,6 +52,7 @@
         <li><a href="./projects.html" class="island-link">Projects</a></li>
         <li><a href="./github.html" class="island-link active">GitHub</a></li>
       </ul>
+      <span class="mobile-brand-label">GitHub<span class="dot">.</span></span>
       <a href="./index.html#contact" class="island-cta">Contact</a>
       <button type="button" class="hamburger" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
         <span></span><span></span><span></span>
