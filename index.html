@@ -11,8 +11,22 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFFDF8' stroke='%23F95738' stroke-width='4'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='800' fill='%23111827'%3EGK%3C/text%3E%3Ccircle cx='50' cy='16' r='6' fill='%230D9488'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
+  <script>
+    try {
+      const s = JSON.parse(localStorage.getItem("gk_theme_studio_v1") || "null");
+      if (s) {
+        const r = document.documentElement;
+        if (s.palette) r.dataset.palette = s.palette;
+        if (s.bg) r.dataset.bg = s.bg;
+        if (s.font) r.dataset.font = s.font;
+        if (s.style) r.dataset.style = s.style;
+        if (s.radius) r.dataset.radius = s.radius;
+        if (s.motion) r.dataset.motion = s.motion;
+      }
+    } catch {}
+  </script>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
@@ -36,6 +50,10 @@
       </ul>
 
       <div class="nav-actions">
+        <button type="button" class="studio-nav-btn" id="studioNavBtn" aria-label="Customize theme, fonts, and style" aria-expanded="false" aria-controls="studioPanel" title="Customize site appearance">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13.5" cy="6.5" r=".8" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".8" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".8" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".8" fill="currentColor"/><path d="M12 2a10 10 0 0 0 0 20c.9 0 1.6-.7 1.6-1.6 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6H16a6 6 0 0 0 6-6c0-4.9-4.5-8.6-10-8.6Z"/></svg>
+          <span>Style</span>
+        </button>
         <a href="#contact" class="btn btn-coral btn-sm magnetic">Let's Talk</a>
         <button class="hamburger" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
           <span></span>
@@ -82,9 +100,9 @@
                 <path d="M4 15 C 62 4, 128 20, 198 11 C 254 4, 296 14, 336 9" stroke="url(#uGrad)" stroke-width="5" stroke-linecap="round"/>
                 <defs>
                   <linearGradient id="uGrad" x1="0" y1="0" x2="340" y2="0" gradientUnits="userSpaceOnUse">
-                    <stop offset="0%" stop-color="#F95738"/>
-                    <stop offset="52%" stop-color="#F4B942"/>
-                    <stop offset="100%" stop-color="#0D9488"/>
+                    <stop offset="0%" style="stop-color: var(--coral)"/>
+                    <stop offset="52%" style="stop-color: var(--amber)"/>
+                    <stop offset="100%" style="stop-color: var(--teal)"/>
                   </linearGradient>
                 </defs>
               </svg>
@@ -601,6 +619,107 @@
       </div>
     </div>
   </div>
+
+  <!-- LIVE THEME & DESIGN STUDIO -->
+  <button type="button" class="studio-fab" id="studioFab" aria-label="Open Style Studio customizer" aria-expanded="false" aria-controls="studioPanel">
+    <span class="fab-swatches" aria-hidden="true">
+      <i style="background: var(--coral)"></i>
+      <i style="background: var(--amber)"></i>
+      <i style="background: var(--teal)"></i>
+    </span>
+    <span>Customize</span>
+  </button>
+
+  <aside class="studio-panel" id="studioPanel" role="dialog" aria-label="Customize portfolio appearance" hidden>
+    <div class="studio-head">
+      <div>
+        <strong>Style Studio</strong>
+        <small>Live preview · saved locally</small>
+      </div>
+      <button type="button" class="studio-close" id="studioClose" aria-label="Close Style Studio">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="studio-group">
+      <span class="studio-label">Color Palette</span>
+      <div class="studio-grid-5">
+        <button type="button" class="swatch-btn active" data-set-palette="sunset" title="Sunset Coral & Ocean Teal">
+          <span class="sw-dots"><i style="background:#F95738"></i><i style="background:#F4B942"></i><i style="background:#0D9488"></i></span>
+          <span>Sunset</span>
+        </button>
+        <button type="button" class="swatch-btn" data-set-palette="aurora" title="Cobalt, Emerald & Berry">
+          <span class="sw-dots"><i style="background:#2563EB"></i><i style="background:#10B981"></i><i style="background:#EC4899"></i></span>
+          <span>Aurora</span>
+        </button>
+        <button type="button" class="swatch-btn" data-set-palette="citrus" title="Indigo, Tangerine & Lime">
+          <span class="sw-dots"><i style="background:#4F46E5"></i><i style="background:#F97316"></i><i style="background:#65A30D"></i></span>
+          <span>Citrus</span>
+        </button>
+        <button type="button" class="swatch-btn" data-set-palette="forest" title="Forest Green & Warm Gold">
+          <span class="sw-dots"><i style="background:#1B5E3C"></i><i style="background:#D97706"></i><i style="background:#0F766E"></i></span>
+          <span>Forest</span>
+        </button>
+        <button type="button" class="swatch-btn" data-set-palette="lavender" title="Plum, Rose & Cyan">
+          <span class="sw-dots"><i style="background:#7C3AED"></i><i style="background:#E11D48"></i><i style="background:#0891B2"></i></span>
+          <span>Plum</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="studio-group">
+      <span class="studio-label">Background</span>
+      <div class="studio-grid-5">
+        <button type="button" class="bg-btn active" data-set-bg="ivory"><i style="background:#FFFDF8"></i><span>Ivory</span></button>
+        <button type="button" class="bg-btn" data-set-bg="snow"><i style="background:#FFFFFF"></i><span>Snow</span></button>
+        <button type="button" class="bg-btn" data-set-bg="peach"><i style="background:#FFF3EA"></i><span>Peach</span></button>
+        <button type="button" class="bg-btn" data-set-bg="mint"><i style="background:#ECFBF7"></i><span>Mint</span></button>
+        <button type="button" class="bg-btn" data-set-bg="dark"><i style="background:#0F172A"></i><span>Dark</span></button>
+      </div>
+    </div>
+
+    <div class="studio-group">
+      <span class="studio-label">Typography</span>
+      <div class="studio-grid-2">
+        <button type="button" class="opt-btn active" data-set-font="studio"><strong style="font-family:'Bricolage Grotesque',sans-serif">Aa</strong><span>Studio Serif</span></button>
+        <button type="button" class="opt-btn" data-set-font="modern"><strong style="font-family:'Space Grotesk',sans-serif">Aa</strong><span>Modern Tech</span></button>
+        <button type="button" class="opt-btn" data-set-font="editorial"><strong style="font-family:'Playfair Display',serif">Aa</strong><span>Editorial</span></button>
+        <button type="button" class="opt-btn" data-set-font="mono"><strong style="font-family:'Syne',sans-serif">Aa</strong><span>Creative Mono</span></button>
+      </div>
+    </div>
+
+    <div class="studio-group">
+      <span class="studio-label">Card Style</span>
+      <div class="studio-grid-2">
+        <button type="button" class="opt-btn active" data-set-style="soft"><span>Soft Airy</span></button>
+        <button type="button" class="opt-btn" data-set-style="brutal"><span>Neo-Brutal</span></button>
+        <button type="button" class="opt-btn" data-set-style="minimal"><span>Minimal Flat</span></button>
+        <button type="button" class="opt-btn" data-set-style="glass"><span>Frosted Glass</span></button>
+      </div>
+    </div>
+
+    <div class="studio-row-split">
+      <div class="studio-toggle-group">
+        <span class="studio-label">Corners</span>
+        <div class="mini-seg">
+          <button type="button" class="seg-btn active" data-set-radius="round">Round</button>
+          <button type="button" class="seg-btn" data-set-radius="sharp">Sharp</button>
+        </div>
+      </div>
+      <div class="studio-toggle-group">
+        <span class="studio-label">Motion</span>
+        <div class="mini-seg">
+          <button type="button" class="seg-btn active" data-set-motion="on">On</button>
+          <button type="button" class="seg-btn" data-set-motion="calm">Calm</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="studio-footer">
+      <button type="button" class="btn btn-coral btn-sm" id="studioShuffle">Shuffle</button>
+      <button type="button" class="btn btn-outline btn-sm" id="studioReset">Reset Default</button>
+    </div>
+  </aside>
 
   <!-- TOAST -->
   <div class="toast" id="toast" role="status" aria-live="polite" hidden>Copied!</div>
