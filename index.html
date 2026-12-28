@@ -31,6 +31,7 @@
         <li><a href="#journey" class="nav-link">Journey</a></li>
         <li><a href="#skills" class="nav-link">Skills</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#github-live" class="nav-link">GitHub Live</a></li>
         <li><a href="#beyond" class="nav-link">Beyond</a></li>
       </ul>
 
@@ -50,6 +51,7 @@
       <a href="#journey" class="drawer-link">Journey</a>
       <a href="#skills" class="drawer-link">Skills</a>
       <a href="#projects" class="drawer-link">Projects</a>
+      <a href="#github-live" class="drawer-link">GitHub Live</a>
       <a href="#beyond" class="drawer-link">Beyond the Code</a>
       <a href="#contact" class="btn btn-coral">Let's Talk</a>
     </div>
@@ -401,19 +403,68 @@
         <div class="projects-grid" id="projectsGrid"></div>
 
         <div class="more-repos reveal">
-          <span class="more-label">More Public Repositories</span>
-          <div class="repo-pills">
-            <a href="https://github.com/gokulpillai000/PaperlessGov" target="_blank" rel="noopener noreferrer" class="repo-pill">PaperlessGov ↗</a>
-            <a href="https://github.com/gokulpillai000/Career-Agent" target="_blank" rel="noopener noreferrer" class="repo-pill">Career-Agent ↗</a>
-            <a href="https://github.com/gokulpillai000/LeetCode" target="_blank" rel="noopener noreferrer" class="repo-pill">LeetCode ↗</a>
-            <a href="https://github.com/gokulpillai000?tab=repositories" target="_blank" rel="noopener noreferrer" class="repo-pill repo-pill-accent">View all public repos ↗</a>
-          </div>
+          <span class="more-label">Looking for live updates?</span>
+          <a href="#github-live" class="repo-pill repo-pill-accent">Browse auto-synced GitHub repos below ↓</a>
         </div>
       </div>
     </section>
 
+    <!-- 06. LIVE GITHUB REPOSITORIES & INTERACTIONS -->
+    <section class="section" id="github-live">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow eyebrow-sky">06 · Live GitHub</span>
+            <h2 class="section-title">Dynamic Repos &amp; Activity</h2>
+            <p class="section-sub">Auto-loaded from the public GitHub API — new public repos and public collaborator activity appear automatically.</p>
+          </div>
+          <button type="button" class="btn btn-outline btn-sm" id="ghRefreshBtn" aria-label="Refresh GitHub data">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
+            Refresh
+          </button>
+        </div>
+
+        <div class="gh-stats reveal" id="ghStats">
+          <div class="gh-stat s-teal"><span class="gh-stat-label">Public Repos</span><strong class="gh-stat-val" id="ghStatRepos">—</strong></div>
+          <div class="gh-stat s-coral"><span class="gh-stat-label">External / Collab</span><strong class="gh-stat-val" id="ghStatCollab">—</strong></div>
+          <div class="gh-stat s-amber"><span class="gh-stat-label">Recent Public Events</span><strong class="gh-stat-val" id="ghStatEvents">—</strong></div>
+          <div class="gh-stat s-sky"><span class="gh-stat-label">Followers</span><strong class="gh-stat-val" id="ghStatFollowers">—</strong></div>
+        </div>
+
+        <div class="gh-lang-bar-wrap reveal" id="ghLangWrap" hidden>
+          <div class="gh-lang-head">
+            <span>Public Repo Languages</span>
+            <span class="tl-meta" id="ghUpdatedAt">Live</span>
+          </div>
+          <div class="gh-lang-bar" id="ghLangBar"></div>
+          <div class="gh-lang-legend" id="ghLangLegend"></div>
+        </div>
+
+        <div class="gh-controls reveal">
+          <div class="filter-tabs" role="tablist" aria-label="GitHub view tabs">
+            <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-gh-tab="repos">My Repos</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-gh-tab="collab">Collaborator &amp; External</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-gh-tab="activity">Recent Activity</button>
+          </div>
+          <div class="gh-search-wrap" id="ghSearchWrap">
+            <input type="search" id="ghSearchInput" class="gh-search" placeholder="Filter repos by name or language..." aria-label="Filter GitHub repositories" />
+          </div>
+        </div>
+
+        <div class="gh-lang-filters" id="ghLangFilters"></div>
+
+        <div id="ghContent" class="gh-content">
+          <div class="gh-loading">Loading live public repositories from GitHub…</div>
+        </div>
+
+        <p class="gh-privacy-note reveal">
+          Shows <strong>public</strong> repositories and <strong>public</strong> collaborator interactions via GitHub's official REST API (cached 15 min in your browser). Private repositories and private org invitations remain hidden.
+        </p>
+      </div>
+    </section>
+
     <!-- 07. BEYOND THE CODE & CURRENTLY EXPLORING -->
-    <section class="section" id="beyond">
+    <section class="section section-tint" id="beyond">
       <div class="container beyond-grid">
         <div class="beyond-media reveal">
           <div class="sunset-frame">
@@ -426,7 +477,7 @@
         </div>
 
         <div class="beyond-copy reveal delay-1">
-          <span class="section-eyebrow eyebrow-sky">06 · Beyond the Code</span>
+          <span class="section-eyebrow eyebrow-sky">07 · Beyond the Code</span>
           <h2 class="section-title">Staying curious <em>on &amp; off</em> the screen.</h2>
           <p class="body-text">
             Outside lectures and code editors, I enjoy getting outdoors, traveling to places with a good horizon, and finding fresh inspiration away from a desk. That curiosity feeds right back into how I explore design trends, tackle unfamiliar challenges, and keep learning.
@@ -458,7 +509,7 @@
           <div class="cb-shape cb-sun" aria-hidden="true"></div>
           <div class="cb-shape cb-wave" aria-hidden="true"></div>
           <div class="contact-inner">
-            <span class="section-eyebrow eyebrow-light">07 · Contact</span>
+            <span class="section-eyebrow eyebrow-light">08 · Contact</span>
             <h2 class="contact-title">Let's connect and build <em>something real</em>.</h2>
             <p class="contact-sub">
               I'm open to software developer roles, teamwork under great guidance, internships, and conversations around web or AI/IoT projects.
