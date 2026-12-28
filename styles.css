@@ -774,6 +774,13 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-
 .delay-1 { transition-delay: 0.08s; } .delay-2 { transition-delay: 0.16s; }
 
 /* Responsive */
+@media (min-width: 961px) {
+  /* Reserve hero text box heights on desktop to prevent font-swap CLS shifting .hero-grid */
+  .hero-title { min-height: clamp(12.8rem, 19vw, 15.5rem); }
+  .hero-dynamic-row { min-height: 2.5rem; }
+  .hero-lead { min-height: clamp(8.2rem, 11.5vw, 9.4rem); }
+  .hero-copy { min-height: clamp(35rem, 46vw, 36.8rem); }
+}
 @media (max-width: 960px) {
   /* Reserve hero text box height on single-column mobile to prevent font-swap CLS pushing #portraitTilt */
   .hero-title { min-height: clamp(8.2rem, 24vw, 10.5rem); }
