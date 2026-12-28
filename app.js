@@ -725,4 +725,112 @@
   }
 
   loadGitHubData(false);
+
+  // --- Live Style Studio Customizer ---
+  const STUDIO_KEY = "gk_theme_studio_v1";
+  const STUDIO_DEFAULTS = {
+    palette: "sunset",
+    bg: "ivory",
+    font: "studio",
+    style: "soft",
+    radius: "round",
+    motion: "on"
+  };
+  const OPTIONS = {
+    palette: ["sunset", "aurora", "citrus", "forest", "lavender"],
+    bg: ["ivory", "snow", "peach", "mint", "dark"],
+    font: ["studio", "modern", "editorial", "mono"],
+    style: ["soft", "brutal", "minimal", "glass"],
+    radius: ["round", "sharp"],
+    motion: ["on", "calm"]
+  };
+
+  const root = document.documentElement;
+  const studioPanel = document.getElementById("studioPanel");
+  const studioFab = document.getElementById("studioFab");
+  const studioNavBtn = document.getElementById("studioNavBtn");
+  const studioClose = document.getElementById("studioClose");
+
+  let studio = { ...STUDIO_DEFAULTS };
+  try {
+    const saved = JSON.parse(localStorage.getItem(STUDIO_KEY) || "null");
+    if (saved) studio = { ...STUDIO_DEFAULTS, ...saved };
+  } catch { /* ignore */ }
+
+  const applyStudio = (save = true) => {
+    root.dataset.palette = studio.palette;
+    root.dataset.bg = studio.bg;
+    root.dataset.font = studio.font;
+    root.dataset.style = studio.style;
+    root.dataset.radius = studio.radius;
+    root.dataset.motion = studio.motion;
+
+    document.querySelectorAll("[data-set-palette]").forEach((b) => b.classList.toggle("active", b.dataset.setPalette === studio.palette));
+    document.querySelectorAll("[data-set-bg]").forEach((b) => b.classList.toggle("active", b.dataset.setBg === studio.bg));
+    document.querySelectorAll("[data-set-font]").forEach((b) => b.classList.toggle("active", b.dataset.setFont === studio.font));
+    document.querySelectorAll("[data-set-style]").forEach((b) => b.classList.toggle("active", b.dataset.setStyle === studio.style));
+    document.querySelectorAll("[data-set-radius]").forEach((b) => b.classList.toggle("active", b.dataset.setRadius === studio.radius));
+    document.querySelectorAll("[data-set-motion]").forEach((b) => b.classList.toggle("active", b.dataset.setMotion === studio.motion));
+
+    if (save) {
+      try { localStorage.setItem(STUDIO_KEY, JSON.stringify(studio)); } catch { /* ignore */ }
+    }
+  };
+  applyStudio(false);
+
+  const toggleStudio = (forceState) => {
+    const open = typeof forceState === "boolean" ? forceState : studioPanel.hidden;
+    studioPanel.hidden = !open;
+    studioFab.setAttribute("aria-expanded", String(open));
+    if (studioNavBtn) studioNavBtn.setAttribute("aria-expanded", String(open));
+  };
+
+  studioFab.addEventListener("click", () => toggleStudio());
+  if (studioNavBtn) studioNavBtn.addEventListener("click", () => toggleStudio());
+  studioClose.addEventListener("click", () => toggleStudio(false));
+
+  document.addEventListener("click", (e) => {
+    if (studioPanel.hidden) return;
+    if (studioPanel.contains(e.target) || studioFab.contains(e.target) || (studioNavBtn && studioNavBtn.contains(e.target))) return;
+    toggleStudio(false);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !studioPanel.hidden) toggleStudio(false);
+  });
+
+  const bindAttr = (selector, prop, dataKey) => {
+    document.querySelectorAll(selector).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        studio[prop] = btn.dataset[dataKey];
+        applyStudio(true);
+      });
+    });
+  };
+  bindAttr("[data-set-palette]", "palette", "setPalette");
+  bindAttr("[data-set-bg]", "bg", "setBg");
+  bindAttr("[data-set-font]", "font", "setFont");
+  bindAttr("[data-set-style]", "style", "setStyle");
+  bindAttr("[data-set-radius]", "radius", "setRadius");
+  bindAttr("[data-set-motion]", "motion", "setMotion");
+
+  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
+  document.getElementById("studioShuffle").addEventListener("click", () => {
+    studio = {
+      palette: pick(OPTIONS.palette),
+      bg: pick(OPTIONS.bg),
+      font: pick(OPTIONS.font),
+      style: pick(OPTIONS.style),
+      radius: pick(OPTIONS.radius),
+      motion: "on"
+    };
+    applyStudio(true);
+    showToast(`Applied ${studio.palette} · ${studio.bg} · ${studio.style}`);
+  });
+
+  document.getElementById("studioReset").addEventListener("click", () => {
+    studio = { ...STUDIO_DEFAULTS };
+    applyStudio(true);
+    showToast("Reset to Sunset Coral default");
+  });
 })();
