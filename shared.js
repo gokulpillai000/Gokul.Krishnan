@@ -99,14 +99,13 @@
     document.head.appendChild(link);
   };
 
-  const apply = (i, announce) => {
+  const apply = (i) => {
     const t = TEMPLATES[i];
     ensureTemplateFonts(t.tpl);
     root.dataset.template = t.tpl;
     try { localStorage.setItem(KEY, JSON.stringify({ idx: i, tpl: t.tpl })); } catch { /* ignore */ }
-    if (announce) window.gkToast(`${i + 1}/${TEMPLATES.length} · ${t.name} — ${t.desc}`);
   };
-  apply(idx, false);
+  apply(idx);
 
   if (rollerPrompt && !prefersReduced) {
     setInterval(() => {
@@ -123,7 +122,7 @@
         pIdx = (pIdx + 1) % PROMPTS.length;
         rollerPrompt.textContent = PROMPTS[pIdx];
       }
-      apply(idx, true);
+      apply(idx);
     });
   }
 })();

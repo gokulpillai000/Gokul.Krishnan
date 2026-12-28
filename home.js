@@ -1,7 +1,7 @@
 (() => {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // Kinetic split letters on Hero Name
+  // Kinetic split letters on Hero Name + Funny Click-to-Collapse & Auto-Rebuild!
   let ci = 0;
   document.querySelectorAll("[data-kinetic]").forEach((el) => {
     const text = el.textContent;
@@ -14,6 +14,57 @@
       el.appendChild(s);
     });
   });
+
+  const heroTitle = document.querySelector(".hero-title");
+  if (heroTitle && !prefersReduced) {
+    let busy = false;
+    const triggerCollapse = () => {
+      if (busy) return;
+      busy = true;
+      const chars = Array.from(heroTitle.querySelectorAll(".k-char, .name-dot"));
+      const underline = heroTitle.querySelector(".name-underline");
+
+      // Assign hilarious randomized gravity scatter per letter!
+      const isNarrow = window.innerWidth <= 720;
+      const xSpread = isNarrow ? 70 : 140;
+      chars.forEach((c, idx) => {
+        const inFirstLine = c.closest(".name-line-accent") === null;
+        const rx = (Math.random() - 0.5) * xSpread;
+        const ry = (inFirstLine ? 235 : 180) + Math.random() * 110;
+        const rot = (Math.random() - 0.5) * 155;
+        const dly = Math.random() * 0.14 + (idx % 2) * 0.02;
+        c.style.setProperty("--fx", `${rx.toFixed(0)}px`);
+        c.style.setProperty("--fy", `${ry.toFixed(0)}px`);
+        c.style.setProperty("--fr", `${rot.toFixed(0)}deg`);
+        c.style.setProperty("--fd", `${dly.toFixed(2)}s`);
+      });
+
+      heroTitle.classList.remove("is-rebuilding");
+      void heroTitle.offsetWidth;
+      heroTitle.classList.add("is-falling");
+      if (underline) underline.classList.add("line-fallen");
+
+      // Hold in comedic fallen pile, then spring-rebuild cleanly!
+      setTimeout(() => {
+        heroTitle.classList.remove("is-falling");
+        heroTitle.classList.add("is-rebuilding");
+        if (underline) underline.classList.remove("line-fallen");
+      }, 1150);
+
+      setTimeout(() => {
+        heroTitle.classList.remove("is-rebuilding");
+        busy = false;
+      }, 2150);
+    };
+
+    heroTitle.addEventListener("click", triggerCollapse);
+    heroTitle.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        triggerCollapse();
+      }
+    });
+  }
 
   // Rotating hero role tag
   const ROLES = ["Web Applications", "AI-Assisted Designs", "Frontend Craft", "Django & REST APIs", "AI & Edge Vision"];
