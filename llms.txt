@@ -1,0 +1,30 @@
+# Gokul Krishnan — Software Developer Portfolio
+
+> B.Tech in Computer Science and Engineering (2022–2026, 80%) from College of Engineering Perumon, based in Kollam, Kerala, India. Software development intern at Networkz Systems, Kollam (May 2026 – Present).
+
+## Summary
+- **Role:** Software Developer (Fresher)
+- **Location:** Kollam, Kerala, India
+- **Goal:** Work collaboratively with a team under good guidance, pairing mentorship with self-learning to grow steadily.
+- **AI Approach:** Uses AI deliberately to explore unfamiliar challenges, study design directions and trends, and accelerate learning.
+
+## Education & Experience
+- **Internship:** Networkz Systems, Kollam (May 2026 – Present)
+- **B.Tech CSE (2022–2026, 80%):** College of Engineering Perumon
+- **Higher Secondary (2020–2022):** Govt. Higher Secondary School, Sasthamcotta
+- **High School (Passed 2020):** JMHS, Sasthamcotta
+
+## Featured Work
+- [MunroeYathra](https://www.munroeyathra.com) — Munroe Island tourism website (`React 19`, `Vite`, `Framer Motion`, `React Router`). Public repo: https://github.com/gokulpillai000/MunroeYathra
+- [Old Mango Tree](https://www.oldmangotree.com) — Bilingual (Malayalam & English) digital magazine & podcast platform (`Next.js 14`, `TypeScript`, `Tailwind CSS`, `Supabase`). Founded by Akhil U Krishnan & Amala Thomas. Public repo: https://github.com/gokulpillai000/oldmangotree
+- [Lachoos Holidays](https://www.lachoosholidays.com) — Travel & holiday website (private repository).
+- [KeralaCure](https://www.keralacure.com) — Health insurance agency website (private repository).
+- SWaB — Smart Waste Bin: Academic smart waste segregation prototype using `Python`, `YOLOv8`, and `ESP32`.
+
+*Note: Some repositories are private (client or ongoing work) or external collaborator repositories and may not appear publicly on GitHub.*
+
+## Verified Profiles & Contact
+- Portfolio: https://gokulpillai000.github.io/portfolio/
+- GitHub: https://github.com/gokulpillai000
+- LinkedIn: https://www.linkedin.com/in/gokul-krishnan-1ab15a293/
+- Email: gokulpillai000@gmail.com
