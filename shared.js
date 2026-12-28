@@ -1,19 +1,19 @@
 /* Shared across index.html, projects.html, and github.html */
 (() => {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const STUDIO_KEY = "gk_theme_studio_v1";
+  const KEY = "gk_template_v1";
 
-  const THEMES = [
-    { name: "Sunset",   desc: "Bricolage + Instrument Serif · Soft", palette: "sunset",   bg: "ivory", font: "studio",    style: "soft",    radius: "round" },
-    { name: "Aurora",   desc: "Space Grotesk + Inter · Dark Brutal", palette: "aurora",   bg: "dark",  font: "modern",    style: "brutal",  radius: "round" },
-    { name: "Citrus",   desc: "Fraunces + Outfit · Peach Sharp",     palette: "citrus",   bg: "peach", font: "fraunces",  style: "soft",    radius: "sharp" },
-    { name: "Forest",   desc: "Cormorant + DM Sans · Mint Minimal",  palette: "forest",   bg: "mint",  font: "cormorant", style: "minimal", radius: "sharp" },
-    { name: "Plum",     desc: "Syne + JetBrains Mono · Snow Glass",  palette: "lavender", bg: "snow",  font: "syne",      style: "glass",   radius: "round" },
-    { name: "Midnight", desc: "Unbounded + Manrope · Dark Glass",    palette: "sunset",   bg: "dark",  font: "unbounded", style: "glass",   radius: "round" }
+  const TEMPLATES = [
+    { tpl: "bento",     name: "Bento Swiss",     desc: "Architectural grid · Bricolage + Instrument Serif" },
+    { tpl: "poster",    name: "Kinetic Poster",  desc: "Color-blocked full-bleed · Unbounded + Manrope" },
+    { tpl: "minimal",   name: "Luxury Minimal",  desc: "Museum editorial · Cormorant + DM Sans" },
+    { tpl: "os",        name: "Creative OS",     desc: "High-contrast dark · Space Grotesk + JetBrains Mono" },
+    { tpl: "zine",      name: "Brutalist Zine",  desc: "Cobalt & lime zine · Syne + JetBrains Mono" },
+    { tpl: "monograph", name: "Forest Night",    desc: "Deep forest & gold · Fraunces + Outfit" }
   ];
-  const PROMPTS = ["click me!", "try another?", "vibe check!", "dare ya!", "plot twist?", "remix me!"];
+  const PROMPTS = ["next style!", "plot twist?", "click me!", "vibe shift!", "dare ya!", "remix me!"];
 
-  // Toast helper
+  // Toast
   const toast = document.getElementById("toast");
   let toastTimer;
   window.gkToast = (msg) => {
@@ -21,10 +21,10 @@
     toast.textContent = msg;
     toast.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => { toast.hidden = true; }, 2500);
+    toastTimer = setTimeout(() => { toast.hidden = true; }, 2700);
   };
 
-  // Scroll Progress Bar
+  // Scroll Progress
   const progress = document.getElementById("scrollProgress");
   if (progress) {
     const updateProg = () => {
@@ -35,7 +35,7 @@
     updateProg();
   }
 
-  // Mobile Menu Drawer
+  // Mobile Menu
   const menuBtn = document.getElementById("menuBtn");
   const mobileMenu = document.getElementById("mobileMenu");
   if (menuBtn && mobileMenu) {
@@ -64,23 +64,19 @@
         io.unobserve(en.target);
       }
     });
-  }, { threshold: 0.12 });
+  }, { threshold: 0.1 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
 
-  // Copy Email Buttons
+  // Copy Email
   document.querySelectorAll(".js-copy-email").forEach((btn) => {
     btn.addEventListener("click", async () => {
       const email = btn.dataset.email;
-      try {
-        await navigator.clipboard.writeText(email);
-        window.gkToast(`Copied ${email}`);
-      } catch {
-        window.gkToast(email);
-      }
+      try { await navigator.clipboard.writeText(email); window.gkToast(`Copied ${email}`); }
+      catch { window.gkToast(email); }
     });
   });
 
-  // Floating Theme Roller (persisted across ALL 3 pages!)
+  // Template Roller (swaps ENTIRE layout architecture + palette + typography!)
   const root = document.documentElement;
   const rollerBtn = document.getElementById("themeCycleBtn");
   const rollerIcon = document.getElementById("themeCycleIcon");
@@ -88,38 +84,34 @@
 
   let idx = 0, pIdx = 0, deg = 0;
   try {
-    const saved = JSON.parse(localStorage.getItem(STUDIO_KEY) || "null");
-    if (saved && typeof saved.idx === "number" && saved.idx >= 0 && saved.idx < THEMES.length) idx = saved.idx;
+    const saved = JSON.parse(localStorage.getItem(KEY) || "null");
+    if (saved && typeof saved.idx === "number" && saved.idx >= 0 && saved.idx < TEMPLATES.length) idx = saved.idx;
   } catch { /* ignore */ }
 
-  const applyTheme = (i, announce) => {
-    const t = THEMES[i];
-    root.dataset.palette = t.palette;
-    root.dataset.bg = t.bg;
-    root.dataset.font = t.font;
-    root.dataset.style = t.style;
-    root.dataset.radius = t.radius;
-    try { localStorage.setItem(STUDIO_KEY, JSON.stringify({ idx: i, ...t })); } catch { /* ignore */ }
-    if (announce) window.gkToast(`${i + 1}/${THEMES.length} · ${t.name} — ${t.desc}`);
+  const apply = (i, announce) => {
+    const t = TEMPLATES[i];
+    root.dataset.template = t.tpl;
+    try { localStorage.setItem(KEY, JSON.stringify({ idx: i, tpl: t.tpl })); } catch { /* ignore */ }
+    if (announce) window.gkToast(`${i + 1}/${TEMPLATES.length} · ${t.name} — ${t.desc}`);
   };
-  applyTheme(idx, false);
+  apply(idx, false);
 
   if (rollerPrompt && !prefersReduced) {
     setInterval(() => {
       pIdx = (pIdx + 1) % PROMPTS.length;
       rollerPrompt.textContent = PROMPTS[pIdx];
-    }, 3200);
+    }, 3000);
   }
   if (rollerBtn) {
     rollerBtn.addEventListener("click", () => {
-      idx = (idx + 1) % THEMES.length;
+      idx = (idx + 1) % TEMPLATES.length;
       deg += 360;
       if (rollerIcon) rollerIcon.style.transform = `rotate(${deg}deg)`;
       if (rollerPrompt) {
         pIdx = (pIdx + 1) % PROMPTS.length;
         rollerPrompt.textContent = PROMPTS[pIdx];
       }
-      applyTheme(idx, true);
+      apply(idx, true);
     });
   }
 })();
