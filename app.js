@@ -726,111 +726,67 @@
 
   loadGitHubData(false);
 
-  // --- Live Style Studio Customizer ---
+  // --- Single Cycling Theme Button (palettes + backgrounds + typography + card styles) ---
   const STUDIO_KEY = "gk_theme_studio_v1";
-  const STUDIO_DEFAULTS = {
-    palette: "sunset",
-    bg: "ivory",
-    font: "studio",
-    style: "soft",
-    radius: "round",
-    motion: "on"
-  };
-  const OPTIONS = {
-    palette: ["sunset", "aurora", "citrus", "forest", "lavender"],
-    bg: ["ivory", "snow", "peach", "mint", "dark"],
-    font: ["studio", "modern", "editorial", "mono"],
-    style: ["soft", "brutal", "minimal", "glass"],
-    radius: ["round", "sharp"],
-    motion: ["on", "calm"]
-  };
+  const THEMES = [
+    { name: "Sunset",   desc: "Ivory · Studio Serif · Soft",    palette: "sunset",   bg: "ivory", font: "studio",    style: "soft",    radius: "round" },
+    { name: "Aurora",   desc: "Dark · Modern · Neo-Brutal",     palette: "aurora",   bg: "dark",  font: "modern",    style: "brutal",  radius: "round" },
+    { name: "Citrus",   desc: "Peach · Editorial · Sharp",      palette: "citrus",   bg: "peach", font: "editorial", style: "soft",    radius: "sharp" },
+    { name: "Forest",   desc: "Mint · Editorial · Minimal",     palette: "forest",   bg: "mint",  font: "editorial", style: "minimal", radius: "sharp" },
+    { name: "Plum",     desc: "Snow · Creative Mono · Glass",   palette: "lavender", bg: "snow",  font: "mono",      style: "glass",   radius: "round" },
+    { name: "Midnight", desc: "Dark · Studio Serif · Glass",    palette: "sunset",   bg: "dark",  font: "studio",    style: "glass",   radius: "round" }
+  ];
 
   const root = document.documentElement;
-  const studioPanel = document.getElementById("studioPanel");
-  const studioFab = document.getElementById("studioFab");
-  const studioNavBtn = document.getElementById("studioNavBtn");
-  const studioClose = document.getElementById("studioClose");
+  const cycleBtn = document.getElementById("themeCycleBtn");
+  const cycleLabel = document.getElementById("themeCycleLabel");
+  const cycleCount = document.getElementById("themeCycleCount");
+  const cycleIcon = document.getElementById("themeCycleIcon");
 
-  let studio = { ...STUDIO_DEFAULTS };
+  let themeIdx = 0;
+  let spinDeg = 0;
+
   try {
     const saved = JSON.parse(localStorage.getItem(STUDIO_KEY) || "null");
-    if (saved) studio = { ...STUDIO_DEFAULTS, ...saved };
+    if (saved) {
+      if (typeof saved.idx === "number" && saved.idx >= 0 && saved.idx < THEMES.length) {
+        themeIdx = saved.idx;
+      } else {
+        const match = THEMES.findIndex((t) => t.palette === saved.palette && t.bg === saved.bg && t.style === saved.style);
+        if (match >= 0) themeIdx = match;
+      }
+    }
   } catch { /* ignore */ }
 
-  const applyStudio = (save = true) => {
-    root.dataset.palette = studio.palette;
-    root.dataset.bg = studio.bg;
-    root.dataset.font = studio.font;
-    root.dataset.style = studio.style;
-    root.dataset.radius = studio.radius;
-    root.dataset.motion = studio.motion;
+  const applyTheme = (idx, announce = false) => {
+    const t = THEMES[idx];
+    root.dataset.palette = t.palette;
+    root.dataset.bg = t.bg;
+    root.dataset.font = t.font;
+    root.dataset.style = t.style;
+    root.dataset.radius = t.radius;
+    root.dataset.motion = "on";
 
-    document.querySelectorAll("[data-set-palette]").forEach((b) => b.classList.toggle("active", b.dataset.setPalette === studio.palette));
-    document.querySelectorAll("[data-set-bg]").forEach((b) => b.classList.toggle("active", b.dataset.setBg === studio.bg));
-    document.querySelectorAll("[data-set-font]").forEach((b) => b.classList.toggle("active", b.dataset.setFont === studio.font));
-    document.querySelectorAll("[data-set-style]").forEach((b) => b.classList.toggle("active", b.dataset.setStyle === studio.style));
-    document.querySelectorAll("[data-set-radius]").forEach((b) => b.classList.toggle("active", b.dataset.setRadius === studio.radius));
-    document.querySelectorAll("[data-set-motion]").forEach((b) => b.classList.toggle("active", b.dataset.setMotion === studio.motion));
+    if (cycleLabel) cycleLabel.textContent = t.name;
+    if (cycleCount) cycleCount.textContent = `${idx + 1}/${THEMES.length}`;
 
-    if (save) {
-      try { localStorage.setItem(STUDIO_KEY, JSON.stringify(studio)); } catch { /* ignore */ }
+    try {
+      localStorage.setItem(STUDIO_KEY, JSON.stringify({ idx, palette: t.palette, bg: t.bg, font: t.font, style: t.style, radius: t.radius, motion: "on" }));
+    } catch { /* ignore */ }
+
+    if (announce) {
+      showToast(`${t.name} (${idx + 1}/${THEMES.length}) — ${t.desc}`);
     }
   };
-  applyStudio(false);
 
-  const toggleStudio = (forceState) => {
-    const open = typeof forceState === "boolean" ? forceState : studioPanel.hidden;
-    studioPanel.hidden = !open;
-    studioFab.setAttribute("aria-expanded", String(open));
-    if (studioNavBtn) studioNavBtn.setAttribute("aria-expanded", String(open));
-  };
+  applyTheme(themeIdx, false);
 
-  studioFab.addEventListener("click", () => toggleStudio());
-  if (studioNavBtn) studioNavBtn.addEventListener("click", () => toggleStudio());
-  studioClose.addEventListener("click", () => toggleStudio(false));
-
-  document.addEventListener("click", (e) => {
-    if (studioPanel.hidden) return;
-    if (studioPanel.contains(e.target) || studioFab.contains(e.target) || (studioNavBtn && studioNavBtn.contains(e.target))) return;
-    toggleStudio(false);
-  });
-
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !studioPanel.hidden) toggleStudio(false);
-  });
-
-  const bindAttr = (selector, prop, dataKey) => {
-    document.querySelectorAll(selector).forEach((btn) => {
-      btn.addEventListener("click", () => {
-        studio[prop] = btn.dataset[dataKey];
-        applyStudio(true);
-      });
+  if (cycleBtn) {
+    cycleBtn.addEventListener("click", () => {
+      themeIdx = (themeIdx + 1) % THEMES.length;
+      spinDeg += 360;
+      if (cycleIcon) cycleIcon.style.transform = `rotate(${spinDeg}deg)`;
+      applyTheme(themeIdx, true);
     });
-  };
-  bindAttr("[data-set-palette]", "palette", "setPalette");
-  bindAttr("[data-set-bg]", "bg", "setBg");
-  bindAttr("[data-set-font]", "font", "setFont");
-  bindAttr("[data-set-style]", "style", "setStyle");
-  bindAttr("[data-set-radius]", "radius", "setRadius");
-  bindAttr("[data-set-motion]", "motion", "setMotion");
-
-  const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
-  document.getElementById("studioShuffle").addEventListener("click", () => {
-    studio = {
-      palette: pick(OPTIONS.palette),
-      bg: pick(OPTIONS.bg),
-      font: pick(OPTIONS.font),
-      style: pick(OPTIONS.style),
-      radius: pick(OPTIONS.radius),
-      motion: "on"
-    };
-    applyStudio(true);
-    showToast(`Applied ${studio.palette} · ${studio.bg} · ${studio.style}`);
-  });
-
-  document.getElementById("studioReset").addEventListener("click", () => {
-    studio = { ...STUDIO_DEFAULTS };
-    applyStudio(true);
-    showToast("Reset to Sunset Coral default");
-  });
+  }
 })();
