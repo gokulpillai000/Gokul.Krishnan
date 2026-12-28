@@ -27,18 +27,14 @@
   .portrait-arch { background: none; border: 0; border-radius: 0; box-shadow: none; }
   .art-poster:focus-visible { outline-offset: -5px; }
 
-  /* Readability on coloured artwork, and 24px touch targets */
+  /* Readability on coloured artwork */
   .art-poster-caption { align-self: flex-start; padding: 0.12rem 0.45rem; background: #0B0C10CC; opacity: 1; }
   .case-art-title { align-self: flex-start; padding: 0.1rem 0.5rem; background: #0B0C10B0; }
   .m-tile:not(.is-light) { box-shadow: inset 0 0 0 200px #0000006B; }
   .m-tile :is(.m-tile-code, .m-tile-name) { opacity: 1; }
-  .deck-dot { width: 24px; height: 24px; border: 7px solid transparent; background-clip: padding-box; }
-  .deck-dot.active { width: 40px; background-clip: padding-box; }
-  .deck-controls { gap: 0.1rem; }
-  .tab-cnt { opacity: 1; }
 
   /* The roller shows the active theme's emblem */
-  .theme-roller-btn .roller-icon { display: none; }
+  .theme-roller-btn > .roller-icon { display: none; }
   .theme-roller-btn::before { content: ""; width: 30px; height: 30px; background: var(--tx-icon) no-repeat center / contain; }
 
   /* Emblem: sits in the free space between the headline and the portrait */

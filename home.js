@@ -39,22 +39,21 @@
         c.style.setProperty("--fd", `${dly.toFixed(2)}s`);
       });
 
-      heroTitle.classList.remove("is-rebuilding");
-      void heroTitle.offsetWidth;
+      chars.forEach((c, n) => c.style.setProperty("--n", n));
       heroTitle.classList.add("is-falling");
       if (underline) underline.classList.add("line-fallen");
 
-      // Hold in comedic fallen pile, then spring-rebuild cleanly!
+      // Rest in the pile, then each letter flies back and clicks into place, left to right
       setTimeout(() => {
         heroTitle.classList.remove("is-falling");
         heroTitle.classList.add("is-rebuilding");
         if (underline) underline.classList.remove("line-fallen");
-      }, 1150);
-
+      }, 1250);
       setTimeout(() => {
+        heroTitle.classList.add("is-settled"); // keeps the page-load entrance from replaying
         heroTitle.classList.remove("is-rebuilding");
         busy = false;
-      }, 2150);
+      }, 1250 + chars.length * 55 + 1000);
     };
 
     heroTitle.addEventListener("click", triggerCollapse);
@@ -84,13 +83,18 @@
   // Subtle parallax & portrait tilt
   if (!prefersReduced && window.matchMedia("(pointer: fine)").matches) {
     const pEls = document.querySelectorAll("[data-parallax]");
-    document.addEventListener("mousemove", (e) => {
-      const cx = e.clientX - window.innerWidth / 2;
-      const cy = e.clientY - window.innerHeight / 2;
+    let cx = 0, cy = 0, moveQueued = false;
+    const drift = () => {
+      moveQueued = false;
       pEls.forEach((el) => {
         const f = parseFloat(el.getAttribute("data-parallax")) || 0;
         el.style.transform = `translate(${(cx * f).toFixed(1)}px, ${(cy * f).toFixed(1)}px)`;
       });
+    };
+    document.addEventListener("mousemove", (e) => {
+      cx = e.clientX - window.innerWidth / 2;
+      cy = e.clientY - window.innerHeight / 2;
+      if (!moveQueued) { moveQueued = true; requestAnimationFrame(drift); }
     }, { passive: true });
     const stage = document.getElementById("portraitTilt");
     if (stage) {

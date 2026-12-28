@@ -33,13 +33,13 @@ window.gkTheme = (() => {
     css(`https://fonts.googleapis.com/css2?${FONTS[tpl]}&display=swap`);
     return Promise.all([css(`${base}core.css`, blockRender), css(`${base}${tpl}.css`, blockRender), js(`${base}fx.js`)]);
   };
-  return { load };
+  return { load, base, has: (tpl) => tpl === "bento" || Object.hasOwn(FONTS, tpl) };
 })();
 
 try {
   const s = JSON.parse(localStorage.getItem("gk_template_v1") || "null");
   const r = document.documentElement;
-  if (s && s.tpl) r.dataset.template = s.tpl;
-  else if (!r.dataset.template) r.dataset.template = "bento";
+  /* Styles that no longer exist fall back to the default */
+  r.dataset.template = s && window.gkTheme.has(s.tpl) ? s.tpl : "bento";
   window.gkTheme.load(r.dataset.template, true);
 } catch {}

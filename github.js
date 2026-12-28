@@ -7,7 +7,7 @@
     HTML: "#F95738", CSS: "#6366F1", Java: "#EA580C", C: "#475569",
     "Docs / Mixed": "#475569", Other: "#64748B"
   };
-  const LIGHT_LANGS = new Set(["JavaScript"]);
+  const LIGHT_LANGS = new Set(["JavaScript", "TypeScript", "Python", "HTML"]);
   const CODES = {
     JavaScript: "JS", TypeScript: "TS", Python: "PY",
     HTML: "HT", CSS: "CS", Java: "JV", C: "C",
