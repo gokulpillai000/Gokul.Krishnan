@@ -4,12 +4,13 @@
   const KEY = "gk_template_v1";
 
   const TEMPLATES = [
-    { tpl: "bento",     name: "Bento Swiss",     desc: "Architectural grid · Bricolage + Instrument Serif" },
-    { tpl: "poster",    name: "Kinetic Poster",  desc: "Color-blocked full-bleed · Unbounded + Manrope" },
-    { tpl: "minimal",   name: "Luxury Minimal",  desc: "Museum editorial · Cormorant + DM Sans" },
-    { tpl: "os",        name: "Creative OS",     desc: "High-contrast dark · Space Grotesk + JetBrains Mono" },
-    { tpl: "zine",      name: "Brutalist Zine",  desc: "Cobalt & lime zine · Syne + JetBrains Mono" },
-    { tpl: "monograph", name: "Forest Night",    desc: "Deep forest & gold · Fraunces + Outfit" }
+    { tpl: "bento" },
+    { tpl: "superman" },
+    { tpl: "batman" },
+    { tpl: "ironman" },
+    { tpl: "thor" },
+    { tpl: "hulk" },
+    { tpl: "spiderman" }
   ];
   const PROMPTS = ["next style!", "plot twist?", "click me!", "vibe shift!", "dare ya!", "remix me!"];
 
@@ -88,7 +89,7 @@
     if (saved && typeof saved.idx === "number" && saved.idx >= 0 && saved.idx < TEMPLATES.length) idx = saved.idx;
   } catch { /* ignore */ }
 
-  const EXTRA_FONTS_URL = "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;700&family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&family=Unbounded:wght@600;700;800&display=swap";
+  const EXTRA_FONTS_URL = "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Manrope:wght@400;600;700;800&family=Oswald:wght@500;600;700&family=Outfit:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&family=Unbounded:wght@600;700;800&display=swap";
   let extraFontsLoaded = false;
   const ensureTemplateFonts = (tpl) => {
     if (extraFontsLoaded || tpl === "bento") return;

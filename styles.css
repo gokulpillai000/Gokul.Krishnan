@@ -40,171 +40,6 @@
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* ---- Template 2 — KINETIC POSTER (Full-Bleed Color-Blocked Studio) ---- */
-:root[data-template="poster"] {
-  --bg: #FFF9E6;
-  --bg-alt: #F95738;
-  --surface: #FFFFFF;
-  --ink: #111111;
-  --muted: #2C2C2C;
-  --line: #111111;
-
-  --accent: #F95738;
-  --accent-btn: #111111;
-  --accent-text: #111111;
-  --accent-2: #0D9488;
-  --accent-2-deep: #065F46;
-  --accent-3: #F4B942;
-  --accent-4: #2563EB;
-  --accent-4-text: #1D4ED8;
-  --accent-soft: #FFE1D9;
-  --accent-2-soft: #CCFBF1;
-  --accent-3-soft: #FDE68A;
-  --accent-4-soft: #DBEAFE;
-
-  --r-sm: 10px; --r-md: 18px; --r-lg: 26px; --r-pill: 999px;
-  --border-w: 2.5px;
-  --shadow: 5px 5px 0 #111111;
-  --shadow-lg: 8px 8px 0 #111111;
-  --nav-bg: rgba(255, 249, 230, 0.94);
-
-  --font-display: "Unbounded", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
-}
-
-/* ---- Template 3 — LUXURY MINIMAL (Museum Gallery Monograph) ---- */
-:root[data-template="minimal"] {
-  --bg: #FCFCFA;
-  --bg-alt: #F6F5F1;
-  --surface: #FCFCFA;
-  --ink: #121210;
-  --muted: #5C5B55;
-  --line: rgba(18, 18, 16, 0.16);
-
-  --accent: #C83E26;
-  --accent-btn: #121210;
-  --accent-text: #A5311D;
-  --accent-2: #121210;
-  --accent-2-deep: #121210;
-  --accent-3: #121210;
-  --accent-4: #121210;
-  --accent-4-text: #121210;
-  --accent-soft: #F4EFEA;
-  --accent-2-soft: #F2F1EC;
-  --accent-3-soft: #F2F1EC;
-  --accent-4-soft: #F2F1EC;
-
-  --r-sm: 0px; --r-md: 2px; --r-lg: 4px; --r-pill: 999px;
-  --border-w: 1px;
-  --shadow: none; --shadow-lg: none;
-  --nav-bg: rgba(252, 252, 250, 0.9);
-
-  --font-display: "Cormorant Garamond", Georgia, serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "DM Sans", system-ui, sans-serif;
-}
-
-/* ---- Template 4 — CREATIVE OS (High-Contrast Obsidian Showcase) ---- */
-:root[data-template="os"] {
-  --bg: #09090B;
-  --bg-alt: #101014;
-  --surface: #141419;
-  --ink: #F4F4F5;
-  --muted: #A1A1AA;
-  --line: rgba(244, 244, 245, 0.13);
-
-  --accent: #FB7185;
-  --accent-btn: #E11D48;
-  --accent-text: #FDA4AF;
-  --accent-2: #10B981;
-  --accent-2-deep: #34D399;
-  --accent-3: #22D3EE;
-  --accent-4: #818CF8;
-  --accent-4-text: #A5B4FC;
-  --accent-soft: rgba(251, 113, 133, 0.15);
-  --accent-2-soft: rgba(16, 185, 129, 0.15);
-  --accent-3-soft: rgba(34, 211, 238, 0.14);
-  --accent-4-soft: rgba(129, 140, 248, 0.16);
-  --on-accent-3: #09090B;
-
-  --r-sm: 8px; --r-md: 12px; --r-lg: 18px; --r-pill: 999px;
-  --border-w: 1px;
-  --shadow: 0 0 0 1px rgba(255,255,255,0.06), 0 24px 50px -24px rgba(0,0,0,0.8);
-  --shadow-lg: 0 0 0 1px rgba(255,255,255,0.1), 0 32px 64px -24px rgba(0,0,0,0.9);
-  --nav-bg: rgba(9, 9, 11, 0.8);
-
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
-}
-
-/* ---- Template 5 — BRUTALIST ZINE (Cobalt, Acid Lime & Hot Pink) ---- */
-:root[data-template="zine"] {
-  --bg: #FFFFFF;
-  --bg-alt: #ECFCCB;
-  --surface: #FFFFFF;
-  --ink: #09090B;
-  --muted: #27272A;
-  --line: #09090B;
-
-  --accent: #EC4899;
-  --accent-btn: #2563EB;
-  --accent-text: #111111;
-  --accent-2: #2563EB;
-  --accent-2-deep: #1D4ED8;
-  --accent-3: #A3E635;
-  --accent-4: #F59E0B;
-  --accent-4-text: #111111;
-  --accent-soft: #FCE7F3;
-  --accent-2-soft: #DBEAFE;
-  --accent-3-soft: #D9F99D;
-  --accent-4-soft: #FEF3C7;
-
-  --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-pill: 0px;
-  --border-w: 3px;
-  --shadow: 6px 6px 0 #09090B;
-  --shadow-lg: 9px 9px 0 #09090B;
-  --nav-bg: rgba(255, 255, 255, 0.96);
-
-  --font-display: "Syne", system-ui, sans-serif;
-  --font-serif: "JetBrains Mono", monospace;
-  --font-sans: "JetBrains Mono", ui-monospace, monospace;
-}
-
-/* ---- Template 6 — FOREST NIGHT MONOGRAPH (Deep Forest & Warm Gold) ---- */
-:root[data-template="monograph"] {
-  --bg: #0E1612;
-  --bg-alt: #14201A;
-  --surface: #18271F;
-  --ink: #F2F4EE;
-  --muted: #B6C6B1;
-  --line: rgba(169, 189, 159, 0.22);
-
-  --accent: #F4B942;
-  --accent-btn: #B45309;
-  --accent-text: #FCD34D;
-  --accent-2: #6D8B70;
-  --accent-2-deep: #A9BD9F;
-  --accent-3: #A9BD9F;
-  --accent-4: #5EEAD4;
-  --accent-4-text: #5EEAD4;
-  --accent-soft: rgba(244, 185, 66, 0.16);
-  --accent-2-soft: rgba(109, 139, 112, 0.22);
-  --accent-3-soft: rgba(169, 189, 159, 0.16);
-  --accent-4-soft: rgba(94, 234, 212, 0.14);
-
-  --r-sm: 6px; --r-md: 12px; --r-lg: 18px; --r-pill: 999px;
-  --border-w: 1px;
-  --shadow: 0 24px 48px -24px rgba(0, 0, 0, 0.7);
-  --shadow-lg: 0 32px 64px -24px rgba(0, 0, 0, 0.82);
-  --nav-bg: rgba(14, 22, 18, 0.84);
-
-  --font-display: "Fraunces", Georgia, serif;
-  --font-serif: "Fraunces", Georgia, serif;
-  --font-sans: "Outfit", system-ui, sans-serif;
-}
-
 /* ---- BASE ---- */
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 96px; overflow-x: clip; }
@@ -1480,6 +1315,441 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-
   .detail-grid { grid-template-columns: minmax(0, 1fr); }
   .detail-grid > aside { position: static; }
 }
+
+
+/* ==========================================================================
+   Superhero-Inspired Roller Modes (100% Original Palettes & Textures)
+   Default landing stays bright "bento" | Cycle:
+   bento -> superman -> batman -> ironman -> thor -> hulk -> spiderman
+   ========================================================================== */
+
+/* ---- 1. SUPERMAN — Metropolis Sun, Royal Blue & Heroic Crimson ---- */
+:root[data-template="superman"] {
+  --bg: #EEF5FF;
+  --bg-alt: #DCEBFF;
+  --surface: #FFFFFF;
+  --ink: #0B1B3A;
+  --muted: #334A70;
+  --line: rgba(29, 78, 216, 0.22);
+
+  --accent: #DC2626;
+  --accent-btn: #B91C1C;
+  --accent-text: #B91C1C;
+  --accent-2: #1D4ED8;
+  --accent-2-deep: #1E40AF;
+  --accent-3: #F59E0B;
+  --accent-4: #0284C7;
+  --accent-4-text: #0369A1;
+  --accent-soft: #FEE2E2;
+  --accent-2-soft: #DBEAFE;
+  --accent-3-soft: #FEF3C7;
+  --accent-4-soft: #E0F2FE;
+  --nav-bg: rgba(238, 245, 255, 0.9);
+  --r-sm: 6px; --r-md: 12px; --r-lg: 18px;
+  --border-w: 1.5px;
+  --shadow: 0 12px 26px -18px rgba(29, 78, 216, 0.28);
+  --shadow-lg: 0 22px 44px -22px rgba(29, 78, 216, 0.34);
+
+  --font-display: "Oswald", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+}
+:root[data-template="superman"] .scroll-progress { background: linear-gradient(90deg, #1D4ED8, #F59E0B, #DC2626); }
+:root[data-template="superman"] .hero-bg-shapes {
+  background-image:
+    radial-gradient(circle at 82% 16%, rgba(245, 158, 11, 0.28), transparent 40%),
+    conic-gradient(from 225deg at 88% 12%, rgba(29,78,216,0.06) 0deg 20deg, transparent 20deg 40deg, rgba(29,78,216,0.06) 40deg 60deg, transparent 60deg 360deg);
+}
+:root[data-template="superman"] .blob-coral { background: #DC2626; opacity: 0.16; }
+:root[data-template="superman"] .blob-amber { background: #F59E0B; opacity: 0.24; }
+:root[data-template="superman"] .blob-teal { background: #1D4ED8; opacity: 0.16; }
+:root[data-template="superman"] .name-line { text-transform: uppercase; letter-spacing: 0.01em; font-size: clamp(3.3rem, 7.8vw, 5.9rem); }
+:root[data-template="superman"] .name-gradient .k-char { background: linear-gradient(110deg, #1D4ED8 0%, #DC2626 60%, #F59E0B 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-template="superman"] .portrait-arch { background: linear-gradient(160deg, #DBEAFE 0%, #93C5FD 65%, #FEF3C7 130%); border: 2px solid #1D4ED8; }
+:root[data-template="superman"] .stage-offset { background: #DC2626; }
+:root[data-template="superman"] .stage-sun { display: block; background: #F59E0B; opacity: 0.85; }
+:root[data-template="superman"] .island-nav { border: 1.5px solid rgba(29, 78, 216, 0.35); }
+:root[data-template="superman"] .island-link.active { background: #1D4ED8; color: #FFFFFF; }
+:root[data-template="superman"] .roller-prompt { background: #1D4ED8; color: #FEF08A; }
+:root[data-template="superman"] .portal-projects { background: #1D4ED8; color: #FFFFFF; }
+:root[data-template="superman"] .portal-github { background: #B91C1C; color: #FFFFFF; }
+:root[data-template="superman"] .contact-banner { background: linear-gradient(125deg, #1E3A8A 0%, #1D4ED8 58%, #B91C1C 135%); }
+:root[data-template="superman"] .page-hero {
+  background: linear-gradient(125deg, #EFF6FF 0%, #DBEAFE 70%, #FEF3C7 130%);
+}
+:root[data-template="superman"] .exhibit-stamp { background: #1D4ED8; color: #FEF08A; border-color: #0B1B3A; }
+:root[data-template="superman"] .card-amber { background: #FEF3C7; }
+:root[data-template="superman"] .card-teal { background: #DBEAFE; }
+:root[data-template="superman"] .card-coral { background: #FEE2E2; }
+:root[data-template="superman"] .card-sky { background: #E0F2FE; }
+
+/* ---- 2. BATMAN — Gotham Noir, Obsidian & Signal Amber Gold ---- */
+:root[data-template="batman"] {
+  --bg: #0A0B0E;
+  --bg-alt: #101218;
+  --surface: #151821;
+  --ink: #F5F3EC;
+  --muted: #A1A8B6;
+  --line: rgba(245, 197, 24, 0.22);
+
+  --accent: #F5C518;
+  --accent-btn: #F5C518;
+  --accent-text: #F5C518;
+  --accent-2: #94A3B8;
+  --accent-2-deep: #E2E8F0;
+  --accent-3: #F5C518;
+  --accent-4: #64748B;
+  --accent-4-text: #CBD5E1;
+  --accent-soft: rgba(245, 197, 24, 0.14);
+  --accent-2-soft: rgba(148, 163, 184, 0.14);
+  --accent-3-soft: rgba(245, 197, 24, 0.16);
+  --accent-4-soft: rgba(100, 116, 139, 0.18);
+  --nav-bg: rgba(10, 11, 14, 0.88);
+  --r-sm: 3px; --r-md: 6px; --r-lg: 10px;
+  --border-w: 1px;
+  --shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.85);
+  --shadow-lg: 0 32px 64px -24px rgba(0, 0, 0, 0.92);
+
+  --font-display: "Oswald", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+:root[data-template="batman"] .scroll-progress { background: linear-gradient(90deg, #475569, #F5C518, #FFF7CC); }
+:root[data-template="batman"] .hero-bg-shapes {
+  background-image:
+    radial-gradient(ellipse 46% 52% at 76% 18%, rgba(245, 197, 24, 0.2), transparent 62%),
+    repeating-linear-gradient(112deg, rgba(255, 255, 255, 0.03) 0px 1px, transparent 1px 28px);
+}
+:root[data-template="batman"] .blob { opacity: 0.12; }
+:root[data-template="batman"] .blob-coral,
+:root[data-template="batman"] .blob-amber { background: #F5C518; }
+:root[data-template="batman"] .blob-teal { background: #334155; }
+:root[data-template="batman"] .name-line { text-transform: uppercase; letter-spacing: 0.015em; font-size: clamp(3.3rem, 7.8vw, 5.9rem); }
+:root[data-template="batman"] .name-gradient .k-char { background: linear-gradient(115deg, #F5F3EC 0%, #CBD5E1 48%, #F5C518 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-template="batman"] .island-cta,
+:root[data-template="batman"] .btn-coral,
+:root[data-template="batman"] .btn-teal,
+:root[data-template="batman"] .roller-prompt { background: #F5C518; color: #0A0B0E; }
+:root[data-template="batman"] .island-link.active { background: #F5C518; color: #0A0B0E; }
+:root[data-template="batman"] .portrait-arch { background: linear-gradient(165deg, #1E222E 0%, #0A0B0E 85%); border: 1.5px solid rgba(245, 197, 24, 0.52); }
+:root[data-template="batman"] .stage-offset { background: transparent; border: 1.5px solid #F5C518; }
+:root[data-template="batman"] .stage-sun { display: block; background: #F5C518; opacity: 0.24; filter: blur(36px); }
+:root[data-template="batman"] .float-sticker { color: #F5F3EC; border-color: rgba(245, 197, 24, 0.45); }
+:root[data-template="batman"] .portal-projects { background: #14171F; color: #F5F3EC; border-right: 1px solid rgba(245, 197, 24, 0.28); }
+:root[data-template="batman"] .portal-github { background: #F5C518; color: #0A0B0E; }
+:root[data-template="batman"] .contact-banner { background: linear-gradient(135deg, #11131A 0%, #1F2430 62%, #3D3208 135%); border-color: rgba(245, 197, 24, 0.4); }
+:root[data-template="batman"] .page-hero {
+  background-image:
+    radial-gradient(circle at 84% 16%, rgba(245, 197, 24, 0.16), transparent 44%),
+    repeating-linear-gradient(112deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 28px);
+}
+:root[data-template="batman"] .exhibit-stamp { background: #F5C518; color: #0A0B0E; border-color: #F5C518; }
+:root[data-template="batman"] .chip-amber,
+:root[data-template="batman"] .s-pill.t-familiar { color: #FDE047; }
+:root[data-template="batman"] .art-links a,
+:root[data-template="batman"] .repo-card-actions,
+:root[data-template="batman"] .gh-event-left a,
+:root[data-template="batman"] .gh-live-badge { color: #F5C518; }
+:root[data-template="batman"] .stamp-owned { color: #F5C518; }
+:root[data-template="batman"] .stamp-fork { color: #CBD5E1; }
+:root[data-template="batman"] .c-amber { color: #FDE047; }
+:root[data-template="batman"] .deck-dot.active { background: #F5C518; }
+:root[data-template="batman"] .gk-sdot.active { background: #F5C518; }
+:root[data-template="batman"] :focus-visible { outline-color: #F5C518; }
+:root[data-template="batman"] .theme-roller-btn { color: #F5F3EC; }
+:root[data-template="batman"] .gk-spread { border-color: rgba(245, 197, 24, 0.55); }
+:root[data-template="batman"] .detail-card { border-top-color: #F5C518; }
+:root[data-template="batman"] .ledger-scroll { border-top-color: #F5C518; }
+:root[data-template="batman"] .repo-index { border-top-color: #F5C518; }
+:root[data-template="batman"] .exhibit-aside { border-top-color: #F5C518; }
+:root[data-template="batman"] .gh-rail { border-top-color: rgba(245, 197, 24, 0.55); }
+
+/* ---- 3. IRON MAN — Stark Armor Crimson, Machined Gold & Arc Cyan ---- */
+:root[data-template="ironman"] {
+  --bg: #110B0D;
+  --bg-alt: #180F12;
+  --surface: #201317;
+  --ink: #F8F4EE;
+  --muted: #C2B4B0;
+  --line: rgba(251, 191, 36, 0.25);
+
+  --accent: #FBBF24;
+  --accent-btn: #C81D25;
+  --accent-text: #FBBF24;
+  --accent-2: #38BDF8;
+  --accent-2-deep: #7DD3FC;
+  --accent-3: #FBBF24;
+  --accent-4: #38BDF8;
+  --accent-4-text: #7DD3FC;
+  --accent-soft: rgba(200, 29, 37, 0.22);
+  --accent-2-soft: rgba(56, 189, 248, 0.16);
+  --accent-3-soft: rgba(251, 191, 36, 0.16);
+  --accent-4-soft: rgba(56, 189, 248, 0.16);
+  --nav-bg: rgba(17, 11, 13, 0.88);
+  --r-sm: 4px; --r-md: 10px; --r-lg: 14px;
+  --border-w: 1px;
+  --shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.82);
+  --shadow-lg: 0 28px 64px -24px rgba(56, 189, 248, 0.2);
+
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+}
+:root[data-template="ironman"] .scroll-progress { background: linear-gradient(90deg, #C81D25, #FBBF24, #38BDF8); }
+:root[data-template="ironman"] .hero-bg-shapes {
+  background-image:
+    radial-gradient(circle at 75% 48%, rgba(56, 189, 248, 0.2), transparent 36%),
+    linear-gradient(to right, rgba(56, 189, 248, 0.055) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(251, 191, 36, 0.05) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+}
+:root[data-template="ironman"] .blob-coral { background: #C81D25; opacity: 0.28; }
+:root[data-template="ironman"] .blob-amber { background: #FBBF24; opacity: 0.16; }
+:root[data-template="ironman"] .blob-teal { background: #38BDF8; opacity: 0.22; }
+:root[data-template="ironman"] .name-gradient .k-char { background: linear-gradient(110deg, #FBBF24 0%, #EF4444 58%, #38BDF8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-template="ironman"] .island-nav { border: 1px solid rgba(251, 191, 36, 0.35); }
+:root[data-template="ironman"] .island-link.active { background: #C81D25; color: #FFFFFF; }
+:root[data-template="ironman"] .btn-teal { background: #38BDF8; color: #0B1218; }
+:root[data-template="ironman"] .roller-prompt { background: #C81D25; color: #FEF08A; }
+:root[data-template="ironman"] .portrait-arch { background: radial-gradient(circle at 50% 42%, rgba(56, 189, 248, 0.28), #2B0B0E 66%, #110B0D 100%); border: 1.5px solid rgba(56, 189, 248, 0.65); }
+:root[data-template="ironman"] .stage-offset { background: linear-gradient(160deg, #C81D25, #FBBF24); opacity: 0.9; }
+:root[data-template="ironman"] .stage-sun { display: block; background: #38BDF8; opacity: 0.22; filter: blur(34px); }
+:root[data-template="ironman"] .portal-projects { background: linear-gradient(135deg, #7F1D1D, #C81D25); color: #FFFFFF; border-right: 1px solid rgba(251, 191, 36, 0.35); }
+:root[data-template="ironman"] .portal-github { background: linear-gradient(135deg, #0C2538, #111827); color: #E0F2FE; }
+:root[data-template="ironman"] .contact-banner { background: linear-gradient(125deg, #5A0F14 0%, #991B1B 52%, #0C3A52 135%); border-color: rgba(251, 191, 36, 0.4); }
+:root[data-template="ironman"] .page-hero {
+  background-image:
+    radial-gradient(circle at 86% 24%, rgba(56, 189, 248, 0.16), transparent 44%),
+    linear-gradient(to right, rgba(251, 191, 36, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(251, 191, 36, 0.045) 1px, transparent 1px);
+  background-size: auto, 48px 48px, 48px 48px;
+}
+:root[data-template="ironman"] .exhibit-stamp { background: rgba(56, 189, 248, 0.15); color: #7DD3FC; border-color: #38BDF8; }
+:root[data-template="ironman"] .chip-amber,
+:root[data-template="ironman"] .s-pill.t-familiar { color: #FDE047; }
+:root[data-template="ironman"] .art-links a,
+:root[data-template="ironman"] .repo-card-actions,
+:root[data-template="ironman"] .gh-event-left a,
+:root[data-template="ironman"] .gh-live-badge { color: #38BDF8; }
+:root[data-template="ironman"] .stamp-owned { color: #38BDF8; }
+:root[data-template="ironman"] .stamp-fork { color: #FBBF24; }
+:root[data-template="ironman"] .c-amber { color: #FBBF24; }
+:root[data-template="ironman"] :focus-visible { outline-color: #38BDF8; }
+:root[data-template="ironman"] .detail-card { border-top-color: #FBBF24; }
+:root[data-template="ironman"] .exhibit-aside,
+:root[data-template="ironman"] .ledger-scroll,
+:root[data-template="ironman"] .repo-index { border-top-color: #FBBF24; }
+
+/* ---- 4. THOR — Asgard Storm Indigo, Nordic Silver, Lightning & Bronze ---- */
+:root[data-template="thor"] {
+  --bg: #0B1020;
+  --bg-alt: #10172C;
+  --surface: #162038;
+  --ink: #F1F5F9;
+  --muted: #B2C0D8;
+  --line: rgba(148, 197, 255, 0.22);
+
+  --accent: #7DD3FC;
+  --accent-btn: #D9A441;
+  --accent-text: #7DD3FC;
+  --accent-2: #D9A441;
+  --accent-2-deep: #F3C669;
+  --accent-3: #CBD5E1;
+  --accent-4: #38BDF8;
+  --accent-4-text: #7DD3FC;
+  --accent-soft: rgba(125, 211, 252, 0.14);
+  --accent-2-soft: rgba(217, 164, 65, 0.18);
+  --accent-3-soft: rgba(203, 213, 225, 0.14);
+  --accent-4-soft: rgba(56, 189, 248, 0.16);
+  --nav-bg: rgba(11, 16, 32, 0.88);
+  --r-sm: 4px; --r-md: 10px; --r-lg: 16px;
+  --border-w: 1px;
+  --shadow: 0 24px 48px -22px rgba(0, 0, 0, 0.82);
+  --shadow-lg: 0 32px 64px -24px rgba(125, 211, 252, 0.2);
+
+  --font-display: "Cinzel", Georgia, serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Outfit", system-ui, sans-serif;
+}
+:root[data-template="thor"] .scroll-progress { background: linear-gradient(90deg, #F43F5E, #FBBF24, #22C55E, #38BDF8, #A855F7); }
+:root[data-template="thor"] .hero-bg-shapes {
+  background-image:
+    radial-gradient(ellipse 50% 42% at 72% 18%, rgba(125, 211, 252, 0.24), transparent 58%),
+    linear-gradient(128deg, transparent 46%, rgba(186, 230, 253, 0.08) 48%, transparent 50%);
+}
+:root[data-template="thor"] .blob-coral { background: #38BDF8; opacity: 0.18; }
+:root[data-template="thor"] .blob-amber { background: #D9A441; opacity: 0.16; }
+:root[data-template="thor"] .blob-teal { background: #6366F1; opacity: 0.16; }
+:root[data-template="thor"] .name-line { font-size: clamp(2.5rem, 5.8vw, 4.4rem); letter-spacing: 0.02em; }
+:root[data-template="thor"] .name-gradient .k-char { background: linear-gradient(110deg, #F1F5F9 0%, #7DD3FC 55%, #D9A441 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-template="thor"] .island-cta,
+:root[data-template="thor"] .btn-coral,
+:root[data-template="thor"] .btn-teal,
+:root[data-template="thor"] .roller-prompt { background: #D9A441; color: #0B1020; }
+:root[data-template="thor"] .island-link.active { background: #7DD3FC; color: #0B1020; }
+:root[data-template="thor"] .portrait-arch { background: linear-gradient(160deg, #1E2E52 0%, #0B1020 88%); border: 1.5px solid #D9A441; }
+:root[data-template="thor"] .stage-offset { background: transparent; border: 1.5px solid #7DD3FC; }
+:root[data-template="thor"] .stage-sun { display: block; background: #7DD3FC; opacity: 0.2; filter: blur(36px); }
+:root[data-template="thor"] .portal-projects { background: linear-gradient(135deg, #182747, #0F172A); color: #F1F5F9; border-right: 1px solid rgba(217, 164, 65, 0.35); }
+:root[data-template="thor"] .portal-github { background: linear-gradient(135deg, #4A3512, #1D1508); color: #FEF3C7; }
+:root[data-template="thor"] .contact-banner { background: linear-gradient(125deg, #0F1B38 0%, #1E3A5F 56%, #4F3A14 135%); border-color: rgba(217, 164, 65, 0.45); }
+:root[data-template="thor"] .page-hero {
+  background-image:
+    radial-gradient(circle at 80% 18%, rgba(125, 211, 252, 0.18), transparent 46%),
+    radial-gradient(circle at 18% 82%, rgba(217, 164, 65, 0.12), transparent 48%);
+}
+:root[data-template="thor"] .exhibit-stamp { background: rgba(217, 164, 65, 0.18); color: #F3C669; border-color: #D9A441; }
+:root[data-template="thor"] .chip-amber,
+:root[data-template="thor"] .s-pill.t-familiar { color: #FDE68A; }
+:root[data-template="thor"] .art-links a,
+:root[data-template="thor"] .repo-card-actions,
+:root[data-template="thor"] .gh-event-left a,
+:root[data-template="thor"] .gh-live-badge { color: #7DD3FC; }
+:root[data-template="thor"] .stamp-owned { color: #7DD3FC; }
+:root[data-template="thor"] .stamp-fork { color: #F3C669; }
+:root[data-template="thor"] .c-amber { color: #F3C669; }
+:root[data-template="thor"] :focus-visible { outline-color: #7DD3FC; }
+:root[data-template="thor"] .detail-card { border-top-color: #D9A441; }
+:root[data-template="thor"] .exhibit-aside,
+:root[data-template="thor"] .ledger-scroll,
+:root[data-template="thor"] .repo-index { border-top-color: #D9A441; }
+
+/* ---- 5. HULK — Gamma Lab Emerald & Shredded Violet Brutalism ---- */
+:root[data-template="hulk"] {
+  --bg: #090F0B;
+  --bg-alt: #0E1812;
+  --surface: #122017;
+  --ink: #F0FDF4;
+  --muted: #A7C7B2;
+  --line: #22C55E;
+
+  --accent: #22C55E;
+  --accent-btn: #22C55E;
+  --accent-text: #4ADE80;
+  --accent-2: #A855F7;
+  --accent-2-deep: #D8B4FE;
+  --accent-3: #22C55E;
+  --accent-4: #A855F7;
+  --accent-4-text: #D8B4FE;
+  --accent-soft: rgba(34, 197, 94, 0.16);
+  --accent-2-soft: rgba(124, 58, 237, 0.24);
+  --accent-3-soft: rgba(34, 197, 94, 0.18);
+  --accent-4-soft: rgba(124, 58, 237, 0.24);
+  --nav-bg: rgba(9, 15, 11, 0.94);
+  --r-sm: 0px; --r-md: 0px; --r-lg: 0px; --r-pill: 0px;
+  --border-w: 2.5px;
+  --shadow: 6px 6px 0 #7C3AED;
+  --shadow-lg: 8px 8px 0 #22C55E;
+
+  --font-display: "Unbounded", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+}
+:root[data-template="hulk"] .scroll-progress { background: linear-gradient(90deg, #22C55E, #84CC16, #7C3AED); }
+:root[data-template="hulk"] .hero-bg-shapes {
+  background-image: radial-gradient(circle at 74% 38%, rgba(34, 197, 94, 0.24), transparent 46%),
+                    radial-gradient(circle at 15% 80%, rgba(124, 58, 237, 0.22), transparent 48%);
+}
+:root[data-template="hulk"] .blob { opacity: 0.15; }
+:root[data-template="hulk"] .name-line { text-transform: uppercase; letter-spacing: -0.04em; font-size: clamp(2.1rem, 4.8vw, 3.8rem); }
+:root[data-template="hulk"] .name-gradient .k-char { background: linear-gradient(110deg, #86EFAC 0%, #22C55E 52%, #A855F7 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-template="hulk"] .island-nav { border: 2.5px solid #22C55E; box-shadow: 5px 5px 0 #7C3AED; }
+:root[data-template="hulk"] .island-cta,
+:root[data-template="hulk"] .btn-coral,
+:root[data-template="hulk"] .roller-prompt { background: #22C55E; color: #090F0B; }
+:root[data-template="hulk"] .btn-teal { background: #7C3AED; color: #FFFFFF; }
+:root[data-template="hulk"] .island-link.active { background: #22C55E; color: #090F0B; }
+:root[data-template="hulk"] .portrait-arch { background: linear-gradient(160deg, #14532D 0%, #090F0B 90%); border: 3px solid #22C55E; }
+:root[data-template="hulk"] .stage-offset { background: #7C3AED; border: 3px solid #22C55E; }
+:root[data-template="hulk"] .stage-sun { display: block; border-radius: 0; background: #22C55E; opacity: 0.2; filter: blur(28px); }
+:root[data-template="hulk"] .portal-projects { background: #14532D; color: #F0FDF4; border-right: 3px solid #22C55E; }
+:root[data-template="hulk"] .portal-github { background: #5B21B6; color: #FFFFFF; }
+:root[data-template="hulk"] .contact-banner { background: linear-gradient(125deg, #14532D 0%, #090F0B 56%, #4C1D95 135%); }
+:root[data-template="hulk"] .exhibit-stamp { background: #7C3AED; color: #F0FDF4; border-color: #22C55E; }
+:root[data-template="hulk"] .art-card { box-shadow: 5px 5px 0 #7C3AED; }
+:root[data-template="hulk"] .art-card:hover { box-shadow: 8px 8px 0 #22C55E; }
+:root[data-template="hulk"] .gk-spread { box-shadow: 10px 10px 0 #7C3AED; border-color: #22C55E; }
+:root[data-template="hulk"] .chip-amber,
+:root[data-template="hulk"] .s-pill.t-familiar { color: #86EFAC; }
+:root[data-template="hulk"] .art-links a,
+:root[data-template="hulk"] .repo-card-actions,
+:root[data-template="hulk"] .gh-event-left a,
+:root[data-template="hulk"] .gh-live-badge { color: #4ADE80; }
+:root[data-template="hulk"] .stamp-owned { color: #4ADE80; }
+:root[data-template="hulk"] .stamp-fork { color: #C4B5FD; }
+:root[data-template="hulk"] .c-amber { color: #4ADE80; }
+:root[data-template="hulk"] .m-tile { border: 2px solid #090F0B; border-radius: 0; }
+:root[data-template="hulk"] .deck-dot.active,
+:root[data-template="hulk"] .gk-sdot.active { background: #22C55E; }
+:root[data-template="hulk"] :focus-visible { outline-color: #22C55E; }
+
+/* ---- 6. SPIDER-MAN — Bright Comic Newsprint, Scarlet & Cobalt Halftone ---- */
+:root[data-template="spiderman"] {
+  --bg: #FAF8F2;
+  --bg-alt: #FEE2E2;
+  --surface: #FFFFFF;
+  --ink: #111111;
+  --muted: #2B2B2B;
+  --line: #111111;
+
+  --accent: #E11D48;
+  --accent-btn: #BE123C;
+  --accent-text: #BE123C;
+  --accent-2: #1D4ED8;
+  --accent-2-deep: #1E3A8A;
+  --accent-3: #FACC15;
+  --accent-4: #1D4ED8;
+  --accent-4-text: #1E3A8A;
+  --accent-soft: #FFE4E6;
+  --accent-2-soft: #DBEAFE;
+  --accent-3-soft: #FEF08A;
+  --accent-4-soft: #DBEAFE;
+  --nav-bg: rgba(250, 248, 242, 0.96);
+  --r-sm: 6px; --r-md: 12px; --r-lg: 18px;
+  --border-w: 2.5px;
+  --shadow: 5px 5px 0 #111111;
+  --shadow-lg: 8px 8px 0 #111111;
+
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Manrope", system-ui, sans-serif;
+}
+:root[data-template="spiderman"] .scroll-progress { background: linear-gradient(90deg, #E11D48, #1D4ED8, #FACC15); }
+:root[data-template="spiderman"] .hero-bg-shapes {
+  background-image: radial-gradient(rgba(29, 78, 216, 0.14) 1.5px, transparent 1.5px);
+  background-size: 16px 16px;
+}
+:root[data-template="spiderman"] .blob-coral { background: #E11D48; opacity: 0.16; }
+:root[data-template="spiderman"] .blob-amber { background: #FACC15; opacity: 0.2; }
+:root[data-template="spiderman"] .blob-teal { background: #1D4ED8; opacity: 0.16; }
+:root[data-template="spiderman"] .name-line { text-transform: uppercase; letter-spacing: -0.04em; font-size: clamp(2.45rem, 5.8vw, 4.5rem); }
+:root[data-template="spiderman"] .name-gradient .k-char { background: linear-gradient(110deg, #E11D48 0%, #1D4ED8 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+:root[data-template="spiderman"] .island-nav { border: 2.5px solid #111111; box-shadow: 4px 4px 0 #111111; }
+:root[data-template="spiderman"] .island-link.active { background: #E11D48; color: #FFFFFF; }
+:root[data-template="spiderman"] .roller-prompt { background: #FACC15; color: #111111; border: 2px solid #111111; }
+:root[data-template="spiderman"] .portrait-arch { background: linear-gradient(155deg, #DBEAFE 0%, #E11D48 128%); border: 3px solid #111111; }
+:root[data-template="spiderman"] .stage-offset { background: #1D4ED8; border: 2.5px solid #111111; }
+:root[data-template="spiderman"] .stage-sun { display: block; background: #FACC15; border: 2.5px solid #111111; }
+:root[data-template="spiderman"] .float-sticker { border: 2.5px solid #111111; box-shadow: 3px 3px 0 #111111; color: #111111; background: #FEF08A; }
+:root[data-template="spiderman"] .portal-projects { background: #BE123C; color: #FFFFFF; border-right: 3px solid #111111; }
+:root[data-template="spiderman"] .portal-github { background: #1D4ED8; color: #FFFFFF; }
+:root[data-template="spiderman"] .contact-banner { background: linear-gradient(125deg, #BE123C 0%, #1D4ED8 120%); }
+:root[data-template="spiderman"] .page-hero {
+  background-color: #DBEAFE;
+  background-image: radial-gradient(rgba(225, 29, 72, 0.14) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+}
+:root[data-template="spiderman"] .exhibit-stamp { background: #FACC15; color: #111111; border: 2px solid #111111; }
+:root[data-template="spiderman"] .art-card { border: 2.5px solid #111111; box-shadow: 5px 5px 0 #111111; }
+:root[data-template="spiderman"] .art-card:hover { box-shadow: 9px 9px 0 #E11D48; }
+:root[data-template="spiderman"] .gk-spread { border: 3px solid #111111; box-shadow: 12px 12px 0 #1D4ED8; }
+:root[data-template="spiderman"] .chip { color: #111111; border: 1.5px solid #111111; }
+:root[data-template="spiderman"] .s-pill { color: #111111; border: 2px solid #111111; }
+:root[data-template="spiderman"] .m-tile { border: 2px solid #111111; }
+:root[data-template="spiderman"] .card-amber { background: #FEF08A; }
+:root[data-template="spiderman"] .card-teal { background: #DBEAFE; }
+:root[data-template="spiderman"] .card-coral { background: #FFE4E6; }
+:root[data-template="spiderman"] .card-sky { background: #E0F2FE; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
