@@ -500,7 +500,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-
 :root[data-template="zine"] .portrait-arch { background: var(--accent-2-soft); border: 3px solid #09090B; }
 :root[data-template="monograph"] .portrait-arch { background: linear-gradient(160deg, #1B2D21, #0E1612); }
 
-.hero-portrait-img { position: relative; z-index: 2; width: 88%; height: auto; max-height: 95%; object-fit: contain; object-position: bottom center; }
+.hero-portrait-img { position: relative; z-index: 2; width: 88%; height: auto; max-height: 95%; object-fit: contain; object-position: bottom center; transform: translateX(8%); }
 .float-sticker {
   position: absolute; z-index: 4; display: inline-flex; align-items: center; gap: 0.45rem;
   background: var(--surface); border: var(--border-w) solid var(--line);
