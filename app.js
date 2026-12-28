@@ -455,4 +455,274 @@
       }
     });
   });
+
+  // --- Live GitHub Repositories & Activity (Official Public REST API) ---
+  const GH_USER = "gokulpillai000";
+  const GH_CACHE_KEY = "gk_github_live_v1";
+  const GH_TTL_MS = 15 * 60 * 1000;
+  const LANG_COLORS = {
+    JavaScript: "#F4B942",
+    TypeScript: "#0EA5E9",
+    Python: "#0D9488",
+    HTML: "#F95738",
+    CSS: "#6366F1",
+    Java: "#EA580C",
+    C: "#475569",
+    Other: "#94A3B8"
+  };
+
+  let ghState = {
+    tab: "repos",
+    lang: "All",
+    query: "",
+    data: null
+  };
+
+  const relTime = (iso) => {
+    if (!iso) return "";
+    const diff = Math.max(0, Date.now() - new Date(iso).getTime());
+    const min = Math.floor(diff / 60000);
+    if (min < 1) return "Just now";
+    if (min < 60) return `${min}m ago`;
+    const hr = Math.floor(min / 60);
+    if (hr < 24) return `${hr}h ago`;
+    const day = Math.floor(hr / 24);
+    if (day < 30) return `${day}d ago`;
+    const mo = Math.floor(day / 30);
+    if (mo < 12) return `${mo}mo ago`;
+    return `${Math.floor(mo / 12)}y ago`;
+  };
+
+  const esc = (str) =>
+    String(str ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  const eventSummary = (ev) => {
+    const repo = ev.repo?.name || "";
+    const url = `https://github.com/${repo}`;
+    const p = ev.payload || {};
+    switch (ev.type) {
+      case "PushEvent": {
+        const n = p.size || (p.commits ? p.commits.length : 1);
+        return { dot: "#0D9488", text: `Pushed ${n} commit${n === 1 ? "" : "s"} to <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(repo)}</a>` };
+      }
+      case "CreateEvent":
+        return { dot: "#F4B942", text: `Created ${esc(p.ref_type || "item")} ${p.ref ? `<code>${esc(p.ref)}</code> in ` : ""}<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(repo)}</a>` };
+      case "PullRequestEvent":
+        return { dot: "#0EA5E9", text: `${esc((p.action || "updated").replace(/^./, (m) => m.toUpperCase()))} PR in <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(repo)}</a>` };
+      case "IssuesEvent":
+        return { dot: "#F95738", text: `${esc((p.action || "updated").replace(/^./, (m) => m.toUpperCase()))} issue in <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(repo)}</a>` };
+      case "IssueCommentEvent":
+        return { dot: "#F95738", text: `Commented on <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(repo)}</a>` };
+      case "WatchEvent":
+        return { dot: "#F4B942", text: `Starred <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(repo)}</a>` };
+      case "ForkEvent":
+        return { dot: "#0EA5E9", text: `Forked <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(repo)}</a>` };
+      default:
+        return { dot: "#94A3B8", text: `Activity (${esc(ev.type.replace("Event", ""))}) on <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(repo)}</a>` };
+    }
+  };
+
+  const getCollabRepos = (events) => {
+    const map = new Map();
+    events.forEach((ev) => {
+      const full = ev.repo?.name;
+      if (!full || full.toLowerCase().startsWith(`${GH_USER.toLowerCase()}/`)) return;
+      if (!map.has(full)) {
+        map.set(full, { full_name: full, count: 0, last_at: ev.created_at, last_type: ev.type });
+      }
+      const item = map.get(full);
+      item.count += 1;
+      if (ev.created_at > item.last_at) {
+        item.last_at = ev.created_at;
+        item.last_type = ev.type;
+      }
+    });
+    return Array.from(map.values()).sort((a, b) => b.last_at.localeCompare(a.last_at));
+  };
+
+  const renderGhLangBar = (repos) => {
+    const wrap = document.getElementById("ghLangWrap");
+    const bar = document.getElementById("ghLangBar");
+    const legend = document.getElementById("ghLangLegend");
+    const counts = {};
+    repos.forEach((r) => {
+      if (!r.language) return;
+      counts[r.language] = (counts[r.language] || 0) + 1;
+    });
+    const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+    const total = entries.reduce((sum, [, n]) => sum + n, 0);
+    if (!total) { wrap.hidden = true; return; }
+    wrap.hidden = false;
+    bar.innerHTML = entries
+      .map(([lang, n]) => `<div class="gh-lang-seg" style="width:${((n / total) * 100).toFixed(1)}%;background:${LANG_COLORS[lang] || LANG_COLORS.Other}" title="${esc(lang)}: ${n} repo${n === 1 ? "" : "s"}"></div>`)
+      .join("");
+    legend.innerHTML = entries
+      .map(([lang, n]) => `<span><i class="gh-lang-dot" style="background:${LANG_COLORS[lang] || LANG_COLORS.Other}"></i>${esc(lang)} (${n})</span>`)
+      .join("");
+  };
+
+  const renderGhLangPills = (repos) => {
+    const box = document.getElementById("ghLangFilters");
+    if (ghState.tab !== "repos") { box.innerHTML = ""; return; }
+    const langs = ["All", ...new Set(repos.map((r) => r.language).filter(Boolean))];
+    box.innerHTML = langs
+      .map((l) => `<button type="button" class="gh-lang-pill ${ghState.lang === l ? "active" : ""}" data-gh-lang="${esc(l)}">${esc(l)}</button>`)
+      .join("");
+    box.querySelectorAll("[data-gh-lang]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        ghState.lang = btn.dataset.ghLang;
+        renderGhView();
+      });
+    });
+  };
+
+  const renderGhView = () => {
+    const content = document.getElementById("ghContent");
+    const searchWrap = document.getElementById("ghSearchWrap");
+    if (!ghState.data) return;
+
+    const { user, repos, events, fetchedAt } = ghState.data;
+    const collab = getCollabRepos(events);
+
+    document.getElementById("ghStatRepos").textContent = user?.public_repos ?? repos.length;
+    document.getElementById("ghStatCollab").textContent = collab.length;
+    document.getElementById("ghStatEvents").textContent = events.length;
+    document.getElementById("ghStatFollowers").textContent = user?.followers ?? 0;
+    document.getElementById("ghUpdatedAt").textContent = `Synced ${relTime(fetchedAt)}`;
+
+    renderGhLangBar(repos);
+    renderGhLangPills(repos);
+    searchWrap.hidden = ghState.tab !== "repos";
+
+    if (ghState.tab === "repos") {
+      const q = ghState.query.trim().toLowerCase();
+      const list = repos.filter((r) => {
+        const matchLang = ghState.lang === "All" || r.language === ghState.lang;
+        const matchQ = !q || r.name.toLowerCase().includes(q) || (r.description || "").toLowerCase().includes(q) || (r.language || "").toLowerCase().includes(q);
+        return matchLang && matchQ;
+      });
+      if (!list.length) {
+        content.innerHTML = `<div class="gh-empty">No matching public repositories found.</div>`;
+        return;
+      }
+      content.innerHTML = `<div class="gh-repo-grid">${list
+        .map((r) => {
+          const lang = r.language || "Mixed";
+          const color = LANG_COLORS[r.language] || LANG_COLORS.Other;
+          return `
+          <article class="gh-repo-card">
+            <div class="gh-repo-top">
+              <a class="gh-repo-name" href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a>
+              <span class="gh-repo-badge">${r.fork ? "Fork" : "Public"}</span>
+            </div>
+            <p class="gh-repo-desc">${r.description ? esc(r.description) : "Repository synced live from GitHub."}</p>
+            <div class="gh-repo-meta">
+              <span><i class="gh-lang-dot" style="background:${color}"></i>${esc(lang)}</span>
+              <span>★ ${r.stargazers_count || 0}</span>
+              <span>⑂ ${r.forks_count || 0}</span>
+              <span>${relTime(r.pushed_at)}</span>
+            </div>
+            <div class="gh-repo-links">
+              <a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+              ${r.homepage ? `<a href="${esc(r.homepage)}" target="_blank" rel="noopener noreferrer">Live Site ↗</a>` : ""}
+            </div>
+          </article>`;
+        })
+        .join("")}</div>`;
+    } else if (ghState.tab === "collab") {
+      if (!collab.length) {
+        content.innerHTML = `<div class="gh-empty">No public external/collaborator repository activity in the latest GitHub public events window. When you push, open a PR, or interact with a public collaborator repo, it appears here automatically.<br /><br /><a href="https://github.com/${GH_USER}" target="_blank" rel="noopener noreferrer">View GitHub profile ↗</a></div>`;
+        return;
+      }
+      content.innerHTML = `<div class="gh-repo-grid">${collab
+        .map(
+          (c) => `
+        <article class="gh-repo-card">
+          <div class="gh-repo-top">
+            <a class="gh-repo-name" href="https://github.com/${esc(c.full_name)}" target="_blank" rel="noopener noreferrer">${esc(c.full_name)}</a>
+            <span class="gh-repo-badge badge-ext">Collab / External</span>
+          </div>
+          <p class="gh-repo-desc">${c.count} recent public interaction${c.count === 1 ? "" : "s"} (latest: ${esc(c.last_type.replace("Event", ""))}).</p>
+          <div class="gh-repo-meta"><span>Last active ${relTime(c.last_at)}</span></div>
+          <div class="gh-repo-links"><a href="https://github.com/${esc(c.full_name)}" target="_blank" rel="noopener noreferrer">Open repo ↗</a></div>
+        </article>`
+        )
+        .join("")}</div>`;
+    } else {
+      if (!events.length) {
+        content.innerHTML = `<div class="gh-empty">No recent public events returned by GitHub right now. <a href="https://github.com/${GH_USER}" target="_blank" rel="noopener noreferrer">View full contribution graph on GitHub ↗</a></div>`;
+        return;
+      }
+      content.innerHTML = `<div class="gh-events-list">${events
+        .slice(0, 15)
+        .map((ev) => {
+          const s = eventSummary(ev);
+          return `<div class="gh-event-row"><div class="gh-event-left"><span class="gh-ev-dot" style="background:${s.dot}"></span><span class="gh-event-text">${s.text}</span></div><span class="gh-event-time">${relTime(ev.created_at)}</span></div>`;
+        })
+        .join("")}</div>`;
+    }
+  };
+
+  const loadGitHubData = async (force = false) => {
+    const content = document.getElementById("ghContent");
+    if (!force) {
+      try {
+        const cached = JSON.parse(localStorage.getItem(GH_CACHE_KEY) || "null");
+        if (cached && Date.now() - cached.ts < GH_TTL_MS && cached.data) {
+          ghState.data = cached.data;
+          renderGhView();
+          return;
+        }
+      } catch { /* ignore storage errors */ }
+    }
+    content.innerHTML = `<div class="gh-loading">Syncing live public repositories &amp; activity from GitHub…</div>`;
+    try {
+      const [userRes, reposRes, eventsRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${GH_USER}`),
+        fetch(`https://api.github.com/users/${GH_USER}/repos?sort=pushed&per_page=100`),
+        fetch(`https://api.github.com/users/${GH_USER}/events/public?per_page=30`)
+      ]);
+      if (!reposRes.ok) throw new Error(`HTTP ${reposRes.status}`);
+      const user = userRes.ok ? await userRes.json() : null;
+      const repos = await reposRes.json();
+      const events = eventsRes.ok ? await eventsRes.json() : [];
+      const payload = { user, repos, events, fetchedAt: new Date().toISOString() };
+      ghState.data = payload;
+      try {
+        localStorage.setItem(GH_CACHE_KEY, JSON.stringify({ ts: Date.now(), data: payload }));
+      } catch { /* ignore quota */ }
+      renderGhView();
+    } catch {
+      content.innerHTML = `<div class="gh-empty">Live GitHub feed couldn't load right now (rate limit or offline). You can still browse everything directly at <a href="https://github.com/${GH_USER}?tab=repositories" target="_blank" rel="noopener noreferrer">github.com/${GH_USER} ↗</a>.</div>`;
+    }
+  };
+
+  document.querySelectorAll("[data-gh-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      ghState.tab = btn.dataset.ghTab;
+      document.querySelectorAll("[data-gh-tab]").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-selected", String(b === btn));
+      });
+      renderGhView();
+    });
+  });
+
+  const ghSearch = document.getElementById("ghSearchInput");
+  if (ghSearch) {
+    ghSearch.addEventListener("input", () => {
+      ghState.query = ghSearch.value;
+      renderGhView();
+    });
+  }
+
+  const ghRefresh = document.getElementById("ghRefreshBtn");
+  if (ghRefresh) {
+    ghRefresh.addEventListener("click", () => {
+      loadGitHubData(true);
+      showToast("Refreshing GitHub data…");
+    });
+  }
+
+  loadGitHubData(false);
 })();
