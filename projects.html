@@ -393,10 +393,16 @@
 
   <div class="gk-modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
     <div class="gk-modal-backdrop" id="modalBackdrop"></div>
-    <div class="gk-modal-card">
-      <button type="button" class="gk-modal-close" id="modalClose" aria-label="Close quick preview">×</button>
-      <div class="gk-modal-poster" id="modalPoster"></div>
-      <div class="gk-modal-body" id="modalBody"></div>
+    <div class="gk-spread" id="modalSpread">
+      <div class="gk-spread-art" id="modalPoster"></div>
+      <div class="gk-spread-body">
+        <div class="gk-spread-bar">
+          <span class="gk-spread-counter" id="modalCounter">Sheet 01 / 05</span>
+          <div class="gk-spread-dots" id="modalDots" role="tablist" aria-label="Jump to project sheet"></div>
+          <button type="button" class="gk-modal-close" id="modalClose" aria-label="Close project sheet">×</button>
+        </div>
+        <div class="gk-spread-content" id="modalBody"></div>
+      </div>
     </div>
   </div>
 
