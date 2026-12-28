@@ -726,35 +726,32 @@
 
   loadGitHubData(false);
 
-  // --- Single Cycling Theme Button (palettes + backgrounds + typography + card styles) ---
+  // --- Top-Right Icon-Only Theme Roller (6 Unique Stylish Typography Pairings) ---
   const STUDIO_KEY = "gk_theme_studio_v1";
   const THEMES = [
-    { name: "Sunset",   desc: "Ivory · Studio Serif · Soft",    palette: "sunset",   bg: "ivory", font: "studio",    style: "soft",    radius: "round" },
-    { name: "Aurora",   desc: "Dark · Modern · Neo-Brutal",     palette: "aurora",   bg: "dark",  font: "modern",    style: "brutal",  radius: "round" },
-    { name: "Citrus",   desc: "Peach · Editorial · Sharp",      palette: "citrus",   bg: "peach", font: "editorial", style: "soft",    radius: "sharp" },
-    { name: "Forest",   desc: "Mint · Editorial · Minimal",     palette: "forest",   bg: "mint",  font: "editorial", style: "minimal", radius: "sharp" },
-    { name: "Plum",     desc: "Snow · Creative Mono · Glass",   palette: "lavender", bg: "snow",  font: "mono",      style: "glass",   radius: "round" },
-    { name: "Midnight", desc: "Dark · Studio Serif · Glass",    palette: "sunset",   bg: "dark",  font: "studio",    style: "glass",   radius: "round" }
+    { name: "Sunset",   desc: "Bricolage + Instrument Serif · Soft",    palette: "sunset",   bg: "ivory", font: "studio",    style: "soft",    radius: "round" },
+    { name: "Aurora",   desc: "Space Grotesk + Inter · Dark Brutal",    palette: "aurora",   bg: "dark",  font: "modern",    style: "brutal",  radius: "round" },
+    { name: "Citrus",   desc: "Fraunces + Outfit · Peach Sharp",        palette: "citrus",   bg: "peach", font: "fraunces",  style: "soft",    radius: "sharp" },
+    { name: "Forest",   desc: "Cormorant + DM Sans · Mint Minimal",     palette: "forest",   bg: "mint",  font: "cormorant", style: "minimal", radius: "sharp" },
+    { name: "Plum",     desc: "Syne + JetBrains Mono · Snow Glass",     palette: "lavender", bg: "snow",  font: "syne",      style: "glass",   radius: "round" },
+    { name: "Midnight", desc: "Unbounded + Manrope · Dark Glass",       palette: "sunset",   bg: "dark",  font: "unbounded", style: "glass",   radius: "round" }
   ];
+
+  const PROMPTS = ["click me!", "try another?", "vibe check!", "dare ya!", "plot twist?", "remix me!"];
 
   const root = document.documentElement;
   const cycleBtn = document.getElementById("themeCycleBtn");
-  const cycleLabel = document.getElementById("themeCycleLabel");
-  const cycleCount = document.getElementById("themeCycleCount");
   const cycleIcon = document.getElementById("themeCycleIcon");
+  const rollerPrompt = document.getElementById("rollerPrompt");
 
   let themeIdx = 0;
+  let promptIdx = 0;
   let spinDeg = 0;
 
   try {
     const saved = JSON.parse(localStorage.getItem(STUDIO_KEY) || "null");
-    if (saved) {
-      if (typeof saved.idx === "number" && saved.idx >= 0 && saved.idx < THEMES.length) {
-        themeIdx = saved.idx;
-      } else {
-        const match = THEMES.findIndex((t) => t.palette === saved.palette && t.bg === saved.bg && t.style === saved.style);
-        if (match >= 0) themeIdx = match;
-      }
+    if (saved && typeof saved.idx === "number" && saved.idx >= 0 && saved.idx < THEMES.length) {
+      themeIdx = saved.idx;
     }
   } catch { /* ignore */ }
 
@@ -767,25 +764,33 @@
     root.dataset.radius = t.radius;
     root.dataset.motion = "on";
 
-    if (cycleLabel) cycleLabel.textContent = t.name;
-    if (cycleCount) cycleCount.textContent = `${idx + 1}/${THEMES.length}`;
-
     try {
       localStorage.setItem(STUDIO_KEY, JSON.stringify({ idx, palette: t.palette, bg: t.bg, font: t.font, style: t.style, radius: t.radius, motion: "on" }));
     } catch { /* ignore */ }
 
     if (announce) {
-      showToast(`${t.name} (${idx + 1}/${THEMES.length}) — ${t.desc}`);
+      showToast(`${idx + 1}/${THEMES.length} · ${t.name} — ${t.desc}`);
     }
   };
 
   applyTheme(themeIdx, false);
+
+  if (rollerPrompt && !prefersReduced) {
+    setInterval(() => {
+      promptIdx = (promptIdx + 1) % PROMPTS.length;
+      rollerPrompt.textContent = PROMPTS[promptIdx];
+    }, 3200);
+  }
 
   if (cycleBtn) {
     cycleBtn.addEventListener("click", () => {
       themeIdx = (themeIdx + 1) % THEMES.length;
       spinDeg += 360;
       if (cycleIcon) cycleIcon.style.transform = `rotate(${spinDeg}deg)`;
+      if (rollerPrompt) {
+        promptIdx = (promptIdx + 1) % PROMPTS.length;
+        rollerPrompt.textContent = PROMPTS[promptIdx];
+      }
       applyTheme(themeIdx, true);
     });
   }
