@@ -3,11 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gokul Krishnan — Software Developer</title>
-  <meta name="description" content="Interactive portfolio of Gokul Krishnan — B.Tech CSE graduate from Kollam building web apps, exploring AI-assisted development, and shipping real-world projects." />
-  <meta property="og:title" content="Gokul Krishnan — Software Developer" />
-  <meta property="og:description" content="Bright, interactive developer portfolio showcasing MunroeYathra, Old Mango Tree, Lachoos Holidays, KeralaCure, and SWaB." />
+  <title>Gokul Krishnan — Software Developer in Kollam, Kerala</title>
+  <meta name="description" content="Portfolio of Gokul Krishnan — B.Tech CSE graduate (College of Engineering Perumon, 2022–2026) and intern at Networkz Systems, Kollam. Building web apps and exploring AI thoughtfully." />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Gokul Krishnan" />
+  <meta name="geo.region" content="IN-KL" />
+  <meta name="geo.placename" content="Kollam, Kerala, India" />
+  <link rel="canonical" href="https://gokulpillai000.github.io/portfolio/" />
   <meta property="og:type" content="website" />
+  <meta property="og:title" content="Gokul Krishnan — Software Developer" />
+  <meta property="og:description" content="Interactive multi-page portfolio showcasing live websites, AI-assisted exploration, skills, and dynamic GitHub repositories." />
+  <meta property="og:url" content="https://gokulpillai000.github.io/portfolio/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gokul Krishnan — Software Developer" />
+  <meta name="twitter:description" content="B.Tech CSE graduate from Kollam, Kerala building live web platforms and exploring AI thoughtfully." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23FFFDF8' stroke='%23F95738' stroke-width='4'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='system-ui,sans-serif' font-size='26' font-weight='800' fill='%23111827'%3EGK%3C/text%3E%3Ccircle cx='50' cy='16' r='6' fill='%230D9488'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -23,64 +32,88 @@
         if (s.font) r.dataset.font = s.font;
         if (s.style) r.dataset.style = s.style;
         if (s.radius) r.dataset.radius = s.radius;
-        if (s.motion) r.dataset.motion = s.motion;
       }
     } catch {}
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Gokul Krishnan",
+        "url": "https://gokulpillai000.github.io/portfolio/",
+        "email": "mailto:gokulpillai000@gmail.com",
+        "jobTitle": "Software Developer",
+        "address": { "@type": "PostalAddress", "addressLocality": "Kollam", "addressRegion": "Kerala", "addressCountry": "IN" },
+        "alumniOf": [
+          { "@type": "CollegeOrUniversity", "name": "College of Engineering Perumon" },
+          { "@type": "EducationalOrganization", "name": "Govt. Higher Secondary School, Sasthamcotta" },
+          { "@type": "EducationalOrganization", "name": "JMHS, Sasthamcotta" }
+        ],
+        "worksFor": { "@type": "Organization", "name": "Networkz Systems, Kollam" },
+        "knowsAbout": ["Python", "JavaScript", "Java", "C", "React", "HTML5", "CSS3", "Django", "PostgreSQL", "Git", "GitHub", "YOLOv8", "ESP32", "AI-Assisted Exploration"],
+        "sameAs": [
+          "https://github.com/gokulpillai000",
+          "https://www.linkedin.com/in/gokul-krishnan-1ab15a293/",
+          "https://www.munroeyathra.com",
+          "https://www.oldmangotree.com",
+          "https://www.lachoosholidays.com",
+          "https://www.keralacure.com"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Gokul Krishnan Portfolio",
+        "url": "https://gokulpillai000.github.io/portfolio/",
+        "description": "Interactive developer portfolio of Gokul Krishnan featuring web applications, skills, education, experience, and live GitHub activity."
+      }
+    ]
+  }
   </script>
 </head>
 <body>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Sticky Glassmorphic Navigation -->
-  <header class="site-header" id="top">
-    <nav class="nav container" aria-label="Primary navigation">
-      <a href="#top" class="brand" aria-label="Gokul Krishnan home">
-        <span class="brand-mark">GK</span>
-        <span class="brand-text">Gokul<span class="dot">.</span></span>
-      </a>
-
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#about" class="nav-link">About</a></li>
-        <li><a href="#mindset" class="nav-link">AI &amp; Approach</a></li>
-        <li><a href="#journey" class="nav-link">Journey</a></li>
-        <li><a href="#skills" class="nav-link">Skills</a></li>
-        <li><a href="#projects" class="nav-link">Projects</a></li>
-        <li><a href="#github-live" class="nav-link">GitHub Live</a></li>
-        <li><a href="#beyond" class="nav-link">Beyond</a></li>
+  <!-- MODERN FLOATING PILL-ISLAND NAVBAR -->
+  <header class="island-wrap">
+    <nav class="island-nav" aria-label="Primary navigation">
+      <a href="./index.html" class="brand-orb" aria-label="Gokul Krishnan home">GK</a>
+      <span class="mobile-brand-label">Gokul<span class="dot">.</span></span>
+      <ul class="island-links">
+        <li><a href="./index.html" class="island-link active">Home</a></li>
+        <li><a href="#about" class="island-link">About</a></li>
+        <li><a href="#skills" class="island-link">Skills</a></li>
+        <li><a href="./projects.html" class="island-link">Projects</a></li>
+        <li><a href="./github.html" class="island-link">GitHub</a></li>
       </ul>
-
-      <div class="nav-actions">
-        <div class="theme-roller-wrap">
-          <span class="roller-prompt" id="rollerPrompt" aria-hidden="true">click me!</span>
-          <button type="button" class="theme-roller-btn" id="themeCycleBtn" aria-label="Switch portfolio theme and typography" title="Click to roll a new color palette, background, card style &amp; typography">
-            <span class="roller-ring" aria-hidden="true"></span>
-            <svg class="roller-icon" id="themeCycleIcon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M5 19h.01M19 19h.01M19 5h.01"/></svg>
-          </button>
-        </div>
-        <a href="#contact" class="btn btn-coral btn-sm magnetic">Let's Talk</a>
-        <button class="hamburger" id="menuBtn" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
-          <span></span>
-          <span></span>
-          <span></span>
-        </button>
-      </div>
+      <a href="#contact" class="island-cta">Contact</a>
+      <button type="button" class="hamburger" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileMenu">
+        <span></span><span></span><span></span>
+      </button>
     </nav>
-
-    <div class="mobile-drawer" id="mobileDrawer" hidden>
-      <a href="#about" class="drawer-link">About</a>
-      <a href="#mindset" class="drawer-link">AI &amp; Approach</a>
-      <a href="#journey" class="drawer-link">Journey</a>
-      <a href="#skills" class="drawer-link">Skills</a>
-      <a href="#projects" class="drawer-link">Projects</a>
-      <a href="#github-live" class="drawer-link">GitHub Live</a>
-      <a href="#beyond" class="drawer-link">Beyond the Code</a>
-      <a href="#contact" class="btn btn-coral">Let's Talk</a>
-    </div>
   </header>
 
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="./index.html" class="active">Home</a>
+    <a href="#about">About Me</a>
+    <a href="#skills">Skills</a>
+    <a href="./projects.html">Featured Work</a>
+    <a href="./github.html">Live GitHub</a>
+    <a href="#contact">Contact</a>
+  </div>
+
+  <!-- FLOATING ICON-ONLY THEME ROLLER (Stays in right outer gutter — zero content overlap!) -->
+  <div class="theme-roller-float">
+    <span class="roller-prompt" id="rollerPrompt" aria-hidden="true">click me!</span>
+    <button type="button" class="theme-roller-btn" id="themeCycleBtn" aria-label="Change color palette, background, typography, and style" title="Click to roll a fresh theme &amp; typography">
+      <svg class="roller-icon" id="themeCycleIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z"/><path d="M5 19h.01M19 19h.01M19 5h.01"/></svg>
+    </button>
+  </div>
+
   <main>
-    <!-- 01. HERO SECTION -->
-    <section class="hero section">
+    <!-- 01. CLEAN BUTTON-FREE HERO -->
+    <section class="hero section" id="top">
       <div class="hero-bg-shapes" aria-hidden="true">
         <div class="blob blob-coral"></div>
         <div class="blob blob-amber"></div>
@@ -89,12 +122,7 @@
 
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="hero-pill">
-            <span class="pill-dot"></span>
-            <span>Software Developer · Fresher · Kollam</span>
-          </div>
-
-          <h1 class="hero-title" aria-label="Hi, I'm Gokul Krishnan.">
+          <h1 class="hero-title" aria-label="Hello, I'm Gokul Krishnan.">
             <span class="hero-kicker">Hello, I'm</span>
             <span class="name-line" data-kinetic>Gokul</span>
             <span class="name-line name-line-accent">
@@ -113,33 +141,17 @@
           </h1>
 
           <div class="hero-dynamic-row" aria-live="polite">
-            <span class="dynamic-prefix">Building &amp; exploring</span>
+            <span class="dynamic-prefix">Exploring</span>
             <span class="dynamic-badge" id="rotatingRole">Web Applications</span>
           </div>
 
           <p class="hero-lead">
-            B.Tech CSE graduate from Kollam, Kerala — excited to collaborate with a team under good guidance, keep learning on my own, and use <strong>AI thoughtfully</strong> to explore design trends, solve challenges, and grow every day.
+            Software developer fresher based in <strong>Kollam, Kerala</strong> — learning with a team under good guidance, building real websites, and using <strong>AI thoughtfully</strong> to explore design trends, solve challenges, and grow steadily.
           </p>
 
-          <div class="hero-ctas">
-            <a href="#projects" class="btn btn-coral btn-lg magnetic">
-              Explore Projects
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-            </a>
-            <a href="https://www.linkedin.com/in/gokul-krishnan-1ab15a293/" target="_blank" rel="noopener noreferrer" class="btn btn-sky btn-lg magnetic">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.55 4.78 5.87V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.46-2.2 2.96V21h-4V9Z"/></svg>
-              LinkedIn
-            </a>
-            <a href="https://github.com/gokulpillai000" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-lg magnetic">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              GitHub
-            </a>
-          </div>
-
-          <div class="hero-chips">
-            <span class="mini-fact fact-amber">B.Tech CSE · 2022–2026</span>
-            <span class="mini-fact fact-teal">80% Score</span>
-            <span class="mini-fact fact-coral">Networkz Systems · May–Present</span>
+          <div class="hero-scroll-hint" aria-hidden="true">
+            <span class="scroll-line"></span>
+            <span>Scroll to explore</span>
           </div>
         </div>
 
@@ -149,144 +161,89 @@
             <div class="stage-sun" data-parallax="-0.035" aria-hidden="true"></div>
             <div class="stage-offset" aria-hidden="true"></div>
             <div class="portrait-arch">
-              <div class="arch-wave arch-wave-teal" aria-hidden="true"></div>
-              <div class="arch-wave arch-wave-amber" aria-hidden="true"></div>
               <picture>
                 <source srcset="./assets/hero-portrait.webp" type="image/webp" />
                 <img src="./assets/hero-portrait.png" alt="Gokul Krishnan smiling in a dark charcoal hoodie" class="hero-portrait-img" width="720" height="831" />
               </picture>
             </div>
-
-            <div class="float-sticker sticker-tl" data-parallax="0.045">
-              <span class="s-dot s-teal"></span>
-              <span>React &amp; Vite</span>
-            </div>
-            <div class="float-sticker sticker-mid" data-parallax="-0.03">
-              <span class="s-dot s-amber"></span>
-              <span>AI Explorer</span>
-            </div>
-            <div class="float-sticker sticker-br" data-parallax="-0.045">
-              <span class="s-dot s-coral"></span>
-              <span>Python · YOLOv8</span>
-            </div>
-            <a href="#beyond" class="avatar-badge" title="Jump to Beyond the Code" aria-label="Illustrated avatar — jump to Beyond the Code">
-              <img src="./assets/avatar.jpg" alt="Illustrated avatar of Gokul Krishnan" width="64" height="64" />
-            </a>
+            <div class="float-sticker sticker-tl" data-parallax="0.045"><span class="s-dot s-teal"></span><span>React &amp; Vite</span></div>
+            <div class="float-sticker sticker-mid" data-parallax="-0.03"><span class="s-dot s-amber"></span><span>AI Explorer</span></div>
+            <div class="float-sticker sticker-br" data-parallax="-0.045"><span class="s-dot s-coral"></span><span>Python · YOLOv8</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- COLORFUL TECH MARQUEE -->
-    <div class="marquee" aria-label="Technologies Gokul works with and explores">
-      <div class="marquee-track">
-        <span>React</span><i class="sep sep-coral"></i>
-        <span>JavaScript</span><i class="sep sep-amber"></i>
-        <span>Python</span><i class="sep sep-teal"></i>
-        <span>Django</span><i class="sep sep-sky"></i>
-        <span>PostgreSQL</span><i class="sep sep-coral"></i>
-        <span>AI-Assisted Exploration</span><i class="sep sep-amber"></i>
-        <span>HTML5 &amp; CSS3</span><i class="sep sep-teal"></i>
-        <span>Java</span><i class="sep sep-sky"></i>
-        <span>C</span><i class="sep sep-coral"></i>
-        <span>YOLOv8</span><i class="sep sep-amber"></i>
-        <span>ESP32</span><i class="sep sep-teal"></i>
-        <span>TypeScript</span><i class="sep sep-sky"></i>
-        <span>React</span><i class="sep sep-coral"></i>
-        <span>JavaScript</span><i class="sep sep-amber"></i>
-        <span>Python</span><i class="sep sep-teal"></i>
-        <span>Django</span><i class="sep sep-sky"></i>
-        <span>PostgreSQL</span><i class="sep sep-coral"></i>
-        <span>AI-Assisted Exploration</span><i class="sep sep-amber"></i>
-        <span>HTML5 &amp; CSS3</span><i class="sep sep-teal"></i>
-        <span>Java</span><i class="sep sep-sky"></i>
-        <span>C</span><i class="sep sep-coral"></i>
-        <span>YOLOv8</span><i class="sep sep-amber"></i>
-        <span>ESP32</span><i class="sep sep-teal"></i>
-        <span>TypeScript</span><i class="sep sep-sky"></i>
-      </div>
-    </div>
-
-    <!-- 02. ABOUT ME -->
-    <section class="section" id="about">
+    <!-- 02. ABOUT ME — ROTATING PHOTO DECK -->
+    <section class="section section-tint" id="about">
       <div class="container about-grid">
-        <div class="about-photo-wrap reveal">
-          <div class="about-photo-back" aria-hidden="true"></div>
-          <figure class="about-photo-card">
-            <img src="./assets/about-formal.jpg" alt="Gokul Krishnan wearing a maroon formal kurta" loading="lazy" width="800" height="1000" />
-            <figcaption class="photo-tag">College of Engineering Perumon · 2022–2026</figcaption>
-          </figure>
+        <div class="photo-deck-wrap reveal">
+          <div class="photo-deck" id="aboutDeck" title="Click to rotate photo" aria-label="Rotating photos of Gokul Krishnan — click to flip">
+            <figure class="deck-card" data-pos="0">
+              <img src="./assets/about-formal.jpg" alt="Gokul Krishnan wearing a maroon formal kurta" width="800" height="1000" loading="lazy" />
+              <figcaption>College of Engineering Perumon · 2022–2026</figcaption>
+            </figure>
+            <figure class="deck-card" data-pos="1">
+              <img src="./assets/experience-workspace.jpg" alt="Gokul Krishnan in a blue striped shirt at a computer workstation" width="840" height="896" loading="lazy" />
+              <figcaption>Networkz Systems · Kollam</figcaption>
+            </figure>
+            <figure class="deck-card" data-pos="2">
+              <img src="./assets/travel-sunset.jpg" alt="Gokul Krishnan smiling while kayaking at golden sunset" width="760" height="969" loading="lazy" />
+              <figcaption>Beyond the screen · Golden horizons</figcaption>
+            </figure>
+            <figure class="deck-card" data-pos="3">
+              <img src="./assets/avatar.jpg" alt="Illustrated avatar of Gokul Krishnan" width="512" height="512" loading="lazy" />
+              <figcaption>The illustrated edition</figcaption>
+            </figure>
+          </div>
+          <div class="deck-controls" aria-label="Photo deck navigation">
+            <button type="button" class="deck-dot active" data-deck-idx="0" aria-label="Show photo 1"></button>
+            <button type="button" class="deck-dot" data-deck-idx="1" aria-label="Show photo 2"></button>
+            <button type="button" class="deck-dot" data-deck-idx="2" aria-label="Show photo 3"></button>
+            <button type="button" class="deck-dot" data-deck-idx="3" aria-label="Show photo 4"></button>
+            <span class="deck-hint">Tap photo to flip</span>
+          </div>
         </div>
 
         <div class="about-copy reveal delay-1">
           <span class="section-eyebrow eyebrow-coral">01 · About Me</span>
           <h2 class="section-title">A learner who wants to build <em>with a team</em> and grow steadily.</h2>
           <p class="body-text">
-            I'm Gokul Krishnan, living in <strong>Kollam, Kerala</strong>, and a B.Tech graduate in Computer Science &amp; Engineering from <strong>College of Engineering Perumon</strong> (2022–2026, 80%). I enjoy building live web experiences as well as hands-on prototypes combining software and hardware.
+            I'm <strong>Gokul Krishnan</strong>, living in <strong>Kollam, Kerala</strong>, and a B.Tech graduate in Computer Science &amp; Engineering from <strong>College of Engineering Perumon</strong> (2022–2026, 80%). I enjoy building live web experiences as well as hands-on prototypes combining software and hardware.
           </p>
           <p class="body-text">
-            I'm eager to join a team where I can learn under proper guidance, pair that mentorship with consistent self-learning, and gradually grow into a stronger, more independent engineer.
+            I'm eager to work with a team under proper guidance, pair mentorship with consistent self-learning, and grow independently over time.
           </p>
 
           <div class="bento-facts">
-            <div class="fact-card card-amber">
-              <span class="fact-label">Degree</span>
-              <strong class="fact-val">B.Tech in CSE</strong>
-              <span class="fact-sub">2022 – 2026 · 80%</span>
-            </div>
-            <div class="fact-card card-teal">
-              <span class="fact-label">Internship</span>
-              <strong class="fact-val">Networkz Systems</strong>
-              <span class="fact-sub">May 2026 – Present · Kollam</span>
-            </div>
-            <div class="fact-card card-coral">
-              <span class="fact-label">Location</span>
-              <strong class="fact-val">Kollam, Kerala</strong>
-              <span class="fact-sub">Open to collaborating</span>
-            </div>
-            <div class="fact-card card-sky">
-              <span class="fact-label">Growth Goal</span>
-              <strong class="fact-val">Team + Mentorship</strong>
-              <span class="fact-sub">Guided learning → Self growth</span>
-            </div>
+            <div class="fact-card card-amber"><span class="fact-label">Degree</span><strong class="fact-val">B.Tech in CSE</strong><span class="fact-sub">2022 – 2026 · 80%</span></div>
+            <div class="fact-card card-teal"><span class="fact-label">Internship</span><strong class="fact-val">Networkz Systems</strong><span class="fact-sub">May 2026 – Present · Kollam</span></div>
+            <div class="fact-card card-coral"><span class="fact-label">Location</span><strong class="fact-val">Kollam, Kerala</strong><span class="fact-sub">India</span></div>
+            <div class="fact-card card-sky"><span class="fact-label">Growth Goal</span><strong class="fact-val">Team + Guidance</strong><span class="fact-sub">Self-learning → Self-growth</span></div>
           </div>
         </div>
       </div>
     </section>
 
     <!-- 03. AI & APPROACH -->
-    <section class="section mindset-section" id="mindset">
+    <section class="section" id="mindset">
       <div class="container">
         <div class="mindset-shell reveal">
-          <div class="mindset-head">
-            <span class="section-eyebrow eyebrow-teal">02 · How I Work</span>
-            <h2 class="section-title">Just use AI? <em>No.</em> I use AI to explore further.</h2>
-            <p class="body-text">
-              I treat AI tools as a curious research and design partner — not a shortcut — to tackle unfamiliar challenges, compare modern design directions, keep up with trends, and learn faster with intention.
-            </p>
-          </div>
+          <span class="section-eyebrow eyebrow-teal">02 · How I Work</span>
+          <h2 class="section-title">Just use AI? <em>No.</em> I use AI to explore further.</h2>
+          <p class="body-text" style="max-width: 64ch; margin-top: 0.7rem;">
+            I treat AI as a research and design partner — not a shortcut — to tackle unfamiliar challenges, compare modern design directions, follow trends, and learn faster with intention.
+          </p>
           <div class="mindset-grid">
-            <div class="m-card m-coral">
-              <span class="m-num">01</span>
-              <h3>Explore Challenges</h3>
-              <p>Break down tricky problems, compare trade-offs, and test alternative approaches before settling on a solution.</p>
-            </div>
-            <div class="m-card m-amber">
-              <span class="m-num">02</span>
-              <h3>Designs &amp; Trends</h3>
-              <p>Study fresh UI layouts, typography pairings, interactions, and industry patterns to shape better user experiences.</p>
-            </div>
-            <div class="m-card m-teal">
-              <span class="m-num">03</span>
-              <h3>Accelerated Learning</h3>
-              <p>Deepen my grasp of new frameworks, architectures, and concepts through guided self-learning and hands-on practice.</p>
-            </div>
+            <div class="m-card m-coral"><span class="m-num">01</span><h3>Explore Challenges</h3><p>Break down tricky problems, compare trade-offs, and test alternative approaches before building.</p></div>
+            <div class="m-card m-amber"><span class="m-num">02</span><h3>Designs &amp; Trends</h3><p>Study fresh layouts, typography pairings, interactions, and industry patterns for better experiences.</p></div>
+            <div class="m-card m-teal"><span class="m-num">03</span><h3>Accelerated Learning</h3><p>Deepen my grasp of new frameworks and concepts through guided self-learning and hands-on practice.</p></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 04. EDUCATION & EXPERIENCE JOURNEY -->
+    <!-- 04. JOURNEY TIMELINE -->
     <section class="section section-tint" id="journey">
       <div class="container">
         <div class="section-head reveal">
@@ -294,288 +251,98 @@
             <span class="section-eyebrow eyebrow-teal">03 · Journey</span>
             <h2 class="section-title">Education &amp; Experience</h2>
           </div>
-          <div class="filter-tabs" role="tablist" aria-label="Filter journey items">
-            <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-journey-filter="all">All</button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-journey-filter="experience">Experience</button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-journey-filter="education">Education</button>
-          </div>
         </div>
-
-        <div class="journey-grid">
-          <div class="timeline" id="journeyList">
-            <article class="tl-item reveal" data-kind="experience">
-              <span class="tl-node node-coral" aria-hidden="true"></span>
-              <div class="tl-card">
-                <div class="tl-top">
-                  <span class="chip chip-coral">Experience · Internship</span>
-                  <span class="tl-meta">May 2026 – Present</span>
-                </div>
-                <h3>Networkz Systems, Kollam</h3>
-                <p>Ongoing software internship — building practical experience, collaborating inside a structured environment, and growing through daily learning.</p>
-              </div>
-            </article>
-
-            <article class="tl-item reveal delay-1" data-kind="education">
-              <span class="tl-node node-teal" aria-hidden="true"></span>
-              <div class="tl-card">
-                <div class="tl-top">
-                  <span class="chip chip-teal">Education · Degree</span>
-                  <span class="tl-meta">2022 – 2026</span>
-                </div>
-                <h3>B.Tech — Computer Science &amp; Engineering</h3>
-                <p class="tl-org">College of Engineering Perumon</p>
-                <p>Completed engineering coursework and applied projects including SWaB, graduating with an <strong>80%</strong> score.</p>
-              </div>
-            </article>
-
-            <article class="tl-item reveal delay-2" data-kind="education">
-              <span class="tl-node node-amber" aria-hidden="true"></span>
-              <div class="tl-card">
-                <div class="tl-top">
-                  <span class="chip chip-amber">Education · HSE</span>
-                  <span class="tl-meta">2020 – 2022</span>
-                </div>
-                <h3>Higher Secondary Education (HSE)</h3>
-                <p class="tl-org">Govt. Higher Secondary School, Sasthamcotta</p>
-                <p>Built the analytical and academic foundation leading into Computer Science &amp; Engineering.</p>
-              </div>
-            </article>
-
-            <article class="tl-item reveal delay-3" data-kind="education">
-              <span class="tl-node node-sky" aria-hidden="true"></span>
-              <div class="tl-card">
-                <div class="tl-top">
-                  <span class="chip chip-sky">Education · HS</span>
-                  <span class="tl-meta">Passed 2020</span>
-                </div>
-                <h3>High School (HS)</h3>
-                <p class="tl-org">JMHS, Sasthamcotta</p>
-                <p>Completed high school education in Sasthamcotta.</p>
-              </div>
-            </article>
-          </div>
-
-          <aside class="journey-visual reveal delay-1">
-            <div class="workspace-frame">
-              <div class="workspace-accent" aria-hidden="true"></div>
-              <img src="./assets/experience-workspace.jpg" alt="Gokul Krishnan in a blue striped shirt at a computer workstation" loading="lazy" width="840" height="896" />
-              <div class="workspace-caption">
-                <span class="cap-dot"></span>
-                <span>Networkz Systems · Kollam</span>
-              </div>
-            </div>
-          </aside>
+        <div class="timeline">
+          <article class="tl-item reveal"><span class="tl-node node-coral" aria-hidden="true"></span><div class="tl-card"><div class="tl-top"><span class="chip chip-coral">Internship</span><span class="tl-meta">May 2026 – Present</span></div><h3>Networkz Systems, Kollam</h3><p>Ongoing software internship — building practical experience, collaborating inside a structured environment, and growing through daily learning.</p></div></article>
+          <article class="tl-item reveal delay-1"><span class="tl-node node-teal" aria-hidden="true"></span><div class="tl-card"><div class="tl-top"><span class="chip chip-teal">Degree</span><span class="tl-meta">2022 – 2026</span></div><h3>B.Tech — Computer Science &amp; Engineering</h3><p class="tl-org">College of Engineering Perumon</p><p>Core foundations in software, web, databases &amp; applied computer vision — <strong>80%</strong> score.</p></div></article>
+          <article class="tl-item reveal delay-2"><span class="tl-node node-amber" aria-hidden="true"></span><div class="tl-card"><div class="tl-top"><span class="chip chip-amber">HSE</span><span class="tl-meta">2020 – 2022</span></div><h3>Higher Secondary Education</h3><p class="tl-org">Govt. Higher Secondary School, Sasthamcotta</p></div></article>
+          <article class="tl-item reveal delay-2"><span class="tl-node node-sky" aria-hidden="true"></span><div class="tl-card"><div class="tl-top"><span class="chip chip-sky">HS</span><span class="tl-meta">Passed 2020</span></div><h3>High School (HS)</h3><p class="tl-org">JMHS, Sasthamcotta</p></div></article>
         </div>
       </div>
     </section>
 
-    <!-- 05. TECHNICAL SKILLS -->
+    <!-- 05. REDESIGNED INTERACTIVE SKILLS STAGE (No Boring Card Grid!) -->
     <section class="section" id="skills">
       <div class="container">
         <div class="section-head reveal">
           <div>
-            <span class="section-eyebrow eyebrow-amber">04 · Skills</span>
-            <h2 class="section-title">Tools I build with &amp; explore</h2>
-            <p class="section-sub">Honest grouping by experience level — no arbitrary percentage bars.</p>
+            <span class="section-eyebrow eyebrow-amber">04 · Skills &amp; Craft</span>
+            <h2 class="section-title">Explore what I build <em>&amp; learn</em>.</h2>
+            <p class="section-sub">Pick a capability on the left or tap any floating pill to inspect my experience tier.</p>
           </div>
         </div>
 
-        <div class="filter-tabs skills-tabs reveal" role="tablist" aria-label="Filter skills by category">
-          <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-skill-filter="all">All</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="languages">Languages</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="frontend">Frontend</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="backend">Backend &amp; DB</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="ai">AI &amp; IoT</button>
-          <button type="button" class="filter-tab" role="tab" aria-selected="false" data-skill-filter="tools">Tools</button>
-        </div>
-
-        <div class="legend reveal" aria-label="Experience level legend">
-          <span><i class="leg-dot leg-hands"></i>Hands-on</span>
-          <span><i class="leg-dot leg-fam"></i>Familiar</span>
-          <span><i class="leg-dot leg-exp"></i>Exploring</span>
-        </div>
-
-        <div class="skills-grid" id="skillsGrid"></div>
-      </div>
-    </section>
-
-    <!-- 06. FEATURED PROJECTS -->
-    <section class="section section-tint" id="projects">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-eyebrow eyebrow-coral">05 · Featured Work</span>
-            <h2 class="section-title">Live Websites &amp; Projects</h2>
-            <p class="section-sub">Click any project card to open its highlights, stack, live website, and repository.</p>
-          </div>
-          <div class="filter-tabs" role="tablist" aria-label="Filter projects">
-            <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-project-filter="all">All</button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="web">Websites</button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="fullstack">Full-Stack</button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-project-filter="ai-iot">AI &amp; IoT</button>
-          </div>
-        </div>
-
-        <div class="private-note reveal">
-          <span class="pn-icon" aria-hidden="true">i</span>
-          <p><strong>A quick note on repository links:</strong> Some project repositories are private (client or ongoing work), so you may not be able to view their source code on GitHub — hope you understand! Public live websites are linked below.</p>
-        </div>
-
-        <div class="projects-grid" id="projectsGrid"></div>
-
-        <div class="more-repos reveal">
-          <span class="more-label">Looking for live updates?</span>
-          <a href="#github-live" class="repo-pill repo-pill-accent">Browse auto-synced GitHub repos below ↓</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- 06. LIVE GITHUB REPOSITORIES & INTERACTIONS -->
-    <section class="section" id="github-live">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-eyebrow eyebrow-sky">06 · Live GitHub</span>
-            <h2 class="section-title">Dynamic Repos &amp; Activity</h2>
-            <p class="section-sub">Auto-loaded from the public GitHub API — new public repos and public collaborator activity appear automatically.</p>
-          </div>
-          <button type="button" class="btn btn-outline btn-sm" id="ghRefreshBtn" aria-label="Refresh GitHub data">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg>
-            Refresh
-          </button>
-        </div>
-
-        <div class="gh-stats reveal" id="ghStats">
-          <div class="gh-stat s-teal"><span class="gh-stat-label">Public Repos</span><strong class="gh-stat-val" id="ghStatRepos">—</strong></div>
-          <div class="gh-stat s-coral"><span class="gh-stat-label">External / Collab</span><strong class="gh-stat-val" id="ghStatCollab">—</strong></div>
-          <div class="gh-stat s-amber"><span class="gh-stat-label">Recent Public Events</span><strong class="gh-stat-val" id="ghStatEvents">—</strong></div>
-          <div class="gh-stat s-sky"><span class="gh-stat-label">Followers</span><strong class="gh-stat-val" id="ghStatFollowers">—</strong></div>
-        </div>
-
-        <div class="gh-lang-bar-wrap reveal" id="ghLangWrap" hidden>
-          <div class="gh-lang-head">
-            <span>Public Repo Languages</span>
-            <span class="tl-meta" id="ghUpdatedAt">Live</span>
-          </div>
-          <div class="gh-lang-bar" id="ghLangBar"></div>
-          <div class="gh-lang-legend" id="ghLangLegend"></div>
-        </div>
-
-        <div class="gh-controls reveal">
-          <div class="filter-tabs" role="tablist" aria-label="GitHub view tabs">
-            <button type="button" class="filter-tab active" role="tab" aria-selected="true" data-gh-tab="repos">My Repos</button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-gh-tab="collab">Collaborator &amp; External</button>
-            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-gh-tab="activity">Recent Activity</button>
-          </div>
-          <div class="gh-search-wrap" id="ghSearchWrap">
-            <input type="search" id="ghSearchInput" class="gh-search" placeholder="Filter repos by name or language..." aria-label="Filter GitHub repositories" />
-          </div>
-        </div>
-
-        <div class="gh-lang-filters" id="ghLangFilters"></div>
-
-        <div id="ghContent" class="gh-content">
-          <div class="gh-loading">Loading live public repositories from GitHub…</div>
-        </div>
-
-        <p class="gh-privacy-note reveal">
-          Shows <strong>public</strong> repositories and <strong>public</strong> collaborator interactions via GitHub's official REST API (cached 15 min in your browser). Private repositories and private org invitations remain hidden.
-        </p>
-      </div>
-    </section>
-
-    <!-- 07. BEYOND THE CODE & CURRENTLY EXPLORING -->
-    <section class="section section-tint" id="beyond">
-      <div class="container beyond-grid">
-        <div class="beyond-media reveal">
-          <div class="sunset-frame">
-            <img src="./assets/travel-sunset.jpg" alt="Gokul Krishnan smiling while kayaking at golden sunset" loading="lazy" width="760" height="969" />
-            <button type="button" class="avatar-pop" id="avatarFunBtn" title="Click for a quick note" aria-label="Click avatar for a personal note">
-              <img src="./assets/avatar.jpg" alt="Illustrated avatar of Gokul Krishnan" width="88" height="88" />
-            </button>
-          </div>
-          <p class="fun-note" id="funNote" aria-live="polite">Tap the illustrated badge to cycle through a few quick notes.</p>
-        </div>
-
-        <div class="beyond-copy reveal delay-1">
-          <span class="section-eyebrow eyebrow-sky">07 · Beyond the Code</span>
-          <h2 class="section-title">Staying curious <em>on &amp; off</em> the screen.</h2>
-          <p class="body-text">
-            Outside lectures and code editors, I enjoy getting outdoors, traveling to places with a good horizon, and finding fresh inspiration away from a desk. That curiosity feeds right back into how I explore design trends, tackle unfamiliar challenges, and keep learning.
-          </p>
-
-          <div class="exploring-box">
-            <div class="exploring-head">
-              <span class="chip chip-amber">Currently Exploring</span>
-              <span class="exploring-hint">Always updating</span>
-            </div>
-            <div class="explore-pills">
-              <span class="exp-pill">AI-Assisted Exploration</span>
-              <span class="exp-pill">Modern React Patterns</span>
-              <span class="exp-pill">UI &amp; Motion Design</span>
-              <span class="exp-pill">TypeScript</span>
-              <span class="exp-pill">Django &amp; REST APIs</span>
-              <span class="exp-pill">PostgreSQL</span>
-              <span class="exp-pill">Computer Vision (YOLOv8)</span>
+        <div class="skills-stage reveal">
+          <div class="domain-list" id="domainList" role="tablist" aria-label="Skill domains"></div>
+          <div class="constellation-panel">
+            <div class="constellation-cloud" id="constellationCloud"></div>
+            <div class="skill-readout" id="skillReadout" aria-live="polite">
+              <span class="readout-text">Tap or hover any skill pill to inspect details.</span>
+              <span class="chip chip-teal">No fake % bars</span>
             </div>
           </div>
         </div>
+
+        <div class="dual-marquee" aria-hidden="true">
+          <div class="m-row"><div class="m-track left">
+            <span>React</span><i class="m-dot"></i><span>Python</span><i class="m-dot"></i><span>JavaScript</span><i class="m-dot"></i><span>Django</span><i class="m-dot"></i><span>PostgreSQL</span><i class="m-dot"></i><span>HTML5 &amp; CSS3</span><i class="m-dot"></i>
+            <span>React</span><i class="m-dot"></i><span>Python</span><i class="m-dot"></i><span>JavaScript</span><i class="m-dot"></i><span>Django</span><i class="m-dot"></i><span>PostgreSQL</span><i class="m-dot"></i><span>HTML5 &amp; CSS3</span><i class="m-dot"></i>
+          </div></div>
+          <div class="m-row"><div class="m-track right">
+            <span>YOLOv8</span><i class="m-dot"></i><span>ESP32</span><i class="m-dot"></i><span>TypeScript</span><i class="m-dot"></i><span>Next.js</span><i class="m-dot"></i><span>Tailwind CSS</span><i class="m-dot"></i><span>Git &amp; GitHub</span><i class="m-dot"></i>
+            <span>YOLOv8</span><i class="m-dot"></i><span>ESP32</span><i class="m-dot"></i><span>TypeScript</span><i class="m-dot"></i><span>Next.js</span><i class="m-dot"></i><span>Tailwind CSS</span><i class="m-dot"></i><span>Git &amp; GitHub</span><i class="m-dot"></i>
+          </div></div>
+        </div>
       </div>
     </section>
 
-    <!-- 08. CONTACT SECTION -->
-    <section class="section contact-section" id="contact">
+    <!-- 06. TWO-DOOR PORTALS TO DEDICATED PAGES -->
+    <section class="section section-tint" id="explore">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-eyebrow eyebrow-coral">05 · Explore Pages</span>
+            <h2 class="section-title">Dive deeper into my work.</h2>
+          </div>
+        </div>
+
+        <div class="portal-grid">
+          <a href="./projects.html" class="portal-card portal-projects reveal">
+            <div>
+              <span class="portal-eyebrow">Dedicated Page · 05 Case Previews</span>
+              <h3>Featured Work &amp; Live Websites</h3>
+              <p>MunroeYathra, Old Mango Tree, Lachoos Holidays, KeralaCure &amp; SWaB — laid out as full editorial previews with live URLs and honest repository notes.</p>
+            </div>
+            <span class="portal-arrow">Open Projects Page →</span>
+          </a>
+
+          <a href="./github.html" class="portal-card portal-github reveal delay-1">
+            <div>
+              <span class="portal-eyebrow">Dedicated Page · Live GitHub Sync</span>
+              <h3>GitHub Repositories &amp; Collaborations</h3>
+              <p>Live count of my GitHub repositories, collaborator activity, and recent public interactions — showing how actively I work with GitHub.</p>
+            </div>
+            <span class="portal-arrow">Open Live GitHub Page →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07. CONTACT -->
+    <section class="section" id="contact">
       <div class="container">
         <div class="contact-banner reveal">
           <div class="cb-shape cb-sun" aria-hidden="true"></div>
           <div class="cb-shape cb-wave" aria-hidden="true"></div>
           <div class="contact-inner">
-            <span class="section-eyebrow eyebrow-light">08 · Contact</span>
+            <span class="section-eyebrow eyebrow-light">06 · Contact</span>
             <h2 class="contact-title">Let's connect and build <em>something real</em>.</h2>
-            <p class="contact-sub">
-              I'm open to software developer roles, teamwork under great guidance, internships, and conversations around web or AI/IoT projects.
-            </p>
-
+            <p class="contact-sub">Open to software developer roles, teamwork under proper guidance, internships, and conversations around web or AI/IoT projects.</p>
             <div class="contact-cards">
-              <a href="mailto:gokulpillai000@gmail.com" class="c-card">
-                <span class="c-icon c-coral" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-                </span>
-                <div>
-                  <span class="c-label">Email</span>
-                  <strong class="c-val">gokulpillai000@gmail.com</strong>
-                </div>
-              </a>
-
-              <a href="https://www.linkedin.com/in/gokul-krishnan-1ab15a293/" target="_blank" rel="noopener noreferrer" class="c-card">
-                <span class="c-icon c-sky" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.55 4.78 5.87V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.46-2.2 2.96V21h-4V9Z"/></svg>
-                </span>
-                <div>
-                  <span class="c-label">LinkedIn</span>
-                  <strong class="c-val">gokul-krishnan-1ab15a293 ↗</strong>
-                </div>
-              </a>
-
-              <a href="https://github.com/gokulpillai000" target="_blank" rel="noopener noreferrer" class="c-card">
-                <span class="c-icon c-ink" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-                </span>
-                <div>
-                  <span class="c-label">GitHub</span>
-                  <strong class="c-val">github.com/gokulpillai000 ↗</strong>
-                </div>
-              </a>
-
-              <button type="button" class="c-card js-copy-email" data-email="gokulpillai000@gmail.com">
-                <span class="c-icon c-amber" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-                </span>
-                <div>
-                  <span class="c-label">Quick Action</span>
-                  <strong class="c-val">Copy Email Address</strong>
-                </div>
-              </button>
+              <a href="mailto:gokulpillai000@gmail.com" class="c-card"><span class="c-icon c-coral" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span><div><span class="c-label">Email</span><strong class="c-val">gokulpillai000@gmail.com</strong></div></a>
+              <a href="https://www.linkedin.com/in/gokul-krishnan-1ab15a293/" target="_blank" rel="noopener noreferrer" class="c-card"><span class="c-icon c-sky" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9h4v12H3V9Zm7 0h3.8v1.7h.05c.53-.95 1.83-1.95 3.77-1.95 4.03 0 4.78 2.55 4.78 5.87V21h-4v-5.6c0-1.34-.03-3.06-1.9-3.06-1.9 0-2.2 1.46-2.2 2.96V21h-4V9Z"/></svg></span><div><span class="c-label">LinkedIn</span><strong class="c-val">gokul-krishnan-1ab15a293 ↗</strong></div></a>
+              <a href="https://github.com/gokulpillai000" target="_blank" rel="noopener noreferrer" class="c-card"><span class="c-icon c-ink" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13v3.16c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg></span><div><span class="c-label">GitHub</span><strong class="c-val">github.com/gokulpillai000 ↗</strong></div></a>
+              <button type="button" class="c-card js-copy-email" data-email="gokulpillai000@gmail.com"><span class="c-icon c-amber" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg></span><div><span class="c-label">Quick Action</span><strong class="c-val">Copy Email Address</strong></div></button>
             </div>
           </div>
         </div>
@@ -587,45 +354,17 @@
     <div class="container footer-inner">
       <p>Designed &amp; built for <strong>Gokul Krishnan</strong> · Kollam, Kerala</p>
       <div class="footer-links">
+        <a href="./projects.html">Projects</a>
+        <a href="./github.html">GitHub</a>
         <a href="https://www.linkedin.com/in/gokul-krishnan-1ab15a293/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://github.com/gokulpillai000" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="mailto:gokulpillai000@gmail.com">Email</a>
-        <a href="#top">Back to top ↑</a>
+        <a href="#top">Top ↑</a>
       </div>
     </div>
   </footer>
 
-  <!-- PROJECT DETAIL MODAL -->
-  <div class="modal-backdrop" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-    <div class="modal-card">
-      <button type="button" class="modal-close" id="modalClose" aria-label="Close project details">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
-      </button>
-      <div class="modal-banner" id="modalBanner"></div>
-      <div class="modal-body">
-        <div class="modal-meta">
-          <span class="chip" id="modalCategory"></span>
-          <span class="tl-meta" id="modalStatus"></span>
-        </div>
-        <h3 class="modal-title" id="modalTitle"></h3>
-        <p class="body-text" id="modalDesc"></p>
-        <div class="modal-block">
-          <h4>Key Highlights</h4>
-          <ul class="modal-list" id="modalHighlights"></ul>
-        </div>
-        <div class="modal-block">
-          <h4>Tech Stack</h4>
-          <div class="modal-tags" id="modalTags"></div>
-        </div>
-        <p class="modal-note" id="modalNote" hidden></p>
-        <div class="modal-actions" id="modalActions"></div>
-      </div>
-    </div>
-  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- TOAST -->
-  <div class="toast" id="toast" role="status" aria-live="polite" hidden>Copied!</div>
-
-  <script src="./app.js" defer></script>
+  <script src="./shared.js" defer></script>
+  <script src="./home.js" defer></script>
 </body>
 </html>
