@@ -75,7 +75,7 @@
       }
     });
   }, { threshold: 0.1 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  document.querySelectorAll(".reveal, .em-group").forEach((el) => io.observe(el));
   if (window.gkTheme) window.gkTheme.revealReady = true;
 
   // Copy Email
@@ -123,7 +123,7 @@
 
   /* Picker: every style circles the main button. Built on first open, so idle pages pay nothing. */
   if (!rollerBtn || !rollerFloat) return;
-  const REACH = 156; // ring radius + chip + margin: kept fully inside the viewport
+  const getReach = () => (window.innerWidth <= 720 ? 102 : 118); // compact ring radius + chip + margin
   let ring = null, options = [];
   const isOpen = () => rollerFloat.classList.contains("is-open");
 
@@ -147,7 +147,7 @@
         star.removeAttribute("class");
         chip.append(star);
       } else {
-        const img = new Image(28, 28);
+        const img = new Image(20, 20);
         img.alt = "";
         img.src = `${window.gkTheme.base}${tpl}/icon.svg`;
         chip.append(img);
@@ -181,7 +181,8 @@
     options.forEach((b, i) => b.setAttribute("aria-pressed", String(i === idx)));
     /* Slide the button inward just far enough for the full circle to fit */
     const r = rollerBtn.getBoundingClientRect();
-    const fit = (c, size) => Math.min(Math.max(c, REACH), Math.max(REACH, size - REACH)) - c;
+    const reach = getReach();
+    const fit = (c, size) => Math.min(Math.max(c, reach), Math.max(reach, size - reach)) - c;
     const dx = fit(r.left + r.width / 2, root.clientWidth);
     const dy = fit(r.top + r.height / 2, window.innerHeight);
     rollerFloat.style.translate = `${dx.toFixed(0)}px ${dy.toFixed(0)}px`;

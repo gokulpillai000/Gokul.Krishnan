@@ -36,7 +36,7 @@
 
   /* The roller shows the active theme's emblem */
   .theme-roller-btn > .roller-icon { display: none; }
-  .theme-roller-btn::before { content: ""; width: 30px; height: 30px; background: var(--tx-icon) no-repeat center / contain; }
+  .theme-roller-btn::before { content: ""; width: 24px; height: 24px; background: var(--tx-icon) no-repeat center / contain; }
 
   /* Emblem: sits in the free space between the headline and the portrait */
   .tx-scene i:nth-child(4) { left: calc(50% - 24px); top: var(--em-y, 96px); width: var(--em); aspect-ratio: var(--em-ar); translate: -50%; }
@@ -61,6 +61,7 @@
     .tx-scene i:nth-child(4) { right: 12px; top: var(--em-y-m, 72px); width: var(--em-m); }
     .page-hero .section-eyebrow { max-width: calc(100% - 84px); }
     .page-hero .tx-scene i:nth-child(4) { right: 12px; top: var(--em-y-m, 72px); width: calc(var(--em-m) * 0.68); }
+    .theme-roller-btn::before { width: 21px; height: 21px; }
   }
 }
 @media print { .tx { display: none; } }
