@@ -13,7 +13,7 @@
 
 ## Core Pages
 - [Home / Portfolio](https://gokulkrishnan-lyart.vercel.app/): Overview of identity, education, internship, skill tiers, and links.
-- [About Gokul Krishnan](https://gokulkrishnan-lyart.vercel.app/about): Detailed biography, disambiguation details, technical experience tiers, and FAQ.
+- [About Me](https://gokulkrishnan-lyart.vercel.app/about): Detailed biography, disambiguation details, technical experience tiers, and FAQ.
 - [Featured Work](https://gokulkrishnan-lyart.vercel.app/projects): Filterable index of verified web and AI/IoT projects.
 - [Live GitHub Showcase](https://gokulkrishnan-lyart.vercel.app/github): Public repository index and activity for `gokulpillai000`.
 

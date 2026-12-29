@@ -253,7 +253,7 @@ def generate_llms(cfg: dict) -> str:
         "",
         "## Core Pages",
         f"- [Home / Portfolio]({link('index.html')}): Overview of identity, education, internship, skill tiers, and links.",
-        f"- [About {owner['name']}]({link('about.html')}): Detailed biography, disambiguation details, technical experience tiers, and FAQ.",
+        f"- [About Me]({link('about.html')}): Detailed biography, disambiguation details, technical experience tiers, and FAQ.",
         f"- [Featured Work]({link('projects.html')}): Filterable index of verified web and AI/IoT projects.",
         f"- [Live GitHub Showcase]({link('github.html')}): Public repository index and activity for `{owner['githubUsername']}`.",
         "",

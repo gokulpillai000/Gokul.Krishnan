@@ -33,7 +33,7 @@
       "path": "/about.html",
       "cleanPath": "/about",
       "file": "about.html",
-      "title": "About Gokul Krishnan",
+      "title": "About Me",
       "lastmod": "2026-12-29",
       "description": "Full identity profile covering education, internship, technical stack tiers, and verified links."
     },
@@ -50,7 +50,7 @@
       "cleanPath": "/projects/munroeyathra",
       "file": "projects/munroeyathra.html",
       "title": "MunroeYathra Case Study",
-      "lastmod": "2026-12-28",
+      "lastmod": "2026-12-29",
       "description": "Munroe Island tourism website built with React 19, Vite, React Router, and Framer Motion."
     },
     {
@@ -58,7 +58,7 @@
       "cleanPath": "/projects/old-mango-tree",
       "file": "projects/old-mango-tree.html",
       "title": "Old Mango Tree Case Study",
-      "lastmod": "2026-12-28",
+      "lastmod": "2026-12-29",
       "description": "Bilingual Malayalam & English digital magazine and podcast platform built with Next.js 14, TypeScript, Tailwind CSS, and Supabase."
     },
     {
@@ -66,7 +66,7 @@
       "cleanPath": "/projects/lachoos-holidays",
       "file": "projects/lachoos-holidays.html",
       "title": "Lachoos Holidays Case Study",
-      "lastmod": "2026-12-28",
+      "lastmod": "2026-12-29",
       "description": "Travel and holiday website live at lachoosholidays.com."
     },
     {
@@ -74,7 +74,7 @@
       "cleanPath": "/projects/keralacure",
       "file": "projects/keralacure.html",
       "title": "KeralaCure Case Study",
-      "lastmod": "2026-12-28",
+      "lastmod": "2026-12-29",
       "description": "Health insurance agency website live at keralacure.com."
     },
     {
@@ -82,7 +82,7 @@
       "cleanPath": "/projects/swab",
       "file": "projects/swab.html",
       "title": "SWaB — Smart Waste Bin Case Study",
-      "lastmod": "2026-12-28",
+      "lastmod": "2026-12-29",
       "description": "Academic AI and IoT waste segregation prototype using Python, YOLOv8, and ESP32."
     },
     {
@@ -90,7 +90,7 @@
       "cleanPath": "/github",
       "file": "github.html",
       "title": "Live GitHub Showcase",
-      "lastmod": "2026-12-28",
+      "lastmod": "2026-12-29",
       "description": "Public GitHub repositories and activity for gokulpillai000."
     }
   ],
