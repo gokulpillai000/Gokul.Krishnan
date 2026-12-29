@@ -1,6 +1,11 @@
 /* Runs synchronously before paint to restore saved template without flash */
 document.documentElement.classList.add("js");
 
+/* "js" hides .reveal sections until shared.js fades them in. If shared.js never got that far, show them. */
+window.addEventListener("load", () => {
+  if (!window.gkTheme?.revealReady) document.documentElement.classList.remove("js");
+});
+
 /* Hero theme loader. The default "bento" theme never requests anything from /themes. */
 window.gkTheme = (() => {
   const base = new URL("themes/", document.currentScript.src).href;

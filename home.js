@@ -108,6 +108,12 @@
     }
   }
 
+  // Pause the marquee while it is off-screen; browsers otherwise run it on the main thread
+  const marquee = document.querySelector(".dual-marquee");
+  if (marquee) {
+    new IntersectionObserver(([e]) => marquee.classList.toggle("is-offscreen", !e.isIntersecting), { rootMargin: "120px 0px" }).observe(marquee);
+  }
+
   // About Me — Rotating 4-Photo Deck (auto-rotates, pauses on hover, click or dot to flip!)
   const deck = document.getElementById("aboutDeck");
   if (deck) {

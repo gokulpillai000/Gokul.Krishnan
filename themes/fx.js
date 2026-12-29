@@ -21,10 +21,12 @@
     return el;
   };
   let scenery = [];
-  /* Pause animation while scenery is off-screen */
+  /* Pause animation while scenery is off-screen. The third scene layer is watched on its own: in Superman
+     and Batman it is a full-width ground layer that sits below the fold on phones (see .tx-below in core.css). */
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((e) => e.target.classList.toggle("tx-idle", !e.isIntersecting));
+    entries.forEach((e) => e.target.classList.toggle(e.target.matches(".tx") ? "tx-idle" : "tx-below", !e.isIntersecting));
   });
+  const watched = () => scenery.concat([...document.querySelectorAll(".tx-scene > i:nth-child(3)")]);
   const sync = () => {
     const on = root.dataset.template !== "bento";
     if (on && !scenery.length) {
@@ -35,9 +37,10 @@
         layer("tx-frame", 0, stage),
         layer("tx-foot", 2, document.querySelector(".site-footer"), true)
       ].filter(Boolean);
-      scenery.forEach((el) => io.observe(el));
+      watched().forEach((el) => io.observe(el));
     } else if (!on) {
-      scenery.forEach((el) => { io.unobserve(el); el.remove(); });
+      watched().forEach((el) => io.unobserve(el));
+      scenery.forEach((el) => el.remove());
       scenery = [];
     }
   };
@@ -61,7 +64,8 @@
     clear();
     const timing = TIMING[tpl];
     if (!timing || reduced.matches) { apply(); return; }
-    const btn = document.getElementById("themeCycleBtn").getBoundingClientRect();
+    const btnEl = document.getElementById("themeCycleBtn");
+    const btn = btnEl ? btnEl.getBoundingClientRect() : { left: window.innerWidth - 40, top: window.innerHeight / 2, width: 0, height: 0 };
     curtain = layer("tx-cur", 6, document.body);
     curtain.dataset.fx = tpl;
     curtain.style.setProperty("--x", `${btn.left + btn.width / 2}px`);
@@ -69,7 +73,7 @@
     curtain.style.setProperty("--T", `${timing[1]}ms`);
     timers = [
       setTimeout(() => { apply(); root.classList.add("tx-enter"); }, timing[0]),
-      setTimeout(() => { curtain.remove(); curtain = null; }, timing[1]),
+      setTimeout(() => { if (curtain) { curtain.remove(); curtain = null; } }, timing[1]),
       setTimeout(clear, 4000)
     ];
   };

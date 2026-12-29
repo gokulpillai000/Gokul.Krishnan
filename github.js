@@ -22,6 +22,11 @@
       return (p.protocol === "https:" || p.protocol === "http:") ? p.href : "";
     } catch { return ""; }
   };
+  const safeRepoUrl = (fullName) => {
+    const parts = String(fullName ?? "").split("/");
+    if (parts.length !== 2 || !parts[0] || !parts[1]) return `https://github.com/${GH_USER}`;
+    return `https://github.com/${encodeURIComponent(parts[0])}/${encodeURIComponent(parts[1])}`;
+  };
   const rel = (iso) => {
     if (!iso) return "";
     const d = Math.max(0, Date.now() - new Date(iso).getTime());
@@ -51,11 +56,12 @@
   };
 
   const evSummary = (ev) => {
-    const repo = ev.repo?.name || "";
-    const url = `https://github.com/${repo}`;
+    const repo = String(ev.repo?.name || "");
+    const url = safeRepoUrl(repo);
     const p = ev.payload || {};
     if (ev.type === "PushEvent") {
-      const n = p.size || (p.commits ? p.commits.length : 1);
+      const rawN = Number(p.size) || (Array.isArray(p.commits) ? p.commits.length : 1);
+      const n = Number.isFinite(rawN) && rawN > 0 ? Math.floor(rawN) : 1;
       return { dot: "#0D9488", tag: "PUSH", html: `Pushed ${n} commit${n === 1 ? "" : "s"} to <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(repo)}</a>` };
     }
     if (ev.type === "CreateEvent") return { dot: "#F4B942", tag: "CREATE", html: `Created ${esc(p.ref_type || "item")} in <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(repo)}</a>` };
@@ -133,10 +139,11 @@
         const lang = r.language || "Mixed";
         const col = COLORS[r.language] || COLORS["Docs / Mixed"];
         const home = safeUrl(r.homepage);
+        const repoUrl = safeUrl(r.html_url) || safeRepoUrl(r.full_name || `${GH_USER}/${r.name || ""}`);
         return `<div class="repo-row">
           <div class="repo-row-main">
             <div class="repo-row-title">
-              <a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a>
+              <a href="${esc(repoUrl)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a>
               <span class="ink-stamp ${r.fork ? "stamp-fork" : "stamp-owned"}">${r.fork ? "Fork" : "Owned"}</span>
             </div>
             <div class="repo-row-desc">${r.description ? esc(r.description) : "Public repository synced automatically from GitHub."}</div>
@@ -144,7 +151,7 @@
           <span class="repo-row-meta"><i class="gh-dot" style="background:${col}"></i> ${esc(lang)}</span>
           <span class="repo-row-meta">${rel(r.pushed_at)}</span>
           <span class="repo-row-actions">
-            <a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+            <a href="${esc(repoUrl)}" target="_blank" rel="noopener noreferrer">Repo ↗</a>
             ${home ? `<a href="${esc(home)}" target="_blank" rel="noopener noreferrer">Live ↗</a>` : ""}
           </span>
         </div>`;
@@ -155,17 +162,18 @@
       const lang = r.language || "Mixed";
       const col = COLORS[r.language] || COLORS["Docs / Mixed"];
       const home = safeUrl(r.homepage);
+      const repoUrl = safeUrl(r.html_url) || safeRepoUrl(r.full_name || `${GH_USER}/${r.name || ""}`);
       return `<article class="repo-card">
         <div class="repo-card-top">
           <span class="repo-idx">REPO ${pad2(i + 1)}</span>
           <span class="ink-stamp ${r.fork ? "stamp-fork" : "stamp-owned"}">${r.fork ? "Fork" : "Owned"}</span>
         </div>
-        <h2 class="repo-card-title"><a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></h2>
+        <h2 class="repo-card-title"><a href="${esc(repoUrl)}" target="_blank" rel="noopener noreferrer">${esc(r.name)}</a></h2>
         <p class="repo-card-desc">${r.description ? esc(r.description) : "Public repository synced automatically from GitHub."}</p>
         <div class="repo-card-foot">
           <span class="repo-card-meta"><i class="gh-dot" style="background:${col}"></i>${esc(lang)} · ${rel(r.pushed_at)}</span>
           <span class="repo-card-actions">
-            <a href="${esc(r.html_url)}" target="_blank" rel="noopener noreferrer">Repo ↗</a>
+            <a href="${esc(repoUrl)}" target="_blank" rel="noopener noreferrer">Repo ↗</a>
             ${home ? `<a href="${esc(home)}" target="_blank" rel="noopener noreferrer">Live ↗</a>` : ""}
           </span>
         </div>
@@ -218,27 +226,33 @@
         return;
       }
       if (state.view === "index") {
-        view.innerHTML = `<div class="repo-index">${collab.map((c) => `
+        view.innerHTML = `<div class="repo-index">${collab.map((c) => {
+          const collabUrl = safeRepoUrl(c.full_name);
+          return `
           <div class="repo-row">
             <div class="repo-row-main">
               <div class="repo-row-title">
-                <a href="https://github.com/${esc(c.full_name)}" target="_blank" rel="noopener noreferrer">${esc(c.full_name)}</a>
+                <a href="${esc(collabUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.full_name)}</a>
                 <span class="ink-stamp stamp-collab">Collaborator</span>
               </div>
               <div class="repo-row-desc">${c.count} recent public interaction${c.count === 1 ? "" : "s"} · latest: ${esc(c.type.replace("Event", ""))}</div>
             </div>
             <span class="repo-row-meta">External</span>
             <span class="repo-row-meta">${rel(c.last_at)}</span>
-            <span class="repo-row-actions"><a href="https://github.com/${esc(c.full_name)}" target="_blank" rel="noopener noreferrer">Open ↗</a></span>
-          </div>`).join("")}</div>`;
+            <span class="repo-row-actions"><a href="${esc(collabUrl)}" target="_blank" rel="noopener noreferrer">Open ↗</a></span>
+          </div>`;
+        }).join("")}</div>`;
       } else {
-        view.innerHTML = `<div class="repo-specimen-grid">${collab.map((c, i) => `
+        view.innerHTML = `<div class="repo-specimen-grid">${collab.map((c, i) => {
+          const collabUrl = safeRepoUrl(c.full_name);
+          return `
           <article class="repo-card">
             <div class="repo-card-top"><span class="repo-idx">COLLAB ${pad2(i + 1)}</span><span class="ink-stamp stamp-collab">Collaborator</span></div>
-            <h2 class="repo-card-title"><a href="https://github.com/${esc(c.full_name)}" target="_blank" rel="noopener noreferrer">${esc(c.full_name)}</a></h2>
+            <h2 class="repo-card-title"><a href="${esc(collabUrl)}" target="_blank" rel="noopener noreferrer">${esc(c.full_name)}</a></h2>
             <p class="repo-card-desc">${c.count} recent public interaction${c.count === 1 ? "" : "s"} · latest: ${esc(c.type.replace("Event", ""))}</p>
-            <div class="repo-card-foot"><span class="repo-card-meta">External · ${rel(c.last_at)}</span><span class="repo-card-actions"><a href="https://github.com/${esc(c.full_name)}" target="_blank" rel="noopener noreferrer">Open ↗</a></span></div>
-          </article>`).join("")}</div>`;
+            <div class="repo-card-foot"><span class="repo-card-meta">External · ${rel(c.last_at)}</span><span class="repo-card-actions"><a href="${esc(collabUrl)}" target="_blank" rel="noopener noreferrer">Open ↗</a></span></div>
+          </article>`;
+        }).join("")}</div>`;
       }
     } else {
       if (!events.length) {
@@ -299,17 +313,21 @@
     document.querySelectorAll("[data-gview]").forEach((b) => { b.classList.toggle("active", b === btn); b.setAttribute("aria-pressed", String(b === btn)); });
     render();
   }));
-  document.getElementById("ghSearch").addEventListener("input", (e) => {
-    state.query = e.target.value;
-    if (state.data) render();
-    else {
-      // Progressive local filter on static specimen cards when offline!
-      const q = state.query.trim().toLowerCase();
-      document.querySelectorAll("#ghView .repo-card").forEach((card) => {
-        card.hidden = Boolean(q && !card.textContent.toLowerCase().includes(q));
-      });
-    }
-  });
-  document.getElementById("ghRefresh").addEventListener("click", () => { load(true); if (window.gkToast) window.gkToast("Refreshing GitHub data…"); });
+  const ghSearch = document.getElementById("ghSearch");
+  if (ghSearch) {
+    ghSearch.addEventListener("input", (e) => {
+      state.query = e.target.value;
+      if (state.data) render();
+      else {
+        // Progressive local filter on static specimen cards when offline!
+        const q = state.query.trim().toLowerCase();
+        document.querySelectorAll("#ghView .repo-card").forEach((card) => {
+          card.hidden = Boolean(q && !card.textContent.toLowerCase().includes(q));
+        });
+      }
+    });
+  }
+  const ghRefresh = document.getElementById("ghRefresh");
+  if (ghRefresh) ghRefresh.addEventListener("click", () => { load(true); if (window.gkToast) window.gkToast("Refreshing GitHub data…"); });
   load(false);
 })();

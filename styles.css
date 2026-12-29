@@ -3,6 +3,26 @@
    Templates: bento | poster | minimal | os | zine | monograph
    ========================================================================== */
 
+/* System-font stand-ins sized to match each web font, so text does not reflow when the web font arrives.
+   unicode-range keeps arrows and symbols on the original fallback fonts. */
+@font-face { font-family: "Plus Jakarta Sans Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"); size-adjust: 104.3%; ascent-override: 99.7%; descent-override: 21.1%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Plus Jakarta Sans Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"); size-adjust: 100.4%; ascent-override: 103.6%; descent-override: 21.9%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Manrope Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"); size-adjust: 103%; ascent-override: 103.9%; descent-override: 29.2%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Manrope Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"); size-adjust: 99.9%; ascent-override: 107.1%; descent-override: 30%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Inter Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"); size-adjust: 106.1%; ascent-override: 91.4%; descent-override: 22.6%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Inter Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"); size-adjust: 101.4%; ascent-override: 95.6%; descent-override: 23.7%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Outfit Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"); size-adjust: 98.2%; ascent-override: 101.8%; descent-override: 26.5%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Outfit Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"); size-adjust: 94.8%; ascent-override: 105.5%; descent-override: 27.4%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Space Grotesk Fallback"; font-weight: 400; src: local("Arial"), local("ArialMT"), local("Roboto"); size-adjust: 107.1%; ascent-override: 91.5%; descent-override: 27.1%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Space Grotesk Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"); size-adjust: 100.7%; ascent-override: 97.3%; descent-override: 28.8%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Bricolage Grotesque Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"); size-adjust: 79.7%; ascent-override: 116.7%; descent-override: 33.9%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Oswald Fallback"; font-weight: 500 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"); size-adjust: 85.4%; ascent-override: 139.3%; descent-override: 34%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Cinzel Fallback"; font-weight: 600 800; src: local("Times New Roman Bold"), local("TimesNewRomanPS-BoldMT"); size-adjust: 129.7%; ascent-override: 75.6%; descent-override: 28.5%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Unbounded Fallback"; font-weight: 600 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"); size-adjust: 114.2%; ascent-override: 87.6%; descent-override: 21.9%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Syne Fallback"; font-weight: 700 800; src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"); size-adjust: 141.9%; ascent-override: 65.5%; descent-override: 19.7%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "JetBrains Mono Fallback"; font-weight: 700; src: local("Courier New Bold"), local("CourierNewPS-BoldMT"); size-adjust: 100%; ascent-override: 102%; descent-override: 30%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+@font-face { font-family: "Instrument Serif Fallback"; font-style: italic; font-weight: 400; src: local("Times New Roman Italic"), local("TimesNewRomanPS-ItalicMT"); size-adjust: 87.5%; ascent-override: 113.1%; descent-override: 35.4%; line-gap-override: 0%; unicode-range: U+20-7E, U+A0-FF, U+2013-2014, U+2018-201D, U+2022, U+2026; }
+
 /* ---- DEFAULT: Template 1 — BENTO & SWISS EDITORIAL (Bright & Colorful) ---- */
 :root, :root[data-template="bento"] {
   --bg: #FAF8F2;
@@ -33,10 +53,10 @@
   --shadow-lg: none;
   --nav-bg: rgba(250, 248, 242, 0.86);
 
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-display: "Bricolage Grotesque", "Bricolage Grotesque Fallback", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, monospace;
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -238,7 +258,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-
 .hero-kicker { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-size: clamp(2rem, 3.8vw, 3rem); letter-spacing: 0; color: var(--accent); margin-bottom: 0.2rem; }
 .name-line { display: inline-flex; flex-wrap: nowrap; font-size: clamp(3.1rem, 7.6vw, 5.8rem); color: var(--ink); position: relative; }
 
-.name-line-accent { padding-bottom: 0.16em; }
+.name-line-accent { padding-bottom: max(0.16em, 10px); }
 
 .k-char { display: inline-block; opacity: 1; transform: translateY(0); animation: charRise 0.55s var(--ease) both; animation-delay: calc(var(--i) * 0.03s); transition: transform 0.25s var(--ease), color 0.2s ease; cursor: pointer; }
 .hero-title:not(.is-falling):not(.is-rebuilding) .k-char:hover { transform: translateY(-10px) rotate(-3deg); color: var(--accent); }
@@ -252,7 +272,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-
 
 .name-dot { display: inline-block; color: var(--accent); opacity: 1; transform: scale(1); animation: dotPop 0.45s var(--ease) 0.35s both; will-change: transform; }
 @keyframes dotPop { 0%{transform:scale(0.6)} 70%{transform:scale(1.18)} 100%{transform:scale(1)} }
-.name-underline { position: absolute; left: 0; bottom: 0; width: 96%; height: 16px; pointer-events: none; transform-origin: left center; transform: scaleX(1); animation: drawLine 0.6s var(--ease) 0.05s both; will-change: transform, opacity; }
+.name-underline { position: absolute; left: 0; bottom: 0; width: 96%; height: clamp(8px, 0.17em, 16px); pointer-events: none; transform-origin: left center; transform: scaleX(1); animation: drawLine 0.6s var(--ease) 0.05s both; will-change: transform, opacity; }
 
 @keyframes drawLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
@@ -446,7 +466,7 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-
 .m-track span { white-space: nowrap; }
 .m-track.left { animation: marqL 28s linear infinite; }
 .m-track.right { animation: marqR 32s linear infinite; color: var(--accent-2-deep); }
-.dual-marquee:hover .m-track { animation-play-state: paused; }
+.dual-marquee:hover .m-track, .dual-marquee.is-offscreen .m-track { animation-play-state: paused; }
 @keyframes marqL { from{transform:translateX(0)} to{transform:translateX(-50%)} }
 @keyframes marqR { from{transform:translateX(-50%)} to{transform:translateX(0)} }
 .m-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); display: inline-block; }
@@ -1256,9 +1276,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-
   --shadow: 0 12px 26px -18px rgba(29, 78, 216, 0.28);
   --shadow-lg: 0 22px 44px -22px rgba(29, 78, 216, 0.34);
 
-  --font-display: "Oswald", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Oswald", "Oswald Fallback", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-sans: "Manrope", "Manrope Fallback", system-ui, sans-serif;
 }
 :root[data-template="superman"] .scroll-progress { background: linear-gradient(90deg, #1D4ED8, #F59E0B, #DC2626); }
 :root[data-template="superman"] .hero-bg-shapes {
@@ -1316,9 +1336,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-
   --shadow: 0 22px 44px -22px rgba(0, 0, 0, 0.85);
   --shadow-lg: 0 32px 64px -24px rgba(0, 0, 0, 0.92);
 
-  --font-display: "Oswald", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Oswald", "Oswald Fallback", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
 }
 :root[data-template="batman"] .scroll-progress { background: linear-gradient(90deg, #475569, #F5C518, #FFF7CC); }
 :root[data-template="batman"] .hero-bg-shapes {
@@ -1397,9 +1417,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-
   --shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.82);
   --shadow-lg: 0 28px 64px -24px rgba(56, 189, 248, 0.2);
 
-  --font-display: "Space Grotesk", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Inter", system-ui, sans-serif;
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-sans: "Inter", "Inter Fallback", system-ui, sans-serif;
 }
 :root[data-template="ironman"] .scroll-progress { background: linear-gradient(90deg, #C81D25, #FBBF24, #38BDF8); }
 :root[data-template="ironman"] .hero-bg-shapes {
@@ -1473,9 +1493,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-
   --shadow: 0 24px 48px -22px rgba(0, 0, 0, 0.82);
   --shadow-lg: 0 32px 64px -24px rgba(125, 211, 252, 0.2);
 
-  --font-display: "Cinzel", Georgia, serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Outfit", system-ui, sans-serif;
+  --font-display: "Cinzel", "Cinzel Fallback", Georgia, serif;
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-sans: "Outfit", "Outfit Fallback", system-ui, sans-serif;
 }
 :root[data-template="thor"] .scroll-progress { background: linear-gradient(90deg, #F43F5E, #FBBF24, #22C55E, #38BDF8, #A855F7); }
 :root[data-template="thor"] .hero-bg-shapes {
@@ -1547,9 +1567,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-
   --shadow: 6px 6px 0 #7C3AED;
   --shadow-lg: 8px 8px 0 #22C55E;
 
-  --font-display: "Unbounded", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --font-display: "Unbounded", "Unbounded Fallback", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-sans: "Space Grotesk", "Space Grotesk Fallback", system-ui, sans-serif;
 }
 :root[data-template="hulk"] .scroll-progress { background: linear-gradient(90deg, #22C55E, #84CC16, #7C3AED); }
 :root[data-template="hulk"] .hero-bg-shapes {
@@ -1616,9 +1636,9 @@ em { font-family: var(--font-serif); font-style: italic; font-weight: 400; font-
   --shadow: 5px 5px 0 #111111;
   --shadow-lg: 8px 8px 0 #111111;
 
-  --font-display: "Syne", system-ui, sans-serif;
-  --font-serif: "Instrument Serif", Georgia, serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: "Syne", "Syne Fallback", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", "Instrument Serif Fallback", Georgia, serif;
+  --font-sans: "Manrope", "Manrope Fallback", system-ui, sans-serif;
 }
 :root[data-template="spiderman"] .scroll-progress { background: linear-gradient(90deg, #E11D48, #1D4ED8, #FACC15); }
 :root[data-template="spiderman"] .hero-bg-shapes {

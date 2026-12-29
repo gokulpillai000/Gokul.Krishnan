@@ -58,8 +58,10 @@
     }));
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape" && !mobileMenu.hidden) {
+        const hadFocus = mobileMenu.contains(document.activeElement);
         mobileMenu.hidden = true;
         menuBtn.setAttribute("aria-expanded", "false");
+        if (hadFocus) menuBtn.focus();
       }
     });
   }
@@ -74,6 +76,7 @@
     });
   }, { threshold: 0.1 });
   document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+  if (window.gkTheme) window.gkTheme.revealReady = true;
 
   // Copy Email
   document.querySelectorAll(".js-copy-email").forEach((btn) => {

@@ -174,6 +174,10 @@
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   const populateSpread = (idx, animate = false) => {
+    const prevFocus = document.activeElement;
+    const restoreFocusId = (prevFocus && (prevFocus.id === "spreadPrev" || prevFocus.id === "spreadNext")) ? prevFocus.id : null;
+    const restoreJump = (prevFocus && prevFocus.dataset && prevFocus.dataset.jump !== undefined) ? prevFocus.dataset.jump : null;
+
     activeIndex = (idx + PROJECTS.length) % PROJECTS.length;
     const p = PROJECTS[activeIndex];
     if (!modal || !modalPoster || !modalBody) return;
@@ -235,6 +239,14 @@
     const nextBtn = document.getElementById("spreadNext");
     if (prevBtn) prevBtn.addEventListener("click", () => populateSpread(activeIndex - 1, true));
     if (nextBtn) nextBtn.addEventListener("click", () => populateSpread(activeIndex + 1, true));
+
+    if (restoreFocusId) {
+      const target = document.getElementById(restoreFocusId);
+      if (target) target.focus({ preventScroll: true });
+    } else if (restoreJump !== null && modalDots) {
+      const targetDot = modalDots.querySelector(`[data-jump="${activeIndex}"]`);
+      if (targetDot) targetDot.focus({ preventScroll: true });
+    }
   };
 
   const openModal = (id, trigger) => {
@@ -302,7 +314,7 @@
           <p class="art-credit">${esc(p.credit)}</p>
           <div class="art-foot">
             <div class="art-links">
-              <a href="${esc(p.detail)}">Case Study →</a>
+              <a href="${esc(p.detail)}" aria-label="Case Study: ${esc(p.title)}">Case Study →</a>
               ${p.live ? `<a href="${esc(p.live)}" target="_blank" rel="noopener noreferrer">Live ↗</a>` : ""}
               ${p.repo ? `<a href="${esc(p.repo)}" target="_blank" rel="noopener noreferrer">Code ↗</a>` : ""}
             </div>
@@ -333,8 +345,26 @@
   if (modalBackdrop) modalBackdrop.addEventListener("click", closeModal);
   document.addEventListener("keydown", (e) => {
     if (!modal || modal.hidden) return;
-    if (e.key === "Escape") closeModal();
-    else if (e.key === "ArrowRight") populateSpread(activeIndex + 1, true);
+    if (e.key === "Escape") {
+      closeModal();
+      return;
+    }
+    if (e.key === "Tab") {
+      const focusable = Array.from(modal.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')).filter((el) => el.offsetParent !== null);
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !modal.contains(document.activeElement))) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && (document.activeElement === last || !modal.contains(document.activeElement))) {
+        e.preventDefault();
+        first.focus();
+      }
+      return;
+    }
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight") populateSpread(activeIndex + 1, true);
     else if (e.key === "ArrowLeft") populateSpread(activeIndex - 1, true);
   });
 })();

@@ -13,6 +13,7 @@
 .tx-cur { position: fixed; inset: 0; z-index: 500; overflow: hidden; contain: strict; }
 .tx-cur i { inset: 0; animation: var(--T) linear both; }
 .tx-idle, .tx-idle i { animation-play-state: paused !important; }
+:root:is([data-template="superman"], [data-template="batman"]) .tx-below { animation-play-state: paused !important; }
 
 :root:not([data-template="bento"]) {
   --foot-h: 170px;
